@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "it.sagomafinanziaria.twa",
+        "sha256_cert_fingerprints": ["26:2A:29:CC:52:B7:28:2C:23:F6:2E:58:B1:7C:AC:61:62:2E:0A:DA:74:1D:4F:17:E6:96:1D:11:B6:13:F6:1B"]
+      }
+    }]
