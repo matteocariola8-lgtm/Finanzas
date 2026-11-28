@@ -5,7 +5,6 @@ import fs from 'node:fs';
 const FEEDS = [
   ['ANSA Economia', 'https://www.ansa.it/sito/notizie/economia/economia_rss.xml'],
   ['Il Sole 24 Ore Finanza', 'https://www.ilsole24ore.com/rss/finanza.xml'],
-  ['Il Sole 24 Ore Mercati', 'https://www.ilsole24ore.com/rss/finanza--borsa.xml'],
   ['Google News Mercati', 'https://news.google.com/rss/search?q=Borsa+OR+Piazza+Affari+OR+BCE+OR+Fed+OR+spread+OR+BTP+when:1d&hl=it&gl=IT&ceid=IT:it'],
   ['Google News Risparmio', 'https://news.google.com/rss/search?q=risparmiatori+OR+tassi+depositi+OR+inflazione+Italia+when:1d&hl=it&gl=IT&ceid=IT:it'],
 ];
@@ -29,17 +28,17 @@ const TEMI = [
 ];
 
 const INDICI = [
-  ['FTSE MIB', '^fmib'], ['Euro Stoxx 50', '^stoxx50e'], ['DAX', '^dax'], ['S&P 500', '^spx'],
-  ['Nasdaq 100', '^ndx'], ['Oro', 'xauusd'], ['EUR/USD', 'eurusd'], ['Brent', 'cb.f'],
+  ['FTSE MIB', 'FTSEMIB.MI'], ['Euro Stoxx 50', '^STOXX50E'], ['DAX', '^GDAXI'], ['S&P 500', '^GSPC'],
+  ['Nasdaq 100', '^NDX'], ['Oro', 'GC=F'], ['EUR/USD', 'EURUSD=X'], ['Brent', 'BZ=F'],
 ];
 
 const strip = s => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')
-  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`, 'i')); return m ? strip(m[1]) : ''; };
 
 async function get(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (CRM Matteo news bot)' }, signal: AbortSignal.timeout(15000) });
+  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (CRM Matteo news bot)' }, signal: AbortSignal.timeout(10000) });
   if (!r.ok) throw new Error(r.status + ' ' + url);
   return r.text();
 }
@@ -54,7 +53,7 @@ export function parseFeed(xml, fonte) {
   return [...xml.matchAll(/<item[\s\S]*?<\/item>/gi)].map(m => {
     const it = m[0]; let titolo = tag(it, 'title'); let src = fonte;
     const gs = tag(it, 'source'); if (gs) { src = gs; titolo = titolo.replace(new RegExp('\\s+-\\s+' + gs.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), ''); }
-    const desc = tag(it, 'description').slice(0, 280);
+    let desc = tag(it, 'description').slice(0, 280); if (desc.startsWith(titolo.slice(0, 40))) desc = '';
     const d = new Date(tag(it, 'pubDate') || Date.now());
     return { titolo, desc: desc === titolo ? '' : desc, link: tag(it, 'link'), fonte: src, data: isNaN(d) ? new Date().toISOString() : d.toISOString(), ...analizza(titolo, desc) };
   }).filter(n => n.titolo);
@@ -64,10 +63,11 @@ async function indici() {
   const out = [];
   for (const [nome, s] of INDICI) {
     try {
-      const csv = await get(`https://stooq.com/q/l/?s=${encodeURIComponent(s)}&f=sd2t2ohlcp&h&e=csv`);
-      const [, row] = csv.trim().split(/\r?\n/); const c = row.split(',');
-      const close = parseFloat(c[6]), prev = parseFloat(c[7]);
-      if (!isNaN(close)) out.push({ nome, valore: close, var: !isNaN(prev) && prev ? (close - prev) / prev * 100 : null, data: c[1] + ' ' + c[2] });
+      const j = JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=5d&interval=1d`));
+      const m = j.chart.result[0].meta; const close = m.regularMarketPrice;
+      const cl = (j.chart.result[0].indicators.quote[0].close || []).filter(x => x != null);
+      const prev = cl.length > 1 ? cl[cl.length - 2] : m.chartPreviousClose;
+      if (close) out.push({ nome, valore: close, var: prev ? (close - prev) / prev * 100 : null, data: new Date(m.regularMarketTime * 1000).toISOString() });
     } catch (e) { console.warn('indice', nome, e.message); }
   }
   return out;
