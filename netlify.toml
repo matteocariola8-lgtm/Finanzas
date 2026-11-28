@@ -28,3 +28,10 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# CRM personale (app installabile): niente indicizzazione, niente cache vecchia
+[[headers]]
+  for = "/crm/*"
+  [headers.values]
+    X-Robots-Tag  = "noindex, nofollow, noarchive"
+    Cache-Control = "no-cache"
