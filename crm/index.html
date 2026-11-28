@@ -31,7 +31,7 @@ header .hb svg{width:22px;height:22px}
 header .hb.on{background:var(--flag);color:var(--ink)}
 main{padding:14px 14px 150px;max-width:760px;margin:0 auto}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(38px + env(safe-area-inset-bottom));z-index:5}
-nav button{flex:1;border:0;background:none;padding:6px 2px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+nav button{flex:1;min-width:0;border:0;background:none;padding:6px 0;font-size:10px;letter-spacing:-.1px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
 nav button svg{width:23px;height:23px}
 nav button.on{color:var(--ink);font-weight:700}
 nav button.on .ic{background:var(--soft);color:var(--sea)}
@@ -138,6 +138,21 @@ svg text{font-family:var(--body)}
 .alert svg{width:20px;height:20px;flex:none}
 .tpl{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
 .tpl b{display:block;margin-bottom:2px}
+.tick{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 12px;padding:0 14px;scrollbar-width:none}.tick::-webkit-scrollbar{display:none}
+.tick div{flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.tick b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.news{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.news .t{font-weight:700;line-height:1.3}
+.news a{color:inherit;text-decoration:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--sea)}
+.chk.done span{text-decoration:line-through;color:var(--mut)}
+.mic{position:relative}.mic textarea{padding-right:48px}
+.mic button{position:absolute;right:8px;bottom:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--sea);display:grid;place-items:center}
+.mic button.rec{background:var(--red);color:#fff;animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.6}}
+.doc{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.doc:last-child{border:0}
 #nl-badge-frame{transform:scale(.62)!important;transform-origin:bottom right!important}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1a2b;--card:#16243a;--text:#e6edf5;--mut:#9fb0c4;--line:#24364f;--soft:#1d3a4a;--barbg:#24364f;--ink:#0a1322}
  .stat .big,.kpi .big,.hello .g{color:#e6edf5} .pill{color:#7fd0de} .btn.sec{color:#7fd0de} .call{color:#7fd0de}
@@ -164,8 +179,9 @@ const RISPOSTA=['risposto','appuntamento','richiamare','rifiuto','giacliente'];
 const CATEGORIE=['Liquidità / Monetario','Obbligazionario governativo','Obbligazionario corporate','Obbligazionario high yield','Obbligazionario emergenti','Azionario globale','Azionario USA','Azionario Europa','Azionario Italia','Azionario emergenti','Azionario settoriale / tech','Bilanciato / Flessibile','Absolute return / Global macro','Materie prime / Oro','Assicurativo / Polizza','Altro'];
 const TIPI_EST=['Azioni','ETF','Fondi comuni','BTP / Titoli di Stato','Obbligazioni','Certificati','Polizze vita / unit linked','Fondo pensione','Conto deposito / buoni','Crypto','Oro fisico','Immobili','Altro'];
 const CAT_COL=['#9cc9d3','#12213a','#3b5b85','#c2410c','#b5651d','#1f7a8c','#2d96a8','#5fb3c4','#7a9cc6','#d64545','#7a4c9c','#f2b705','#5f6f82','#d9a400','#a68a64','#c5ced8'];
+let MKT=null,MKT_ERR=false;
 let PRIV=true, SORT='nome', VIEW='oggi', FILTRO='tutti', Q='', OPEN=null, KEY=null, DB={clienti:[],notizie:[],movimenti:[],ver:2};
-let CAL_M=null, CAL_SEL=null, AND_TAB='raccolta', RC_P='oggi', RC_F='tutti', PF_TAB='portafogli', REPORT_D=null;
+let MK_F='tutte', CAL_M=null, CAL_SEL=null, AND_TAB='ing', RC_P='oggi', RC_F='tutti', PF_TAB='portafogli', REPORT_D=null;
 
 /* ---------- icone (linea, 24px) ---------- */
 const P=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -188,6 +204,11 @@ const IC={
  bilancia:P('<path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/>'),
  news:P('<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>'),
  torta:P('<path d="M20 12a8 8 0 1 1-8-8v8z"/><path d="M12 2a10 10 0 0 1 10 10H12z"/>'),
+ mercati:P('<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-6"/><path d="M16 7h4v4"/>'),
+ mic:P('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>'),
+ check:P('<path d="m5 12 5 5L20 7"/>'),
+ su:P('<path d="m6 15 6-6 6 6"/>'),
+ giu:P('<path d="m6 9 6 6 6-6"/>'),
  clessidra:P('<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>')};
 const AVC=['#1f7a8c','#12213a','#3b5b85','#7a4c9c','#2e8b57','#b5651d','#c2410c','#0f766e'];
 const avCol=c=>{let h=0;for(const ch of (c.nome||'')+(c.cognome||''))h=(h*31+ch.charCodeAt(0))>>>0;return AVC[h%AVC.length]};
@@ -203,7 +224,7 @@ async function encryptObj(obj){const iv=crypto.getRandomValues(new Uint8Array(12
 async function decryptObj(blob,k){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(blob.iv)},k||KEY,ub64(blob.ct));return JSON.parse(dec.decode(pt))}
 function meta(){try{return JSON.parse(localStorage.getItem(META_KEY)||'null')}catch(e){return null}}
 async function save(){DB.saved=new Date().toISOString();localStorage.setItem(STORE_KEY,JSON.stringify(await encryptObj(DB)))}
-function migrate(){DB.notizie=DB.notizie||[];DB.movimenti=DB.movimenti||[];DB.ver=2;
+function migrate(){DB.notizie=DB.notizie||[];DB.movimenti=DB.movimenti||[];DB.attivita=DB.attivita||[];DB.ver=2;
   DB.clienti.forEach(c=>{if(c.cognome===undefined){const p=(c.nome||'').trim().split(/\s+/);if(p.length>1){c.cognome=p.pop();c.nome=p.join(' ')}else c.cognome=''}
     if(!c.tipo)c.tipo=c.stato==='cliente'?'ing':'prospect';c.storia=c.storia||[];c.portafoglio=c.portafoglio||{pos:[],storico:[]};
     if(c.raccolto&&!DB.movimenti.some(m=>m.cid===c.id)){DB.movimenti.push({id:uid(),cid:c.id,tipo:'raccolta',importo:+c.raccolto,data:(c.agg||nowLocal()).slice(0,10),nota:'da v1'})}})}
@@ -233,7 +254,7 @@ const byId=id=>DB.clienti.find(c=>c.id===id);
 function plusDays(n,h=10){const d=new Date();d.setDate(d.getDate()+n);d.setHours(h,0,0,0);return iso(d).slice(0,16)}
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiato')).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copiato')})}
 function download(name,data,type){const b=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
-function cfg(){DB.cfg=DB.cfg||{};const C=DB.cfg;if(C.objRaccolta==null)C.objRaccolta=2000000;if(C.objApt==null)C.objApt=22;if(C.objCall==null)C.objCall=40;if(C.soglia==null)C.soglia=5;if(C.firma==null)C.firma='Matteo Cariola';return C}
+function cfg(){DB.cfg=DB.cfg||{};const C=DB.cfg;if(C.objRaccolta==null)C.objRaccolta=2000000;if(C.objApt==null)C.objApt=22;if(C.objCall==null)C.objCall=40;if(C.soglia==null)C.soglia=5;if(C.firma==null)C.firma='Matteo Cariola';if(C.objMeseMin==null)C.objMeseMin=75000;if(C.objMese==null)C.objMese=300000;if(C.revMesi==null)C.revMesi=6;return C}
 
 /* ---------- ricerca: nome, cognome (qualsiasi ordine), cellulare (anche parziale, con o senza +39), email, CIF, ISIN ---------- */
 function match(c,q){
@@ -259,6 +280,37 @@ function impattati(n){const cats=n.categorie||[],isins=(n.isin||'').toUpperCase(
   DB.clienti.filter(c=>c.tipo==='investitore').forEach(c=>{const t=pfTot(c).val||1;let e=0;pf(c).pos.forEach(p=>{if(cats.includes(p.categoria)||(p.isin&&isins.includes(p.isin.toUpperCase())))e+=(+p.valore||+p.investito||0)});if(e>0)out.push({c,e,w:e/t*100})});
   return out.sort((a,b)=>b.e-a.e)}
 const estTot=c=>(c.invEst||[]).reduce((a,x)=>a+(+x.importo||0),0);
+function scadenzeCompliance(giorni=30){const t=today(),lim=iso(new Date(Date.now()+giorni*864e5)).slice(0,10),out=[];
+  DB.clienti.forEach(c=>{const m=c.mifid||{},d=c.doc||{};
+    [['Questionario MiFID',m.scadenza],['Documento d’identità',d.idScad],['Revisione portafoglio',c.revisione]].forEach(([k,v])=>{if(v&&v<=lim)out.push({c,k,d:v,late:v<t})});
+    if(c.tipo==='investitore'){if(!m.data)out.push({c,k:'Questionario MiFID mancante',d:'',late:true});if(!d.mandato)out.push({c,k:'Mandato non registrato',d:'',late:true})}});
+  return out.sort((a,b)=>(a.d||'0').localeCompare(b.d||'0'))}
+async function caricaMercati(force){if(MKT&&!force)return MKT;try{const r=await fetch('mercati.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;MKT=await r.json();MKT_ERR=false;try{localStorage.setItem('crm_mkt',JSON.stringify(MKT))}catch(e){}}catch(e){MKT_ERR=true;try{MKT=JSON.parse(localStorage.getItem('crm_mkt')||'null')}catch(_){}}return MKT}
+function clientiEsposti(cats){return DB.clienti.filter(c=>c.tipo==='investitore'&&pf(c).pos.some(p=>cats.includes(p.categoria)))}
+function micBtn(){return `<button type="button" aria-label="Detta" data-mic>${IC.mic}</button>`}
+function bindMic(root){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;root.querySelectorAll('[data-mic]').forEach(b=>{
+  if(!SR){b.style.display='none';return}const ta=b.parentElement.querySelector('textarea');let rec=null;
+  b.onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='it-IT';rec.continuous=true;rec.interimResults=false;const base=ta.value?ta.value.trim()+' ':'';let txt='';
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)txt+=e.results[i][0].transcript+' ';ta.value=base+txt.trim()};
+    rec.onend=()=>{b.classList.remove('rec');rec=null};rec.onerror=()=>{b.classList.remove('rec');rec=null;toast('Dettatura non disponibile')};rec.start();b.classList.add('rec');navigator.vibrate?.(20)}})}
+function autoMic(root){if(!(window.SpeechRecognition||window.webkitSpeechRecognition))return;(root.querySelectorAll?root:document).querySelectorAll('textarea:not([data-nomic])').forEach(ta=>{if(ta.closest('.mic'))return;const w=document.createElement('div');w.className='mic';ta.parentNode.insertBefore(w,ta);w.appendChild(ta);w.insertAdjacentHTML('beforeend',micBtn());bindMic(w)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.tagName==='TEXTAREA'||n.querySelector?.('textarea')))autoMic(n.tagName==='TEXTAREA'?n.parentNode:n)}).observe(document.documentElement,{childList:true,subtree:true});
+function relTime(d){const m=Math.round((Date.now()-new Date(d))/6e4);if(m<1)return'ora';if(m<60)return m+' min fa';const h=Math.round(m/60);if(h<24)return h+' h fa';return fmtD(iso(new Date(d)).slice(0,16))}
+function tickerHTML(){if(!MKT||!(MKT.indici||[]).length)return'';return `<div class="tick">${MKT.indici.map(i=>`<div><b>${esc(i.nome)}</b>${i.valore.toLocaleString('it-IT',{maximumFractionDigits:i.valore<10?4:2})} ${i.var==null?'':`<span class="${i.var>=0?'pos':'neg'}">${i.var>=0?'+':''}${i.var.toFixed(2)}%</span>`}</div>`).join('')}</div>`}
+function trimestre(d=today()){const y=+d.slice(0,4),q=Math.floor((+d.slice(5,7)-1)/3);const from=`${y}-${String(q*3+1).padStart(2,'0')}-01`;const e=new Date(y,q*3+3,0);return {q:q+1,y,from,to:iso(e).slice(0,10),mesi:[0,1,2].map(i=>`${y}-${String(q*3+1+i).padStart(2,'0')}`)}}
+function obiettivoING(){const C=cfg(),t=today(),Q=trimestre();const mese=movTot('raccolta',t.slice(0,8)+'01',t),qt=movTot('raccolta',Q.from,t);
+  const gm=new Date(+t.slice(0,4),+t.slice(5,7),0).getDate(),gg=+t.slice(8,10);const proiez=mese/gg*gm;
+  const meseQ=Q.mesi.indexOf(t.slice(0,7))+1;const minQ=C.objMeseMin*3,targetQ=C.objMese*3;
+  return {mese,qt,proiez,min:C.objMeseMin,target:C.objMese,minQ,targetQ,Q,meseQ,mancaMinQ:Math.max(0,minQ-qt),mancaMinMese:Math.max(0,C.objMeseMin-mese)}}
+function attivitaAperte(cid){return DB.attivita.filter(a=>!a.fatto&&(cid==null||a.cid===cid)).sort((a,b)=>(a.data||'9').localeCompare(b.data||'9'))}
+function attHTML(a,showC){const c=a.cid?byId(a.cid):null;return `<label class="chk ${a.fatto?'done':''}"><input type="checkbox" data-att="${a.id}" ${a.fatto?'checked':''}><span class="grow">${esc(a.testo)}<div class="mut">${a.data?`<span class="pill ${dueClass(a.data)}">${fmtD(a.data)}</span> `:''}${showC&&c?esc(nome(c)):''}</div></span></label>`}
+function bindAtt(root,after){root.querySelectorAll('[data-att]').forEach(i=>i.onchange=async()=>{const a=DB.attivita.find(x=>x.id===i.dataset.att);a.fatto=i.checked;a.chiusa=nowLocal();await save();navigator.vibrate?.(15);after&&after()})}
+function nuovaAttivita(cid,after){const opts=DB.clienti.slice().sort((a,b)=>nome(a).localeCompare(nome(b))).map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(nome(c))}</option>`).join('');
+  const p=sheet(`<h2>Nuova attività</h2><label>Cosa fare</label><textarea id="at" placeholder="es. preparare proposta, chiedere documento, inviare report"></textarea><label>Entro</label><input type="date" id="ad" value="${today()}"><label>Cliente (facoltativo)</label><select id="ac"><option value="">—</option>${opts}</select><div class="acts"><button class="btn" id="as">Salva</button><button class="btn sec" id="ax">Annulla</button></div>`);
+  p.querySelector('#ax').onclick=()=>p.remove();p.querySelector('#as').onclick=async()=>{const t=p.querySelector('#at').value.trim();if(!t){toast('Scrivi l’attività');return}DB.attivita.push({id:uid(),testo:t,data:p.querySelector('#ad').value,cid:p.querySelector('#ac').value,creato:nowLocal()});await save();p.remove();toast('Attività salvata');after&&after()}}
+function nucleo(c){return c.nucleo?DB.clienti.filter(x=>x.nucleo&&x.nucleo.toLowerCase()===c.nucleo.toLowerCase()):[c]}
+function masseCliente(c){return pfTot(c).val+estTot(c)}
+function proposteAperte(){return DB.clienti.filter(c=>c.proposta&&+c.proposta.importo>0&&!['cliente','perso'].includes(c.stato)&&!c.proposta.chiusa)}
 function notizieAperte(){return DB.notizie.filter(n=>!n.chiusa)}
 
 /* ---------- lock ---------- */
@@ -280,7 +332,7 @@ function renderLock(){
       if(pin!==$('#pin2').value){$('#err').textContent='Non coincidono';return}
       const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await deriveKey(pin,salt);
       localStorage.setItem(META_KEY,JSON.stringify({salt:b64(salt),created:new Date().toISOString()}));
-      DB={clienti:[],notizie:[],movimenti:[],ver:2};await save();
+      DB={clienti:[],notizie:[],movimenti:[],attivita:[],ver:2};await save();
       try{navigator.storage?.persist?.()}catch(e){}boot();
     }else{
       try{const k=await deriveKey(pin,ub64(m.salt));DB=await decryptObj(JSON.parse(localStorage.getItem(STORE_KEY)),k);KEY=k;localStorage.setItem(LK,'{"n":0,"u":0}');migrate();PRIV=true;boot()}
@@ -297,8 +349,8 @@ document.addEventListener('visibilitychange',()=>{let sh=document.getElementById
 
 /* ---------- shell ---------- */
 function boot(){armIdle();cfg();render()}
-const TABS=[['oggi','Oggi'],['clienti','Clienti'],['agenda','Agenda'],['portafogli','Portafogli'],['andamento','Andamento'],['piu','Altro']];
-const TITLE={oggi:'Oggi',clienti:'Clienti',agenda:'Agenda',portafogli:'Portafogli',andamento:'Andamento',piu:'Studio e impostazioni'};
+const TABS=[['oggi','Oggi'],['clienti','Clienti'],['agenda','Agenda'],['mercati','Mercati'],['portafogli','Portafogli'],['andamento','Numeri'],['piu','Altro']];
+const TITLE={mercati:'Mercati in tempo reale',oggi:'Oggi',clienti:'Clienti',agenda:'Agenda',portafogli:'Portafogli',andamento:'Numeri e obiettivi',piu:'Studio e impostazioni'};
 function render(){
   $('#app').innerHTML=`<header><h1>${TITLE[VIEW]}</h1><button class="hb" id="srch" aria-label="Cerca">${IC.cerca}</button><button class="hb ${PRIV?'':'on'}" id="eyeBtn" aria-label="${PRIV?'Mostra dati sensibili':'Nascondi dati sensibili'}">${PRIV?IC.occhio:IC.occhioNo}</button><button class="hb" id="lockBtn" aria-label="Blocca">${IC.lucchetto}</button></header>
     <main id="main"></main>
@@ -308,7 +360,7 @@ function render(){
   $('#eyeBtn').onclick=()=>{PRIV=!PRIV;rerender()};$('#lockBtn').onclick=lockNow;
   $('#srch').onclick=()=>{VIEW='clienti';OPEN=null;render();setTimeout(()=>$('#q')?.focus(),30)};
   if($('#fab'))$('#fab').onclick=()=>editCliente(null);
-  ({oggi:viewOggi,clienti:viewClienti,agenda:viewAgenda,portafogli:viewPortafogli,andamento:viewAndamento,piu:viewPiu})[VIEW]();
+  ({mercati:viewMercati,oggi:viewOggi,clienti:viewClienti,agenda:viewAgenda,portafogli:viewPortafogli,andamento:viewAndamento,piu:viewPiu})[VIEW]();
   if(OPEN)openCliente(OPEN);
 }
 function rerender(){const k=OPEN;closeSheets();OPEN=null;render();if(k){OPEN=k;openCliente(k)}}
@@ -326,10 +378,13 @@ function kpi(list){const k={chiamate:list.length,risposto:0,appuntamenti:0,richi
 function lunedi(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d).slice(0,10)}
 function periodo(p){const t=today();if(p==='oggi')return [t,t];if(p==='settimana')return [lunedi(),t];if(p==='mese')return [t.slice(0,8)+'01',t];if(p==='anno')return [t.slice(0,5)+'01-01',t];return [REPORT_D?.[0]||t,REPORT_D?.[1]||t]}
 function movTot(tipo,from,to){return DB.movimenti.filter(m=>m.tipo===tipo&&m.data>=from&&m.data<=to).reduce((a,m)=>a+(+m.importo||0),0)}
+function punteggio(c){let p=0;const liq=+c.liquidita||0;p+=Math.min(40,liq/5000);if(c.temp==='caldo')p+=30;else if(c.temp==='tiepido')p+=12;else if(c.temp==='freddo')p-=10;
+  if(c.scadenza){const g=(new Date(c.scadenza)-new Date())/864e5;if(g>=0&&g<=45)p+=35-g/2}if(c.prossima&&c.prossima.slice(0,10)<today())p+=10;
+  const st=(c.storia||[]).filter(h=>h.tipo==='chiamata');if(st.some(h=>RISPOSTA.includes(h.esito)&&h.esito!=='rifiuto'))p+=10;p-=Math.min(20,(c.tentativi||0)*5);if(c.segnalatoDa)p+=15;return Math.round(p)}
 function codaChiamate(){const t=today();
   const due=DB.clienti.filter(c=>!['perso'].includes(c.stato)&&c.prossima&&c.prossima.slice(0,10)<=t&&c.prossimaNota!=='Appuntamento').sort((a,b)=>a.prossima.localeCompare(b.prossima));
   const mai=DB.clienti.filter(c=>!['cliente','perso','appuntamento'].includes(c.stato)&&!c.prossima&&!chiamato(c)).sort((a,b)=>(+b.liquidita||0)-(+a.liquidita||0));
-  return [...due,...mai]}
+  return [...due.sort((a,b)=>punteggio(b)-punteggio(a)),...mai.sort((a,b)=>punteggio(b)-punteggio(a))]}
 function compleanniOggi(){const t=today().slice(5);return DB.clienti.filter(c=>c.nascitaData&&c.nascitaData.slice(5,10)===t)}
 
 /* ---------- OGGI ---------- */
@@ -351,9 +406,11 @@ function viewOggi(){
   const saluto=h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera';
   const dataL=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   const nx=coda[0];const last=nx?(nx.storia||[]).filter(x=>x.tipo==='chiamata').slice(-1)[0]:null;
-  const sp=ultimi7(l=>l.length);
+  const sp=ultimi7(l=>l.length);const G=obiettivoING(),cmp=scadenzeCompliance(30),att=attivitaAperte().filter(a=>!a.data||a.data<=t);
+  if(!MKT){try{MKT=JSON.parse(localStorage.getItem('crm_mkt')||'null')}catch(e){}caricaMercati(true).then(()=>{if(VIEW==='oggi'&&!document.querySelector('.sheet'))viewOggi()})}
+  const topN=MKT?(MKT.notizie||[]).slice().sort((a,b)=>b.score-a.score).slice(0,3):[];
   $('#main').innerHTML=`
-   <div class="hello"><div class="d">${dataL}</div><div class="g">${saluto}${C.firma?', '+esc(C.firma.split(' ')[0]):''}</div></div>
+   ${tickerHTML()}<div class="hello"><div class="d">${dataL}</div><div class="g">${saluto}${C.firma?', '+esc(C.firma.split(' ')[0]):''}</div></div>
    ${nx?`<div class="next"><div class="k">Prossimo da chiamare · ${coda.length} in coda</div>
       <div class="n">${esc(nome(nx))}</div>
       <div class="m">${[nx.prossimaNota||(chiamato(nx)?'':'Mai chiamato'),nx.liquidita?'liquidità '+SE(nx.liquidita):'',nx.scadenza?'scade il '+fmtD(nx.scadenza):'',last?'ultimo esito: '+ESITO_LBL[last.esito]:''].filter(Boolean).join(' · ')}</div>
@@ -363,20 +420,30 @@ function viewOggi(){
      <div class="kpi"><div class="big">${k.chiamate}<span class="mut" style="font-family:var(--body);font-weight:500">/${C.objCall}</span></div><div class="mut">chiamate oggi</div>${spark(sp)}</div>
      <div class="kpi"><div class="big">${k.risposto}</div><div class="mut">risposte${k.chiamate?' ('+Math.round(k.risposto/k.chiamate*100)+'%)':''}</div></div>
      <div class="kpi"><div class="big">${k.appuntamenti}</div><div class="mut">appuntamenti oggi</div></div></div>
-   <div class="card goal">${ring(yr/C.objRaccolta)}<div class="grow"><b class="disp" style="font-size:17px">Raccolta ${t.slice(0,4)}</b><div class="mut">${SE(yr)||'0 €'} su ${PRIV?'•••':eur(C.objRaccolta)}</div>
-     <div class="row" style="margin-top:8px"><span class="mut grow">Appuntamenti settimana</span><b>${as}/${C.objApt}</b></div><div class="bar" style="margin-top:4px"><div style="width:${Math.min(100,as/C.objApt*100)}%"></div></div></div></div>
+   <div class="card goal" id="ingG">${ring(G.mese/G.target,64,G.mese>=G.min?'var(--ok)':'var(--flag)')}<div class="grow"><b class="disp" style="font-size:17px">Raccolta gestita del mese</b><div class="mut">${SE(G.mese)||'0 €'} · minimo ${PRIV?'•••':eur(G.min)} · obiettivo ${PRIV?'•••':eur(G.target)}</div>
+     <div class="row" style="margin-top:8px"><span class="mut grow">Trimestre Q${G.Q.q} (mese ${G.meseQ}/3)</span><b class="${G.qt>=G.minQ?'pos':''}">${SE(G.qt)||'0 €'}</b></div><div class="bar" style="margin-top:4px"><div style="width:${Math.min(100,G.qt/G.minQ*100)}%;background:${G.qt>=G.minQ?'var(--ok)':'var(--flag)'}"></div></div>
+     <div class="mut" style="margin-top:4px">${G.qt>=G.minQ?'Soglia minima del trimestre raggiunta ✓':'Mancano '+(PRIV?'•••':eur(G.mancaMinQ))+' alla soglia minima del trimestre'}</div>
+     <div class="row" style="margin-top:8px"><span class="mut grow">Appuntamenti settimana · raccolta ${t.slice(0,4)} ${SE(yr)||'0 €'}</span><b>${as}/${C.objApt}</b></div></div></div>
+   ${cmp.length?`<div class="alert r" data-go="cmp">${IC.clessidra}<span class="grow"><b>${cmp.length}</b> ${cmp.length===1?'scadenza documenti/MiFID':'scadenze documenti, MiFID e revisioni'} entro 30 giorni</span></div>`:''}
    ${rib.length?`<div class="alert" data-go="pf">${IC.bilancia}<span class="grow"><b>${rib.length}</b> ${rib.length===1?'portafoglio da ribilanciare':'portafogli da ribilanciare'}</span></div>`:''}
    ${nt.length?`<div class="alert r" data-go="nt">${IC.news}<span class="grow"><b>${nt.length}</b> ${nt.length===1?'notizia tocca':'notizie toccano'} i tuoi clienti</span></div>`:''}
    ${cpl.map(c=>`<div class="alert item" data-id="${c.id}" style="margin-bottom:8px">🎂<span class="grow">Oggi compie ${eta(c.nascitaData)} anni <b>${esc(nome(c))}</b></span></div>`).join('')}
    ${scad.length?`<h3>Scadenze nei prossimi 30 giorni</h3><div class="list">${scad.map(c=>itemHTML(c,'scade il '+fmtD(c.scadenza)+(c.liquidita?' · '+SE(c.liquidita):''))).join('')}</div>`:''}
-   <h3>Da fare oggi${due.length?' ('+due.length+')':''}</h3>
+   <div class="row"><h3 class="grow">Attività${att.length?' ('+att.length+')':''}</h3><button class="btn sm sec" id="natt">+ Attività</button></div>
+   ${att.length?att.map(a=>attHTML(a,true)).join(''):'<div class="empty" style="padding:10px">Nessuna attività in scadenza.</div>'}
+   ${topN.length?`<div class="row"><h3 class="grow">Mercati ora</h3><button class="btn sm sec" id="gomk">Tutte</button></div>${topN.map(n=>newsHTML(n)).join('')}`:''}
+   <h3>Richiami di oggi${due.length?' ('+due.length+')':''}</h3>
    <div class="list">${due.length?due.map(c=>itemHTML(c)).join(''):'<div class="empty">Nessun richiamo per oggi.</div>'}</div>
    <h3>Prossimi appuntamenti</h3>
    <div class="list">${apt.length?apt.map(c=>itemHTML(c,fmtD(c.appuntamento)+(c.aptNota?' · '+esc(c.aptNota):''))).join(''):'<div class="empty">Nessun appuntamento in agenda.</div>'}</div>`;
   bindItems();
   $('#sess')?.addEventListener('click',()=>sessione(0));$('#apri')?.addEventListener('click',()=>openCliente(nx.id));$('#nuovo')?.addEventListener('click',()=>editCliente(null));
-  document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{VIEW='portafogli';PF_TAB=e.dataset.go==='pf'?'ribilanciare':'notizie';render()});
+  document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{if(e.dataset.go==='cmp'){complianceSheet();return}VIEW='portafogli';PF_TAB=e.dataset.go==='pf'?'ribilanciare':'notizie';render()});
+  bindAtt($('#main'),viewOggi);$('#natt').onclick=()=>nuovaAttivita(null,viewOggi);$('#gomk')?.addEventListener('click',()=>{VIEW='mercati';render()});
+  $('#ingG').onclick=()=>{VIEW='andamento';AND_TAB='ing';render()};
+  $('#main').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const l=b.nextElementSibling;l.hidden=!l.hidden});$('#main').querySelectorAll('[data-reg]').forEach(b=>b.style.display='none');
 }
+function complianceSheet(){const L=scadenzeCompliance(30);const p=sheet(`<h2>Documenti, MiFID e revisioni</h2><div class="mut" style="margin-bottom:8px">Scaduti o in scadenza entro 30 giorni. Tocca un cliente per aggiornare.</div><div class="list">${L.map(x=>`<div class="item" data-id="${x.c.id}"><div class="av" style="background:${avCol(x.c)}">${esc(ini(x.c))}</div><div class="grow"><b>${esc(nome(x.c))}</b><div class="mut">${esc(x.k)}${x.d?' · '+fmtDL(x.d):''}</div></div>${x.late?'<span class="pill late">scaduto</span>':'<span class="pill warn">a breve</span>'}</div>`).join('')}</div>`);bindItems(p)}
 
 /* ---------- SESSIONE CHIAMATE ---------- */
 const OBIEZIONI=[['Ho già un consulente','Benissimo, vuol dire che ci tiene. Non le chiedo di cambiare: le propongo 15 minuti per un secondo parere sui numeri. Meglio martedì o giovedì?'],
@@ -467,16 +534,23 @@ function tabScheda(c,box){
     ['Nascita',c.nascitaData||c.nascitaLuogo?S(esc([c.nascitaData?fmtDL(c.nascitaData):'',c.nascitaLuogo].filter(Boolean).join(' – '))):''],['Età',c.nascitaData?eta(c.nascitaData)+' anni':''],
     ['CIF',S(esc(c.cif))],['Fonte',esc(c.fonte)],['Liquidità',c.liquidita?S(eur(c.liquidita)):''],['Scadenza vincolo',c.scadenza?'⏳ '+fmtDL(c.scadenza):''],
     ['Prossima azione',c.prossima?`<span class="pill ${dueClass(c.prossima)}">${fmtD(c.prossima)}</span> ${esc(c.prossimaNota||'')}`:''],
-    ['Appuntamento',c.appuntamento?`📅 ${fmtD(c.appuntamento)} ${esc(c.aptNota||'')}`:''],['Investimenti propri',(c.invEst||[]).length?esc([...new Set(c.invEst.map(x=>x.tipo))].join(', '))+' · '+S(eur(estTot(c))):''],['Tag',esc(c.tag)]].filter(r=>r[1]);
+    ['Appuntamento',c.appuntamento?`📅 ${fmtD(c.appuntamento)} ${esc(c.aptNota||'')}`:''],['Profilo MiFID',c.mifid?.profilo?esc(c.mifid.profilo)+(c.mifid.scadenza?` · <span class="pill ${c.mifid.scadenza<today()?'late':''}">scade ${fmtDL(c.mifid.scadenza)}</span>`:''):''],
+    ['Documenti',c.doc?[c.doc.mandato?'mandato ✓':'',c.doc.privacy?'privacy ✓':'',c.doc.idScad?'doc. scade '+fmtDL(c.doc.idScad):''].filter(Boolean).join(' · '):''],
+    ['Revisione',c.revisione?fmtDL(c.revisione):''],['Segnalato da',c.segnalatoDa&&byId(c.segnalatoDa)?esc(nome(byId(c.segnalatoDa))):''],
+    ['Proposta',c.proposta?.importo?S(eur(c.proposta.importo))+' · '+c.proposta.prob+'%'+(c.proposta.chiusura?' · entro '+fmtD(c.proposta.chiusura):''):''],
+    ['Investimenti propri',(c.invEst||[]).length?esc([...new Set(c.invEst.map(x=>x.tipo))].join(', '))+' · '+S(eur(estTot(c))):''],['Tag',esc(c.tag)]].filter(r=>r[1]);
   const racc=DB.movimenti.filter(m=>m.cid===c.id);
   box.innerHTML=`<div class="card"><table>${rows.map(r=>`<tr><th style="width:38%">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
      ${c.note?`<div style="white-space:pre-wrap;margin-top:8px">${S(esc(c.note))}</div>`:''}</div>
    ${c.appuntamento?`<div class="acts"><a class="btn sm sec" href="${gcal(c)}" target="_blank" rel="noopener">➕ Google Calendar</a><button class="btn sm sec" id="ics">📥 File calendario</button></div>`:''}
+   ${(()=>{const fam=nucleo(c).filter(x=>x.id!==c.id),seg=DB.clienti.filter(x=>x.segnalatoDa===c.id);return (fam.length?`<h3>${esc(c.nucleo)} · masse ${SE(nucleo(c).reduce((a,x)=>a+masseCliente(x),0))}</h3><div class="list">${fam.map(x=>itemHTML(x,esc(x.ruolo||'')+' · '+SE(masseCliente(x)))).join('')}</div>`:'')+(seg.length?`<h3>Ha segnalato ${seg.length}</h3><div class="list">${seg.map(x=>itemHTML(x,STATO_LBL[x.stato])).join('')}</div>`:'')})()}
+   <div class="row"><h3 class="grow">Attività</h3><button class="btn sm sec" id="natc">+ Attività</button></div>
+   <div id="attc">${attivitaAperte(c.id).map(a=>attHTML(a)).join('')||'<div class="mut" style="padding:4px 2px 8px">Nessuna attività aperta.</div>'}</div>
    <h3>Raccolta e fatturato di questo cliente</h3>
    <div class="card">${racc.length?`<table>${racc.sort((a,b)=>b.data.localeCompare(a.data)).map(m=>`<tr><td>${fmtD(m.data)}</td><td>${m.tipo==='raccolta'?'Raccolta':'Fatturato'}</td><td class="r">${S(eur(m.importo))}</td><td class="r"><button class="btn sm sec" data-dm="${m.id}">✕</button></td></tr>`).join('')}</table>`:'<div class="mut">Nessun movimento.</div>'}
      <div class="acts"><button class="btn sm" id="am">+ Raccolta / fatturato</button><button class="btn sm sec" id="pr">Imposta richiamo</button><button class="btn sm sec" id="memo">Memo Outlook</button></div></div>`;
   box.querySelector('#ics')?.addEventListener('click',()=>download('appuntamento-'+(c.cognome||c.nome)+'.ics',icsFile([evApt(c)]),'text/calendar'));
-  box.querySelector('#am').onclick=()=>addMovimento(c);
+  box.querySelector('#am').onclick=()=>addMovimento(c);bindItems(box);bindAtt(box,()=>openCliente(c.id,'scheda'));box.querySelector('#natc').onclick=()=>nuovaAttivita(c.id,()=>openCliente(c.id,'scheda'));
   box.querySelectorAll('[data-dm]').forEach(b=>b.onclick=async()=>{if(!confirm('Eliminare il movimento?'))return;DB.movimenti=DB.movimenti.filter(m=>m.id!==b.dataset.dm);await save();openCliente(c.id,'scheda')});
   box.querySelector('#pr').onclick=()=>{const p=sheet(`<h2>Prossima azione</h2><label>Quando</label><input type="datetime-local" id="pd" value="${c.prossima||plusDays(1)}"><label>Cosa</label><input id="pn" value="${esc(c.prossimaNota||'Richiamare')}"><label class="row" style="color:var(--ink)"><input type="checkbox" id="pg" style="width:auto"> aggiungi a Google Calendar</label><div class="acts"><button class="btn" id="ps">Salva</button><button class="btn sec" id="pc">Togli</button></div>`);
     p.querySelector('#ps').onclick=async()=>{c.prossima=p.querySelector('#pd').value;c.prossimaNota=p.querySelector('#pn').value;await save();if(p.querySelector('#pg').checked)window.open(gcalGen('Richiamo '+nome(c)+': '+c.prossimaNota,c.prossima,15,c.tel?'Tel '+c.tel:''),'_blank');openCliente(c.id,'scheda')};
@@ -513,14 +587,14 @@ function waTemplates(c){
   const p=sheet(`<h2>WhatsApp a ${esc(nome(c))}</h2><div class="mut" style="margin-bottom:8px">Scegli un testo: lo puoi modificare prima di inviarlo.</div>
    ${T.map((t,i)=>`<button class="tpl" data-i="${i}"><b>${t[0]}</b><span class="mut">${esc(t[1]?t[1].slice(0,90)+'…':'Apri la chat vuota')}</span></button>`).join('')}`);
   p.querySelectorAll('.tpl').forEach(b=>b.onclick=()=>{const t=T[+b.dataset.i];
-    const q=sheet(`<h2>${esc(t[0])}</h2><textarea id="wt" style="min-height:180px">${esc(t[1])}</textarea><div class="acts"><button class="btn wa" id="ws">${IC.chat} Apri WhatsApp</button><button class="btn sec" id="wx">Annulla</button></div>`);
+    const q=sheet(`<h2>${esc(t[0])}</h2><textarea data-nomic id="wt" style="min-height:180px">${esc(t[1])}</textarea><div class="acts"><button class="btn wa" id="ws">${IC.chat} Apri WhatsApp</button><button class="btn sec" id="wx">Annulla</button></div>`);
     q.querySelector('#wx').onclick=()=>q.remove();
     q.querySelector('#ws').onclick=async()=>{const txt=q.querySelector('#wt').value;window.open('https://wa.me/'+waNum(c.tel)+(txt?'?text='+encodeURIComponent(txt):''),'_blank');c.storia.push({id:uid(),tipo:'nota',nota:'WhatsApp: '+t[0],data:nowLocal()});await save();closeSheets();openCliente(c.id,'storico')}});
 }
 function memo(c){
   const last=(c.storia||[]).filter(h=>h.tipo==='chiamata').slice(-1)[0];const T=pfTot(c);
   const m=`Cliente: ${nome(c)}${c.cif?' (CIF '+c.cif+')':''}\nData: ${fmtD(nowLocal())}\nSituazione conto: ${c.liquidita?'liquidità circa '+eur(c.liquidita):'—'}${T.val?' · portafoglio '+eur(T.val):''}${(c.invEst||[]).length?' · investimenti propri: '+[...new Set(c.invEst.map(x=>x.tipo))].join(', ')+' ('+eur(estTot(c))+')':''}\nCosa è successo: ${last?(ESITO_LBL[last.esito]||'')+(last.nota?' – '+last.nota:''):'—'}\nCosa proposto: \nEsito / prossimo passo: ${c.appuntamento&&c.appuntamento>=nowLocal()?'appuntamento '+fmtD(c.appuntamento):(c.prossima?(c.prossimaNota||'richiamo')+' '+fmtD(c.prossima):'—')}`;
-  const p=sheet(`<h2>Memo per Outlook</h2><textarea id="mt" style="min-height:200px">${esc(m)}</textarea><div class="acts"><button class="btn" id="mc">Copia</button><button class="btn sec" id="mx">Chiudi</button></div>`);
+  const p=sheet(`<h2>Memo per Outlook</h2><textarea data-nomic id="mt" style="min-height:200px">${esc(m)}</textarea><div class="acts"><button class="btn" id="mc">Copia</button><button class="btn sec" id="mx">Chiudi</button></div>`);
   p.querySelector('#mc').onclick=()=>copy(p.querySelector('#mt').value);p.querySelector('#mx').onclick=()=>p.remove();
 }
 function addMovimento(c){
@@ -617,7 +691,7 @@ function reportWA(c){
   const righe=P.pos.map(p=>{const v=+p.valore||+p.investito||0,r=p.investito?(v-p.investito)/p.investito*100:0;return `• ${p.nome}${p.isin?' ('+p.isin+')':''}: ${eur(v)}${p.investito?' ('+pct(r)+')':''}`}).join('\n');
   const t=`Buongiorno ${c.nome||''},\nle invio il riepilogo del suo portafoglio al ${fmtDL(P.agg||today())}.\n\nValore complessivo: ${eur(T.val)}\nImporto investito: ${eur(T.inv)}\nVariazione: ${T.gain>=0?'+':''}${eur(T.gain)} (${pct(T.perc)})\n\nComposizione:\n${cats.map(x=>`• ${x.k}: ${x.w.toFixed(0)}%`).join('\n')}\n\nProdotti:\n${righe}\n\n[commento: scrivi qui due righe sul periodo]\n\nSe vuole ne parliamo con una telefonata di 15 minuti.\n${C.firma}\n\nValori indicativi alla data indicata: fa fede la rendicontazione ufficiale. I rendimenti passati non sono indicativi di quelli futuri.`;
   const s=sheet(`<h2>Report per ${esc(nome(c))}</h2><div class="mut">Controlla e completa il commento prima di inviare. Il testo parte da WhatsApp, non da questa app.</div>
-   <textarea id="rt" style="min-height:300px;margin-top:8px">${esc(t)}</textarea>
+   <textarea data-nomic id="rt" style="min-height:300px;margin-top:8px">${esc(t)}</textarea>
    <div class="acts">${c.tel?'<button class="btn wa" id="rw">Apri WhatsApp</button>':''}<button class="btn sec" id="rc">Copia</button>${navigator.share?'<button class="btn sec" id="rs">Condividi</button>':''}<button class="btn sec" id="rx">Chiudi</button></div>`);
   const log=async()=>{c.storia.push({id:uid(),tipo:'report',nota:'Report portafoglio inviato via WhatsApp',data:nowLocal()});await save()};
   s.querySelector('#rw')?.addEventListener('click',async()=>{const txt=s.querySelector('#rt').value;if(txt.includes('[commento')&&!confirm('Il commento è ancora da completare. Inviare comunque?'))return;window.open('https://wa.me/'+waNum(c.tel)+'?text='+encodeURIComponent(txt),'_blank');await log()});
@@ -661,6 +735,30 @@ function viewPortafogli(){
   }
   bindItems(box);
 }
+const MK_GRUPPI=[['tutte','Tutte'],['clienti','Per i miei clienti'],['tassi','Tassi e BCE'],['borse','Borse'],['materie','Oro e materie prime'],['risparmio','Risparmio e fisco']];
+function mkFiltro(n){const t=(n.titolo+' '+n.desc).toLowerCase(),f=MK_F;if(f==='tutte')return true;if(f==='clienti')return clientiEsposti(n.categorie||[]).length>0;
+  if(f==='tassi')return /bce|fed|tass|spread|btp|inflaz|bund/.test(t);if(f==='borse')return /borsa|piazza affari|ftse|wall street|nasdaq|s&p|dax|stoxx|titol/.test(t);if(f==='materie')return /oro|petrolio|brent|materie|gas/.test(t);if(f==='risparmio')return /risparm|deposit|mutu|pension|tfr|fisco|manovra|tass[ae]\b|bollo/.test(t);return true}
+async function viewMercati(force){
+  const box=$('#main');if(!MKT||force)box.innerHTML='<div class="empty">Carico le notizie…</div>';
+  await caricaMercati(force);if(VIEW!=='mercati')return;
+  if(!MKT){box.innerHTML=`<div class="empty">Notizie non disponibili ora. Controlla la connessione e riprova.<div class="acts" style="justify-content:center"><button class="btn" id="mr">Riprova</button></div></div>`;$('#mr').onclick=()=>viewMercati(true);return}
+  const ns=(MKT.notizie||[]).filter(mkFiltro);const top=(MKT.notizie||[]).slice().sort((a,b)=>b.score-a.score).slice(0,3);
+  box.innerHTML=`${tickerHTML()}
+   <div class="row" style="margin-bottom:8px"><span class="mut grow">Aggiornato ${MKT.aggiornato?relTime(MKT.aggiornato):'—'}${MKT_ERR?' · offline, ultima copia':''} · ogni ora dalle 7 alle 19</span><button class="btn sm sec" id="mr">Aggiorna</button></div>
+   ${MK_F==='tutte'&&top.length?`<h3 style="margin-top:4px">Le più importanti</h3>${top.map(n=>newsHTML(n,true)).join('')}<h3>Tutte le notizie</h3>`:''}
+   <div class="chips">${MK_GRUPPI.map(g=>`<button data-mf="${g[0]}" class="${MK_F===g[0]?'on':''}">${g[1]}</button>`).join('')}</div>
+   ${ns.length?ns.map(n=>newsHTML(n)).join(''):'<div class="empty">Nessuna notizia per questo filtro.</div>'}
+   <div class="mut" style="text-align:center;margin:12px 0">Fonti: titoli pubblici RSS (ANSA, Il Sole 24 Ore, Google News). Apri l’articolo per leggerlo dalla fonte.</div>`;
+  $('#mr').onclick=()=>viewMercati(true);
+  box.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{MK_F=b.dataset.mf;viewMercati()});
+  box.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{const n=MKT.notizie.find(x=>x.link===b.dataset.reg);if(!n)return;
+    if(DB.notizie.some(x=>x.link===n.link)){toast('Già registrata');return}
+    DB.notizie.push({id:uid(),titolo:n.titolo,data:n.data.slice(0,10),impatto:'',categorie:n.categorie||[],isin:'',azione:'',fonte:n.fonte,link:n.link});save().then(()=>toast('Aggiunta a Portafogli › Notizie'))});
+  box.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const l=b.nextElementSibling;l.hidden=!l.hidden});bindItems(box);
+}
+function newsHTML(n,big){const cl=clientiEsposti(n.categorie||[]);return `<div class="news" ${big?'style="border-left:4px solid var(--flag)"':''}><a href="${esc(n.link)}" target="_blank" rel="noopener"><div class="t">${esc(n.titolo)}</div>${n.desc&&big?`<div class="mut" style="margin-top:4px">${esc(n.desc.slice(0,180))}</div>`:''}</a>
+  <div class="mut" style="margin-top:6px">${esc(n.fonte)} · ${relTime(n.data)}</div>${(n.categorie||[]).length?`<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${n.categorie.slice(0,2).map(c=>`<span class="pill">${esc(c)}</span>`).join('')}</div>`:''}
+  <div class="acts" style="margin-top:6px">${cl.length?`<button class="btn sm sec" data-exp>👥 ${cl.length} ${cl.length===1?'cliente esposto':'clienti esposti'}</button><div hidden class="list" style="width:100%">${cl.map(c=>itemHTML(c,SE(pf(c).pos.filter(p=>(n.categorie||[]).includes(p.categoria)).reduce((a,p)=>a+(+p.valore||+p.investito||0),0)))).join('')}</div>`:''}<button class="btn sm sec" data-reg="${esc(n.link)}">Registra</button></div></div>`}
 function editNotizia(id){
   const n=id?DB.notizie.find(x=>x.id===id):{data:today(),categorie:[],impatto:'negativo'};
   const s=sheet(`<h2>${id?'Modifica notizia':'Nuova notizia di mercato'}</h2>
@@ -729,10 +827,21 @@ const kfmt=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?Math.roun
 function mesiUltimi(n){const out=[];const d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(iso(x).slice(0,7))}return out}
 const ML=['G','F','M','A','M','G','L','A','S','O','N','D'];
 function viewAndamento(){
-  $('#main').innerHTML=`<div class="seg">${[['raccolta','Raccolta'],['fatturato','Fatturato'],['chiamate','Report chiamate'],['pipeline','Pipeline']].map(t=>`<button data-t="${t[0]}" class="${AND_TAB===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="anc"></div>`;
+  $('#main').innerHTML=`<div class="seg">${[['ing','Obiettivo ING'],['raccolta','Raccolta'],['fatturato','Fatturato'],['chiamate','Chiamate'],['pipeline','Pipeline']].map(t=>`<button data-t="${t[0]}" class="${AND_TAB===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="anc"></div>`;
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{AND_TAB=b.dataset.t;viewAndamento()});
   const box=$('#anc'),C=cfg(),t=today(),y=t.slice(0,4);
-  if(AND_TAB==='raccolta'||AND_TAB==='fatturato'){
+  if(AND_TAB==='ing'){
+    const G=obiettivoING();const ms=mesiUltimi(6);const per=ms.map(m=>({l:ML[+m.slice(5)-1],v:DB.movimenti.filter(x=>x.tipo==='raccolta'&&x.data.slice(0,7)===m).reduce((a,x)=>a+(+x.importo||0),0)}));
+    const qs=[0,1,2,3].map(i=>{const d=new Date();d.setMonth(d.getMonth()-3*i);const Q=trimestre(iso(d).slice(0,10));return {Q,v:movTot('raccolta',Q.from,Q.to)}}).reverse();
+    const pipe=proposteAperte().reduce((a,c)=>a+c.proposta.importo*c.proposta.prob/100,0);
+    box.innerHTML=`<div class="card"><div class="grid3"><div class="stat"><div class="big" style="font-size:17px">${SE(G.mese)||'0 €'}</div><div class="mut">questo mese</div></div><div class="stat"><div class="big" style="font-size:17px">${SE(G.proiez)}</div><div class="mut">proiezione fine mese</div></div><div class="stat"><div class="big" style="font-size:17px">${SE(pipe)}</div><div class="mut">pipeline pesata</div></div></div>
+      <div class="mut" style="margin-top:10px">Minimo ${PRIV?'•••':eur(G.min)}/mese (verifica trimestrale ${PRIV?'•••':eur(G.minQ)}), obiettivo ${PRIV?'•••':eur(G.target)}/mese.</div>
+      <div class="bar" style="margin-top:8px"><div style="width:${Math.min(100,G.mese/G.target*100)}%;background:${G.mese>=G.min?'var(--ok)':'var(--flag)'}"></div></div>
+      <div class="mut" style="margin-top:4px">${G.mese>=G.min?'Minimo del mese raggiunto ✓':'Mancano '+(PRIV?'•••':eur(G.mancaMinMese))+' al minimo del mese'}</div></div>
+     <div class="card"><b>Raccolta per mese</b> <span class="mut">(tratteggio = minimo)</span>${lineChart(per,null,G.min)}</div>
+     <div class="card"><b>Verifica trimestrale</b><table>${qs.map(x=>`<tr><td>Q${x.Q.q} ${x.Q.y}</td><td class="r">${SE(x.v)||'0 €'}</td><td class="r">${x.v>=G.minQ?'<span class="pill" style="background:#dff3e6;color:var(--ok)">ok</span>':(x.Q.to>=today()?'<span class="pill warn">in corso</span>':x.v?'<span class="pill late">sotto soglia</span>':'<span class="mut">nessun dato</span>')}</td></tr>`).join('')}</table></div>
+     <div class="mut">Registra la raccolta con “+ Raccolta / fatturato” nella scheda cliente. Valori da contratto: modificabili in Altro.</div>`;
+  }else if(AND_TAB==='raccolta'||AND_TAB==='fatturato'){
     const tipo=AND_TAB==='raccolta'?'raccolta':'fatturato';const ms=mesiUltimi(12);
     const per=ms.map(m=>({l:ML[+m.slice(5)-1],v:DB.movimenti.filter(x=>x.tipo===tipo&&x.data.slice(0,7)===m).reduce((a,x)=>a+(+x.importo||0),0)}));
     const anno=movTot(tipo,y+'-01-01',t),mese=movTot(tipo,t.slice(0,8)+'01',t),prec=movTot(tipo,(y-1)+'-01-01',(y-1)+t.slice(4));
@@ -757,7 +866,7 @@ function viewAndamento(){
      ${all.length?`<div class="card"><b>Esiti</b>${barChart(perEsito)}</div>`:''}
      <div class="chips">${[['tutti','Tutti'],...ESITI].map(e=>`<button data-f="${e[0]}" class="${RC_F===e[0]?'on':''}">${e[1]}</button>`).join('')}</div>
      <div class="list">${list.length?list.map(h=>`<div class="item" data-id="${h.c.id}"><div class="av">${esc(ini(h.c))}</div><div class="grow"><b>${esc(nome(h.c))}</b> <span class="pill">${esc(ESITO_LBL[h.esito]||'')}</span><div class="mut">${fmtD(h.data)}${h.nota?' · '+S(esc(h.nota)):''}</div></div></div>`).join(''):'<div class="empty">Nessuna chiamata nel periodo.</div>'}</div>
-     <div class="card"><b>Resoconto da copiare</b><textarea id="rt" style="min-height:150px;margin-top:6px">${esc(testo)}</textarea>
+     <div class="card"><b>Resoconto da copiare</b><textarea data-nomic id="rt" style="min-height:150px;margin-top:6px">${esc(testo)}</textarea>
      <div class="acts"><button class="btn" id="cp">Copia</button>${navigator.share?'<button class="btn sec" id="sh">Condividi</button>':''}<button class="btn sec" id="csv">Esporta CSV</button></div></div>`;
     box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{RC_P=b.dataset.p;if(RC_P==='custom')REPORT_D=[f,to];viewAndamento()});
     box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{RC_F=b.dataset.f;viewAndamento()});
@@ -766,8 +875,13 @@ function viewAndamento(){
     $('#csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('chiamate-'+f+'_'+to+'.csv','﻿'+['Data;Nome;Cognome;Cellulare;Esito;Note',...all.map(h=>[h.data.replace('T',' '),h.c.nome,h.c.cognome,h.c.tel,ESITO_LBL[h.esito],h.nota].map(q).join(';'))].join('\r\n'),'text/csv')};
     bindItems(box);
   }else{
+    const pr=proposteAperte().sort((a,b)=>(a.proposta.chiusura||'9').localeCompare(b.proposta.chiusura||'9'));const pes=pr.reduce((a,c)=>a+c.proposta.importo*c.proposta.prob/100,0),lor=pr.reduce((a,c)=>a+c.proposta.importo,0);
+    const ref={};DB.clienti.forEach(c=>{if(c.segnalatoDa&&byId(c.segnalatoDa)){const r=ref[c.segnalatoDa]=ref[c.segnalatoDa]||{c:byId(c.segnalatoDa),n:0,cl:0};r.n++;if(c.stato==='cliente'||c.tipo==='investitore')r.cl++}});const rk=Object.values(ref).sort((a,b)=>b.n-a.n).slice(0,10);
+    const head=`<div class="card"><div class="grid3"><div class="stat"><div class="big">${pr.length}</div><div class="mut">proposte aperte</div></div><div class="stat"><div class="big" style="font-size:17px">${SE(lor)||'0 €'}</div><div class="mut">valore</div></div><div class="stat"><div class="big" style="font-size:17px">${SE(pes)||'0 €'}</div><div class="mut">pesato per probabilità</div></div></div></div>
+     ${pr.length?`<div class="list">${pr.map(c=>itemHTML(c,SE(c.proposta.importo)+' · '+c.proposta.prob+'%'+(c.proposta.chiusura?' · <span class="pill '+dueClass(c.proposta.chiusura)+'">'+fmtD(c.proposta.chiusura)+'</span>':''))).join('')}</div>`:'<div class="empty">Nessuna proposta aperta. Aggiungila nella scheda cliente → Modifica → Proposta in corso.</div>'}
+     ${rk.length?`<h3>Chi ti segnala di più</h3><div class="list">${rk.map(r=>itemHTML(r.c,r.n+' segnalati · '+r.cl+' diventati clienti')).join('')}</div>`:''}<h3>Per stato</h3>`;
     const rows=STATI.map(s=>{const cs=DB.clienti.filter(c=>c.stato===s);return {s,n:cs.length,v:cs.reduce((a,c)=>a+(+c.liquidita||0),0),cs}});const max=Math.max(1,...rows.map(r=>r.n));
-    box.innerHTML=rows.map(r=>`<div class="card"><div class="row"><div class="grow"><b>${STATO_LBL[r.s]}</b> <span class="mut">· ${r.n}</span></div><div class="mut">${SE(r.v)}</div></div>
+    box.innerHTML=head+rows.map(r=>`<div class="card"><div class="row"><div class="grow"><b>${STATO_LBL[r.s]}</b> <span class="mut">· ${r.n}</span></div><div class="mut">${SE(r.v)}</div></div>
       <div class="bar" style="margin-top:8px"><div style="width:${r.n/max*100}%;background:var(--pri2)"></div></div>
       ${r.cs.length?`<details><summary>Vedi ${r.n}</summary><div class="list" style="margin-top:8px">${r.cs.slice(0,50).map(c=>itemHTML(c)).join('')}</div></details>`:''}</div>`).join('');
     bindItems(box);
@@ -789,6 +903,20 @@ function editCliente(id){
    <div class="grid2"><div><label>Liquidità (€)</label><input id="f_liq" type="number" inputmode="numeric" value="${esc(c.liquidita)}"></div><div><label>CIF</label><input id="f_cif" value="${esc(c.cif)}"></div></div>
    <label>Scadenza deposito / vincolo</label><input id="f_scad" type="date" value="${esc(c.scadenza)}">
    <label>Prossima azione</label><div class="grid2"><input id="f_pd" type="datetime-local" value="${esc(c.prossima)}"><input id="f_pn" placeholder="es. Richiamare" value="${esc(c.prossimaNota)}"></div>
+   <details class="card" style="margin-top:12px" ${c.nucleo||c.segnalatoDa?'open':''}><summary><b>Famiglia e segnalazioni</b></summary>
+    <div class="grid2"><div><label>Nucleo familiare</label><input id="f_nuc" list="nucl" placeholder="es. Famiglia Rossi" value="${esc(c.nucleo)}"><datalist id="nucl">${[...new Set(DB.clienti.map(x=>x.nucleo).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+    <div><label>Ruolo</label><select id="f_ruo">${['','Titolare','Coniuge','Figlio/a','Genitore','Cointestatario','Altro'].map(x=>`<option ${c.ruolo===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <label>Segnalato da</label><select id="f_seg"><option value="">—</option>${DB.clienti.filter(x=>x.id!==c.id).sort((a,b)=>nome(a).localeCompare(nome(b))).map(x=>`<option value="${x.id}" ${c.segnalatoDa===x.id?'selected':''}>${esc(nome(x))}</option>`).join('')}</select></details>
+   <details class="card" ${c.mifid?.data||c.doc?.idScad||c.tipo==='investitore'?'open':''}><summary><b>Compliance e documenti</b></summary>
+    <div class="grid2"><div><label>Questionario MiFID del</label><input id="f_md" type="date" value="${esc(c.mifid?.data)}"></div><div><label>Profilo di rischio</label><select id="f_mp">${['','Prudente','Moderato','Bilanciato','Dinamico','Aggressivo'].map(x=>`<option ${c.mifid?.profilo===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <div class="grid2"><div><label>Scadenza MiFID</label><input id="f_ms" type="date" value="${esc(c.mifid?.scadenza)}"></div><div><label>Scadenza documento</label><input id="f_ds" type="date" value="${esc(c.doc?.idScad)}"></div></div>
+    <div class="mut" style="margin-top:4px">Se lasci vuota la scadenza MiFID la calcolo a 3 anni: verifica la regola ING.</div>
+    <label class="row" style="color:var(--ink)"><input type="checkbox" id="f_mand" style="width:auto" ${c.doc?.mandato?'checked':''}> mandato / contratto firmato</label>
+    <label class="row" style="color:var(--ink)"><input type="checkbox" id="f_priv" style="width:auto" ${c.doc?.privacy?'checked':''}> consenso privacy raccolto</label>
+    <label>Prossima revisione del portafoglio</label><input id="f_rev" type="date" value="${esc(c.revisione)}"></details>
+   <details class="card" ${c.proposta?.importo?'open':''}><summary><b>Proposta in corso</b></summary>
+    <div class="grid2"><div><label>Importo (€)</label><input id="f_pi" type="number" inputmode="numeric" value="${esc(c.proposta?.importo)}"></div><div><label>Probabilità</label><select id="f_pp">${[10,25,50,75,90].map(x=>`<option value="${x}" ${+(c.proposta?.prob||50)===x?'selected':''}>${x}%</option>`).join('')}</select></div></div>
+    <label>Chiusura prevista</label><input id="f_pc" type="date" value="${esc(c.proposta?.chiusura)}"></details>
    <label>Tag</label><input id="f_tag" placeholder="es. campagna 15, pensionato, Genova" value="${esc(c.tag)}">
    <label>Note</label><textarea id="f_note">${esc(c.note)}</textarea>
    <div class="acts"><button class="btn" id="fs">Salva</button><button class="btn sec" id="fx">Annulla</button>${id?'<button class="btn warn" id="fd">Elimina</button>':''}</div>`);
@@ -799,7 +927,11 @@ function editCliente(id){
     const v=k=>s.querySelector('#f_'+k).value.trim();if(!v('nome')){toast('Serve il nome');return}
     const tel=v('tel');if(tel&&digits(tel).length>=6){const d=digits(tel).slice(-9);const dup=DB.clienti.find(x=>x.id!==c.id&&digits(x.tel).slice(-9)===d);if(dup&&!confirm('Questo cellulare è già di '+nome(dup)+'. Salvare comunque?'))return}
     const old=c.stato;
-    Object.assign(c,{nome:v('nome'),cognome:v('cognome'),tel,email:v('email'),nascitaData:v('nd'),nascitaLuogo:v('nl'),tipo:v('tipo'),stato:v('stato'),fonte:v('fonte'),liquidita:v('liq')?Number(v('liq')):'',cif:v('cif'),scadenza:v('scad'),prossima:v('pd'),prossimaNota:v('pn'),tag:v('tag'),temp,note:s.querySelector('#f_note').value,agg:nowLocal()});
+    Object.assign(c,{nome:v('nome'),cognome:v('cognome'),tel,email:v('email'),nascitaData:v('nd'),nascitaLuogo:v('nl'),tipo:v('tipo'),stato:v('stato'),fonte:v('fonte'),liquidita:v('liq')?Number(v('liq')):'',cif:v('cif'),scadenza:v('scad'),prossima:v('pd'),prossimaNota:v('pn'),tag:v('tag'),temp,note:s.querySelector('#f_note').value,agg:nowLocal(),nucleo:v('nuc'),ruolo:v('ruo'),segnalatoDa:v('seg'),revisione:v('rev')});
+    c.mifid={data:v('md'),profilo:v('mp'),scadenza:v('ms')};if(c.mifid.data&&!c.mifid.scadenza){const d=new Date(c.mifid.data);d.setFullYear(d.getFullYear()+3);c.mifid.scadenza=iso(d).slice(0,10)}
+    c.doc={idScad:v('ds'),mandato:s.querySelector('#f_mand').checked,privacy:s.querySelector('#f_priv').checked};
+    const pi=v('pi');c.proposta=pi?{importo:+pi,prob:+v('pp'),chiusura:v('pc'),creata:c.proposta?.creata||today()}:null;
+    if(c.tipo==='investitore'&&!c.revisione){const d=new Date();d.setMonth(d.getMonth()+cfg().revMesi);c.revisione=iso(d).slice(0,10)}
     if(c.scadenza&&!c.prossima){const d=new Date(c.scadenza);d.setDate(d.getDate()-15);const t2=iso(d).slice(0,10);c.prossima=(t2<today()?today():t2)+'T10:00';c.prossimaNota='Scadenza vicina: richiamare'}
     if(!id){c.id=uid();c.creato=nowLocal();c.storia=[];c.portafoglio={pos:[],storico:[]};DB.clienti.push(c)}
     else if(old!==c.stato)c.storia.push({id:uid(),tipo:'stato',nota:STATO_LBL[old]+' → '+STATO_LBL[c.stato],data:nowLocal()});
@@ -816,9 +948,10 @@ function viewPiu(){
    <a class="card" href="${STUDIO_URL}" target="_blank" rel="noopener" style="display:block;text-decoration:none;background:var(--pri);color:#fff;border:0"><div style="font-size:20px;font-weight:700">Apri lo Studio →</div><div style="opacity:.85;font-size:14px">Squadra, compiti, “Tu approvi”, notizie, video</div></a>
    <div class="list">${LINKS.map(l=>`<a class="item" href="${l[2]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="av" style="background:#fff4d9">${l[0]}</div><div class="grow"><div style="font-weight:600">${l[1]}</div><div class="mut">${l[3]}</div></div><span class="mut">↗</span></a>`).join('')}</div>
    <h3>Impostazioni</h3>
-   <div class="card"><b>Dati e sicurezza</b><div class="mut">${DB.clienti.length} clienti · ${DB.movimenti.length} movimenti · ${DB.notizie.length} notizie. Tutto solo su questo telefono, cifrato (AES-256). Ultimo salvataggio ${sv}. Ultimo backup: ${DB.lastBackup?fmtD(DB.lastBackup):'<b style="color:var(--red)">mai</b>'}.</div>
+   <div class="card"><b>Dati e sicurezza</b><div class="mut">${DB.clienti.length} clienti · ${DB.attivita.length} attività · ${DB.movimenti.length} movimenti · ${DB.notizie.length} notizie. Tutto solo su questo telefono, cifrato (AES-256). Ultimo salvataggio ${sv}. Ultimo backup: ${DB.lastBackup?fmtD(DB.lastBackup):'<b style="color:var(--red)">mai</b>'}.</div>
     <div class="acts"><button class="btn" id="bk">Scarica backup cifrato</button><label class="btn sec" style="margin:0;color:var(--pri)">Ripristina<input type="file" id="rs" accept=".crm,.json" hidden></label><button class="btn sec" id="cpn">Cambia PIN/password</button></div></div>
-   <div class="card"><b>Obiettivi</b><div class="grid2"><div><label>Raccolta anno (€)</label><input id="o1" type="number" value="${C.objRaccolta}"></div><div><label>Appuntamenti/settimana</label><input id="o2" type="number" value="${C.objApt}"></div><div><label>Chiamate/giorno</label><input id="o3" type="number" value="${C.objCall}"></div><div><label>Soglia ribilanciamento (punti)</label><input id="o4" type="number" value="${C.soglia}"></div></div>
+   <div class="card"><b>Obiettivi</b><div class="grid2"><div><label>Raccolta anno (€)</label><input id="o1" type="number" value="${C.objRaccolta}"></div><div><label>Appuntamenti/settimana</label><input id="o2" type="number" value="${C.objApt}"></div><div><label>Chiamate/giorno</label><input id="o3" type="number" value="${C.objCall}"></div><div><label>Soglia ribilanciamento (punti)</label><input id="o4" type="number" value="${C.soglia}"></div>
+    <div><label>Raccolta minima/mese (€)</label><input id="o6" type="number" value="${C.objMeseMin}"></div><div><label>Obiettivo raccolta/mese (€)</label><input id="o7" type="number" value="${C.objMese}"></div><div><label>Revisione portafoglio ogni (mesi)</label><input id="o8" type="number" value="${C.revMesi}"></div></div>
     <label>Firma nei report ai clienti</label><input id="o5" value="${esc(C.firma)}"><div class="acts"><button class="btn sec" id="os">Salva</button></div></div>
    <div class="card"><b>Importa clienti da CSV</b><div class="mut">Es. export del database Notion o di Excel. Colonne riconosciute: Nome, Cognome, Cellulare/Telefono, Email, Data di nascita, Luogo di nascita, CIF, Liquidità, Stato, Tipo, Fonte, Scadenza, Note. Aggiunge i nuovi, salta i doppioni (stesso cellulare o nome+CIF).</div>
     <div class="acts"><label class="btn sec" style="margin:0;color:var(--pri)">Scegli CSV clienti<input type="file" id="ic" accept=".csv,text/csv" hidden></label></div>
@@ -829,9 +962,9 @@ function viewPiu(){
     <label>Indirizzo</label><input id="pcu" value="${esc(C.pcUrl)}" placeholder="https://…"><label>Chiave di accesso</label><input id="pct" type="password" value="${esc(C.pcToken)}">
     <div class="acts"><button class="btn sec" id="pcs">Salva</button><button class="btn sec" id="pcx">Prova</button><button class="btn" id="pcy">Sincronizza</button></div></div>
    <div class="card"><b>Installazione</b><div class="mut">Android: menu ⋮ di Chrome → “Installa app”. Funziona anche offline.</div></div>
-   <div class="mut" style="text-align:center">CRM Matteo v2.1 · nessun dato lascia il telefono senza il tuo comando</div>`;
+   <div class="mut" style="text-align:center">CRM Matteo v3.0 · nessun dato lascia il telefono senza il tuo comando</div>`;
   $('#bk').onclick=backup;$('#rs').onchange=e=>restore(e.target.files[0]);$('#cpn').onclick=changePin;
-  $('#os').onclick=async()=>{C.objRaccolta=+$('#o1').value||C.objRaccolta;C.objApt=+$('#o2').value||C.objApt;C.objCall=+$('#o3').value||C.objCall;C.soglia=+$('#o4').value||C.soglia;C.firma=$('#o5').value.trim()||C.firma;await save();toast('Salvato')};
+  $('#os').onclick=async()=>{C.objRaccolta=+$('#o1').value||C.objRaccolta;C.objApt=+$('#o2').value||C.objApt;C.objCall=+$('#o3').value||C.objCall;C.soglia=+$('#o4').value||C.soglia;C.firma=$('#o5').value.trim()||C.firma;C.objMeseMin=+$('#o6').value||C.objMeseMin;C.objMese=+$('#o7').value||C.objMese;C.revMesi=+$('#o8').value||C.revMesi;await save();toast('Salvato')};
   $('#ic').onchange=e=>importClienti(e.target.files[0]);$('#ip').onchange=e=>importPortafogli(e.target.files[0]);$('#ec').onclick=exportClienti;$('#ep').onclick=exportPortafogli;
   $('#pcs').onclick=async()=>{C.pcUrl=$('#pcu').value.trim();C.pcToken=$('#pct').value.trim();await save();toast('Salvato')};$('#pcx').onclick=pcTest;$('#pcy').onclick=pcSync;
 }
