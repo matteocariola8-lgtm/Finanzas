@@ -957,17 +957,29 @@ function viewPiu(){
     <div class="acts"><label class="btn sec" style="margin:0;color:var(--pri)">Scegli CSV clienti<input type="file" id="ic" accept=".csv,text/csv" hidden></label></div>
     <div class="mut" style="margin-top:8px">Portafogli: CSV con colonne Cellulare o CIF o Nome+Cognome, Prodotto, ISIN, Categoria, Investito, Valore, Target.</div>
     <div class="acts"><label class="btn sec" style="margin:0;color:var(--pri)">Scegli CSV portafogli<input type="file" id="ip" accept=".csv,text/csv" hidden></label></div></div>
+   <div class="card"><b>Rubrica del telefono</b><div class="mut">Salva i contatti del CRM nella rubrica: si scarica un file .vcf, aprilo e scegli Contatti (o Google). I nomi vengono salvati come “Nome Cognome · tipo” per riconoscerli. Se un contatto c’è già, la rubrica può creare un doppione: usa “Unisci duplicati” nell’app Contatti.</div>
+    <div class="acts"><button class="btn" id="vc1">📇 Tutti (${DB.clienti.filter(c=>c.tel).length})</button><button class="btn sec" id="vc2">Solo investitori</button><button class="btn sec" id="vc3">Solo non investitori</button></div></div>
    <div class="card"><b>Esporta</b><div class="mut">CSV in chiaro (non cifrato): usalo solo tu.</div><div class="acts"><button class="btn sec" id="ec">Clienti CSV</button><button class="btn sec" id="ep">Portafogli CSV</button></div></div>
    <div class="card"><b>Mini PC</b> <span class="pill ${C.pcUrl?'':'late'}">${C.pcUrl?'configurato':'non ancora collegato'}</span><div class="mut">Quando arriva il mini PC: sincronizzazione del blocco cifrato (il mini PC non vede i dati in chiaro), calendario automatico e collegamento con lo Studio.</div>
     <label>Indirizzo</label><input id="pcu" value="${esc(C.pcUrl)}" placeholder="https://…"><label>Chiave di accesso</label><input id="pct" type="password" value="${esc(C.pcToken)}">
     <div class="acts"><button class="btn sec" id="pcs">Salva</button><button class="btn sec" id="pcx">Prova</button><button class="btn" id="pcy">Sincronizza</button></div></div>
    <div class="card"><b>Installazione</b><div class="mut">Android: menu ⋮ di Chrome → “Installa app”. Funziona anche offline.</div></div>
-   <div class="mut" style="text-align:center">CRM Matteo v3.0 · nessun dato lascia il telefono senza il tuo comando</div>`;
+   <div class="mut" style="text-align:center">CRM Matteo v3.1 · nessun dato lascia il telefono senza il tuo comando</div>`;
   $('#bk').onclick=backup;$('#rs').onchange=e=>restore(e.target.files[0]);$('#cpn').onclick=changePin;
   $('#os').onclick=async()=>{C.objRaccolta=+$('#o1').value||C.objRaccolta;C.objApt=+$('#o2').value||C.objApt;C.objCall=+$('#o3').value||C.objCall;C.soglia=+$('#o4').value||C.soglia;C.firma=$('#o5').value.trim()||C.firma;C.objMeseMin=+$('#o6').value||C.objMeseMin;C.objMese=+$('#o7').value||C.objMese;C.revMesi=+$('#o8').value||C.revMesi;await save();toast('Salvato')};
-  $('#ic').onchange=e=>importClienti(e.target.files[0]);$('#ip').onchange=e=>importPortafogli(e.target.files[0]);$('#ec').onclick=exportClienti;$('#ep').onclick=exportPortafogli;
+  $('#ic').onchange=e=>importClienti(e.target.files[0]);$('#ip').onchange=e=>importPortafogli(e.target.files[0]);$('#ec').onclick=exportClienti;$('#vc1').onclick=()=>exportVcf('tutti');$('#vc2').onclick=()=>exportVcf('inv');$('#vc3').onclick=()=>exportVcf('non');$('#ep').onclick=exportPortafogli;
   $('#pcs').onclick=async()=>{C.pcUrl=$('#pcu').value.trim();C.pcToken=$('#pct').value.trim();await save();toast('Salvato')};$('#pcx').onclick=pcTest;$('#pcy').onclick=pcSync;
 }
+function vEsc(t){return String(t||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}
+async function exportVcf(mode){const TL={investitore:'Investitore',ing:'Cliente ING',prospect:'Non cliente'};
+  const L=DB.clienti.filter(c=>c.tel&&(mode==='tutti'||(mode==='inv'?c.tipo==='investitore':c.tipo!=='investitore')));
+  if(!L.length){toast('Nessun contatto con cellulare');return}
+  if(!confirm(`Salvare ${L.length} contatti nella rubrica del telefono? Escono dal CRM cifrato e finiscono nella rubrica (e nel suo backup Google, se attivo).`))return;
+  const v=L.map(c=>{const t=TL[c.tipo]||'';const fn=[c.nome,c.cognome].filter(Boolean).join(' ').trim()||c.tel;
+    return ['BEGIN:VCARD','VERSION:3.0','N:'+vEsc(c.cognome)+';'+vEsc(c.nome)+';;;','FN:'+vEsc(fn+(t?' · '+t:'')),'TEL;TYPE=CELL:'+telNorm(c.tel),c.email?'EMAIL;TYPE=INTERNET:'+vEsc(c.email):'',c.nascitaData?'BDAY:'+c.nascitaData.slice(0,10):'','ORG:'+vEsc(t),'NOTE:'+vEsc('Dal CRM Matteo'+(c.cif?' · CIF '+c.cif:'')),'END:VCARD'].filter(Boolean).join('\r\n')}).join('\r\n')+'\r\n';
+  const name='contatti-crm-'+(mode==='tutti'?'tutti':mode==='inv'?'investitori':'non-investitori')+'-'+today()+'.vcf';
+  try{const f=new File([v],name,{type:'text/vcard'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Contatti CRM'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  download(name,v,'text/vcard');toast(L.length+' contatti: apri il file e scegli Contatti')}
 async function pcTest(){const C=cfg();if(!C.pcUrl){toast('Inserisci l’indirizzo');return}try{const r=await fetch(C.pcUrl.replace(/\/$/,'')+'/health',{headers:{Authorization:'Bearer '+(C.pcToken||'')}});toast(r.ok?'Mini PC raggiungibile ✓':'Errore '+r.status)}catch(e){toast('Mini PC non raggiungibile')}}
 async function pcSync(){const C=cfg();if(!C.pcUrl){toast('Mini PC non configurato');return}
   try{const m=meta();const r=await fetch(C.pcUrl.replace(/\/$/,'')+'/crm/sync',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(C.pcToken||'')},body:JSON.stringify({app:'crm-matteo',v:2,salt:m.salt,data:JSON.parse(localStorage.getItem(STORE_KEY)),saved:DB.saved})});
