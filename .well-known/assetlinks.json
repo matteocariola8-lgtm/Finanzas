@@ -1,8 +1,26 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "it.sagomafinanziaria.twa",
-        "sha256_cert_fingerprints": ["26:2A:29:CC:52:B7:28:2C:23:F6:2E:58:B1:7C:AC:61:62:2E:0A:DA:74:1D:4F:17:E6:96:1D:11:B6:13:F6:1B"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.sagomafinanziaria.twa",
+      "sha256_cert_fingerprints": [
+        "26:2A:29:CC:52:B7:28:2C:23:F6:2E:58:B1:7C:AC:61:62:2E:0A:DA:74:1D:4F:17:E6:96:1D:11:B6:13:F6:1B"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.sagomafinanziaria.bot",
+      "sha256_cert_fingerprints": [
+        "33:33:02:5F:DE:63:82:00:D3:43:04:8A:A9:DE:F4:62:A6:27:4B:6C:7F:B4:18:4C:A8:B4:EB:10:47:2F:23:72"
+      ]
+    }
+  }
+]
