@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2e">
+<meta name="robots" content="noindex,nofollow">
+<title>Bot Trading</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:B;src:url(fonts/bricolage-grotesque-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:B;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:B;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800}
+:root{--bg:#0b1a2e;--card:#12253f;--line:#22344f;--txt:#e8edf5;--mut:#8ea0b8;--gold:#e8aa28;--pos:#62c48c;--neg:#e25c40}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:500 15px/1.4 B,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:17px;font-weight:800;margin:0;color:var(--gold)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--mut)}
+.dot.ok{background:var(--pos)}.dot.ko{background:var(--neg)}
+#statoTxt{font-size:12px;color:var(--mut)}
+main{padding:12px 14px calc(84px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px}
+.big{font-size:32px;font-weight:800;letter-spacing:-.5px}
+.mut{color:var(--mut);font-size:13px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.warn{color:var(--gold)}.error{color:var(--neg)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.sym{font-weight:800;font-size:16px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:700 14px B,system-ui;border:0;border-radius:10px;padding:12px;background:var(--line);color:var(--txt);cursor:pointer}
+button.gold{background:var(--gold);color:var(--bg)}
+button.red{background:var(--neg);color:#fff}
+button.small{padding:7px 10px;font-size:13px}
+button:disabled{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#0e2038;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border-radius:0;padding:10px 2px;font-size:11px;color:var(--mut)}
+nav button.on{color:var(--gold)}
+nav b{display:block;font-size:18px;line-height:1.1}
+input{width:100%;font:500 15px B,system-ui;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0b1a2e;color:var(--txt);margin:4px 0 10px}
+label{font-size:13px;color:var(--mut)}
+svg{width:100%;height:110px;display:block}
+.tag{font-size:11px;padding:2px 7px;border-radius:20px;background:var(--line);color:var(--mut)}
+#toast{position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--gold);color:var(--bg);font-weight:700;padding:12px 14px;border-radius:10px;display:none;z-index:9}
+.hide{display:none}
+.empty{color:var(--mut);text-align:center;padding:14px 0}
+</style>
+</head>
+<body>
+<header><div><h1>Bot Trading</h1><div id="statoTxt"><span class="dot" id="dot"></span><span id="stato">Non collegato</span></div></div>
+<button class="small" onclick="load(true)" aria-label="Aggiorna">Aggiorna</button></header>
+
+<main>
+<section id="v-home">
+  <div class="card"><h2>Valore del conto</h2><div class="big" id="eq">-</div><div class="mut" id="eqd"></div><svg id="curve" viewBox="0 0 600 110" preserveAspectRatio="none"></svg></div>
+  <div class="card"><h2>Mercato</h2><div id="regime" style="font-weight:800;font-size:18px">-</div><div class="mut" id="regimeD"></div></div>
+  <div class="card"><h2>Freni</h2><div id="freni" class="mut">-</div></div>
+  <div class="card"><h2>Comandi</h2>
+    <div class="btns">
+      <button onclick="azione('pausa')">Pausa ingressi</button>
+      <button class="gold" onclick="azione('riprendi')">Riprendi</button>
+      <button onclick="azione('sblocca','Azzerare il blocco per calo dal massimo? Il nuovo riferimento sara\' il valore attuale.')">Sblocca drawdown</button>
+      <button class="red" onclick="chiudiTutto()">Chiudi tutto</button>
+    </div>
+    <p class="mut" style="margin:10px 0 0">Pausa ferma solo i nuovi acquisti: stop e uscite restano attivi. "Chiudi tutto" vende tutte le posizioni e mette in pausa.</p>
+  </div>
+  <div class="card"><h2>Candidati dell'ultimo ciclo</h2><div id="cand" class="mut">-</div><div id="ai" class="mut" style="margin-top:8px"></div></div>
+</section>
+
+<section id="v-pos" class="hide"><div class="card"><h2>Posizioni aperte</h2><div id="pos"></div></div></section>
+<section id="v-ops" class="hide">
+  <div class="card"><h2>Statistiche</h2><div id="stats"></div></div>
+  <div class="card"><h2>Ultime operazioni</h2><div id="ops"></div></div>
+</section>
+<section id="v-log" class="hide"><div class="card"><h2>Diario del bot</h2><div id="log"></div></div></section>
+
+<section id="v-set" class="hide">
+  <div class="card"><h2>Collegamento al bot</h2>
+    <label for="url">Indirizzo del bot (https)</label>
+    <input id="url" type="url" placeholder="https://beelink.tuarete.ts.net" autocomplete="off" inputmode="url">
+    <label for="tok">Codice dell'app (APP_TOKEN)</label>
+    <input id="tok" type="password" placeholder="incolla il codice mostrato dall'installazione" autocomplete="off">
+    <div class="btns"><button class="gold" onclick="salva()">Salva e prova</button><button onclick="esci()">Scollega</button></div>
+    <p class="mut">Il codice resta solo su questo telefono. L'indirizzo lo trovi in Tailscale (consigliato) o nella finestra del tunnel Cloudflare sul mini PC.</p>
+  </div>
+  <div class="card"><h2>Informazioni</h2><p class="mut" style="margin:0">Paper trading su Alpaca: soldi finti. L'app legge lo stato ogni 30 secondi e invia solo i comandi che premi tu, sempre con conferma.</p></div>
+</section>
+</main>
+
+<div id="toast"></div>
+<nav>
+  <button class="on" data-v="home"><b>&#9673;</b>Stato</button>
+  <button data-v="pos"><b>&#9638;</b>Posizioni</button>
+  <button data-v="ops"><b>&#8645;</b>Operazioni</button>
+  <button data-v="log"><b>&#9776;</b>Diario</button>
+  <button data-v="set"><b>&#9881;</b>Impostazioni</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(n,d=2)=>n==null||isNaN(n)?'-':Number(n).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return mem[k]||''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+const mem={};
+let S=null, busy=false;
+
+function toast(t,ms=2600){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms)}
+function cfg(){return{url:store.get('bot_url').replace(/\/+$/,''),tok:store.get('bot_tok')}}
+
+async function api(path,opt={}){
+  const c=cfg(); if(!c.url||!c.tok) throw new Error('Imposta indirizzo e codice in Impostazioni');
+  const r=await fetch(c.url+path,{...opt,headers:{'Authorization':'Bearer '+c.tok,'Content-Type':'application/json'},cache:'no-store'});
+  if(r.status===401) throw new Error('Codice non valido');
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.messaggio||('Errore '+r.status));
+  return j;
+}
+
+async function load(manual){
+  if(busy)return; busy=true;
+  try{ S=await api('/api/stato'); render(); if(manual) toast('Aggiornato'); }
+  catch(e){ $('dot').className='dot ko'; $('stato').textContent=e.message.includes('Failed to fetch')?'Bot non raggiungibile':e.message; if(manual) toast($('stato').textContent); }
+  finally{ busy=false; }
+}
+
+function render(){
+  const c=S.ultimo_ciclo||{};
+  $('dot').className='dot '+(S.cuore_battente?'ok':'ko');
+  $('stato').textContent=(S.cuore_battente?'In funzione':'FERMO')+(S.pausa?' · PAUSA':'')+' · '+(c.market_open?'mercato aperto':'mercato chiuso')+(c.ts?' · '+new Date(c.ts).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'');
+  $('eq').textContent=f(c.equity)+' $';
+  if(S.inizio_giorno&&c.equity){const d=100*(c.equity/S.inizio_giorno-1);$('eqd').innerHTML='Oggi <span class="'+(d>=0?'pos':'neg')+'">'+(d>=0?'+':'')+f(d)+'%</span>'} else $('eqd').textContent='';
+  const e=(S.curva||[]).map(x=>x.equity);
+  if(e.length>1){const mn=Math.min(...e),mx=Math.max(...e);const p=e.map((v,i)=>(i*600/(e.length-1)).toFixed(1)+','+(105-(v-mn)/((mx-mn)||1)*100).toFixed(1)).join(' ');$('curve').innerHTML='<polyline fill="none" stroke="#e8aa28" stroke-width="2.5" points="'+p+'"/>'}
+  const g=c.regime||{}; $('regime').textContent=g.name?g.name.replace('_',' '):'-';
+  $('regimeD').textContent=g.spy?('S&P 500 (SPY) '+f(g.spy)+' · media 200 gg '+f(g.sma200)+' · volatilita\' '+f(100*(g.vol20||0),1)+'%'):'';
+  $('freni').innerHTML=(c.freni||[]).length?c.freni.map(x=>'<div class="warn">• '+esc(x)+'</div>').join(''):'<span class="pos">Nessun freno attivo</span>';
+  $('cand').innerHTML=(c.candidati||[]).length?c.candidati.map(x=>'<div class="row"><span class="sym">'+esc(x.symbol)+'</span><span class="tag">'+esc(x.setup)+'</span><span>'+f(x.score)+'</span></div>').join(''):'<div class="empty">Nessun candidato</div>';
+  $('ai').textContent=c.ai&&c.ai._commento?'Claude: '+c.ai._commento:'';
+
+  const lots=S.posizioni||{}, live=S.posizioni_live||{};
+  const syms=[...new Set([...Object.keys(lots),...Object.keys(live)])];
+  $('pos').innerHTML=syms.length?syms.map(s=>{const l=lots[s]||{},p=live[s]||{};const pl=p.pnl_pct!=null?100*p.pnl_pct:null;
+    return '<div class="row" style="align-items:flex-start"><div><div class="sym">'+esc(s)+' <span class="tag">'+esc(l.setup||'-')+'</span></div>'
+    +'<div class="mut">'+f(p.qty??l.qty,0)+' az. · ingresso '+f(l.entry??p.avg_price)+' · stop '+f(l.stop)+'</div>'
+    +'<div class="mut">ora '+f(p.price)+' · valore '+f(p.value,0)+' $</div></div>'
+    +'<div style="text-align:right"><div class="'+(pl>=0?'pos':'neg')+'" style="font-weight:800">'+(pl==null?'-':(pl>=0?'+':'')+f(pl)+'%')+'</div>'
+    +'<button class="small red" style="margin-top:6px" onclick="chiudi(\''+esc(s)+'\')">Chiudi</button></div></div>'}).join(''):'<div class="empty">Nessuna posizione aperta</div>';
+
+  const st=S.statistiche||{}; const lab={chiuse:'Operazioni chiuse',vincenti_pct:'Vincenti %',pnl_totale:'Risultato chiuso $',media_vincita_pct:'Media vincita %',media_perdita_pct:'Media perdita %',profit_factor:'Profit factor'};
+  $('stats').innerHTML=Object.keys(lab).filter(k=>k in st).map(k=>'<div class="row"><span class="mut">'+lab[k]+'</span><b>'+esc(st[k]??'-')+'</b></div>').join('')||'<div class="empty">Ancora nessuna operazione chiusa</div>';
+  $('ops').innerHTML=(S.operazioni||[]).length?S.operazioni.map(o=>'<div class="row"><div><span class="sym">'+esc(o.symbol)+'</span> <span class="'+(o.side==='buy'?'pos':'neg')+'">'+(o.side==='buy'?'acquisto':'vendita')+'</span><div class="mut">'+new Date(o.ts).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+esc((o.reason||'').slice(0,70))+'</div></div><div style="text-align:right">'+f(o.qty,0)+'<div class="mut">'+f(o.price)+'</div></div></div>').join(''):'<div class="empty">Nessuna operazione</div>';
+  $('log').innerHTML=(S.eventi||[]).length?S.eventi.map(x=>'<div class="row" style="align-items:flex-start"><span class="mut" style="white-space:nowrap">'+new Date(x.ts).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</span><span class="'+esc(x.level)+'" style="flex:1;text-align:right">'+esc(x.text)+'</span></div>').join(''):'<div class="empty">Diario vuoto</div>';
+}
+
+async function azione(a,conferma,extra={}){
+  if(conferma&&!confirm(conferma))return;
+  try{const r=await api('/api/azione',{method:'POST',body:JSON.stringify({azione:a,...extra})});toast(r.messaggio||'Fatto');load()}
+  catch(e){toast('Non riuscito: '+e.message,4000)}
+}
+function chiudi(s){azione('chiudi','Vendere subito tutta la posizione '+s+' a mercato?',{symbol:s})}
+function chiudiTutto(){
+  const t=prompt('Vende TUTTE le posizioni a mercato e mette in pausa gli acquisti.\nScrivi CHIUDI per confermare:');
+  if(t&&t.trim().toUpperCase()==='CHIUDI') azione('chiudi_tutto'); else if(t!==null) toast('Annullato');
+}
+function salva(){
+  const u=$('url').value.trim(), t=$('tok').value.trim();
+  if(!/^https:\/\//i.test(u)){toast('L\'indirizzo deve iniziare con https://');return}
+  if(t.length<16){toast('Codice troppo corto');return}
+  store.set('bot_url',u);store.set('bot_tok',t);toast('Salvato, provo il collegamento');show('home');load(true);
+}
+function esci(){if(confirm('Togliere indirizzo e codice da questo telefono?')){store.del('bot_url');store.del('bot_tok');$('tok').value='';S=null;$('stato').textContent='Non collegato';$('dot').className='dot'}}
+function show(v){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='set'){$('url').value=cfg().url}window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+if(!cfg().url||!cfg().tok) show('set'); else load();
+setInterval(()=>{if(!document.hidden&&cfg().tok)load()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg().tok)load()});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
