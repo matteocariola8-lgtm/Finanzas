@@ -65,6 +65,21 @@
   </section>
 
   <section>
+    <div class="card" id="newsletter">
+      <h3>Un tema a settimana, nella tua email</h3>
+      <p>Ogni venerdì una spiegazione in 5 minuti di lettura, con un numero in euro e la domanda giusta da farsi. Gratis, ci si cancella con un clic.</p>
+      <form name="newsletter" method="POST" action="/iscrizione-ok.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p class="hidden"><label>Non compilare: <input name="bot-field"></label></p>
+        <label class="field" for="nl-email">La tua email</label>
+        <input type="email" id="nl-email" name="email" required autocomplete="email">
+        <label class="check"><input type="checkbox" name="consenso_newsletter" value="si" required>
+          <span>Acconsento a ricevere la newsletter di educazione finanziaria di Sagoma Finanziaria, come descritto nell’<a href="/privacy.html" target="_blank">informativa privacy</a>. Posso cancellarmi in qualsiasi momento.</span></label>
+        <button class="btn" type="submit">Iscriviti</button>
+      </form>
+    </div>
+  </section>
+  <section>
     <h2>Mettere in pratica il metodo</h2>
     <div class="grid">
       <a class="gcard" href="test-liquidita.html"><h3>Mini-test sulla liquidità</h3><p>Sei domande per capire se i tuoi risparmi hanno uno scopo.</p><span>Inizia →</span></a>
