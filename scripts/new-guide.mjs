@@ -69,7 +69,7 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${e(g.description)}">
 <link rel="canonical" href="${url}">
 <link rel="stylesheet" href="../css/style.css?v=20261201">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0f2238">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="it_IT">
