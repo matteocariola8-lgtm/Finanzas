@@ -78,7 +78,7 @@
         <label class="field" for="contatto">Email o telefono</label>
         <input type="text" id="contatto" name="contatto" autocomplete="email" required>
         <label class="check"><input type="checkbox" name="consenso" value="si" id="consenso" required>
-          <span>Acconsento a essere ricontattato da Matteo Cariola in merito a questo test, come descritto nell’<a href="privacy.html" target="_blank">informativa privacy</a>. Posso revocare il consenso in qualsiasi momento.</span></label>
+          <span>Acconsento a essere ricontattato da Sagoma Finanziaria in merito a questo test, come descritto nell’<a href="privacy.html" target="_blank">informativa privacy</a>. Posso revocare il consenso in qualsiasi momento.</span></label>
         <button class="btn" type="submit" id="send">Invia</button>
         <p class="note hidden" id="sent">Grazie, ho ricevuto i tuoi dati. Ti ricontatto appena possibile.</p>
         <p class="note hidden" id="err">Invio non riuscito. Riprova o scrivimi su WhatsApp.</p>
@@ -90,7 +90,7 @@
   </section>
 </main>
 
-<footer><div class="wrap wide"><div class="cols"><a href="index.html">Home</a><a href="metodo.html">Il metodo</a><a href="capire-la-consulenza.html">Capire la consulenza</a><a href="guide/">Guide</a><a href="strumenti/">Strumenti</a><a href="glossario.html">Glossario</a><a href="test-liquidita.html">Mini-test</a><a href="chi-sono.html">Chi sono</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a></div>Sagoma Finanziaria · di Matteo Cariola · P.IVA 01598930111 · contenuti di educazione finanziaria generica, non costituiscono consulenza né sollecitazione all’investimento. Ogni investimento comporta rischi, compresa la possibile perdita del capitale; i rendimenti passati non sono indicativi di quelli futuri.</div></footer>
+<footer><div class="wrap wide"><div class="cols"><a href="index.html">Home</a><a href="metodo.html">Il metodo</a><a href="capire-la-consulenza.html">Capire la consulenza</a><a href="guide/">Guide</a><a href="strumenti/">Strumenti</a><a href="glossario.html">Glossario</a><a href="test-liquidita.html">Mini-test</a><a href="chi-sono.html">Chi siamo</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a></div>Sagoma Finanziaria · P.IVA 01598930111 · contenuti di educazione finanziaria generica, non costituiscono consulenza né sollecitazione all’investimento. Ogni investimento comporta rischi, compresa la possibile perdita del capitale; i rendimenti passati non sono indicativi di quelli futuri.</div></footer>
 
 <script src="js/test.js?v=20261029"></script>
 <script>
@@ -98,7 +98,7 @@
   var T = window.MiniTest, Q = T.QUESTIONS, answers = {}, step = 0;
   var $ = function(id){ return document.getElementById(id); };
   var FONTE = ''; try { FONTE = (new URLSearchParams(location.search).get('v') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 12); } catch (e) {}
-  var WA = 'https://wa.me/393519048233?text=' + encodeURIComponent('Ciao Matteo, ho fatto il test sulla liquidità e vorrei un confronto di 15 minuti.' + (FONTE ? ' (rif. ' + FONTE + ')' : ''));
+  var WA = 'https://wa.me/393519048233?text=' + encodeURIComponent('Ciao, ho fatto il test sulla liquidità e vorrei un confronto di 15 minuti.' + (FONTE ? ' (rif. ' + FONTE + ')' : ''));
 
   function show(id){ ['intro','quiz','result'].forEach(function(s){ $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0,0); }
 
