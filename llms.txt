@@ -1,6 +1,6 @@
 # Sagoma Finanziaria
 
-> Sito di educazione finanziaria generica in italiano, di Matteo Cariola. Contenuti informativi: non costituiscono consulenza, raccomandazione di investimento né sollecitazione all'acquisto di prodotti.
+> Sito di educazione finanziaria generica in italiano. Contenuti informativi: non costituiscono consulenza, raccomandazione di investimento né sollecitazione all'acquisto di prodotti.
 
 ## Guide
 
@@ -28,9 +28,9 @@
 - [Glossario](https://sagomafinanziaria.it/glossario.html): 20 termini di educazione finanziaria spiegati in modo semplice.
 - [Il metodo Sagoma](https://sagomafinanziaria.it/metodo.html): cinque principi per ragionare sui soldi prima di scegliere uno strumento.
 - [Capire la consulenza finanziaria](https://sagomafinanziaria.it/capire-la-consulenza.html): chi può fare consulenza in Italia, come viene pagata, sei domande da fare.
-- [Chi sono](https://sagomafinanziaria.it/chi-sono.html)
+- [Chi siamo](https://sagomafinanziaria.it/chi-sono.html)
 
 ## Note
 
-- Autore: Matteo Cariola, consulente finanziario abilitato all'offerta fuori sede; Sagoma Finanziaria è un'attività di educazione finanziaria.
+- Sagoma Finanziaria è un progetto di educazione finanziaria generica.
 - Feed: https://sagomafinanziaria.it/feed.xml

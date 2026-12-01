@@ -48,7 +48,7 @@ const rel = guides.slice(0, 3);
 const j = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 const jsonLd = [
   j({ '@context':'https://schema.org','@type':'Article',headline:topic.title,description:g.description,inLanguage:'it',
-    author:{'@type':'Person',name:'Matteo Cariola'},publisher:{'@type':'Organization',name:'Sagoma Finanziaria',url:`${SITE}/`},
+    author:{'@type':'Organization',name:'Sagoma Finanziaria'},publisher:{'@type':'Organization',name:'Sagoma Finanziaria',url:`${SITE}/`},
     mainEntityOfPage:url,image:`${SITE}/img/og.png`,datePublished:today,dateModified:today }),
   j({ '@context':'https://schema.org','@type':'FAQPage',mainEntity:g.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}})) }),
   j({ '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
@@ -105,7 +105,7 @@ ${jsonLd}
     ${disclaimer}
   </article>
 </main>
-<footer><div class="wrap wide"><div class="cols"><a href="../index.html">Home</a><a href="../metodo.html">Il metodo</a><a href="../capire-la-consulenza.html">Capire la consulenza</a><a href="../guide/">Guide</a><a href="../strumenti/">Strumenti</a><a href="../glossario.html">Glossario</a><a href="../test-liquidita.html">Mini-test</a><a href="../chi-sono.html">Chi sono</a><a href="../privacy.html">Privacy</a><a href="../cookie.html">Cookie</a></div>Sagoma Finanziaria · di Matteo Cariola · P.IVA 01598930111 · contenuti di educazione finanziaria generica, non costituiscono consulenza né sollecitazione all’investimento. Ogni investimento comporta rischi, compresa la possibile perdita del capitale; i rendimenti passati non sono indicativi di quelli futuri.</div></footer>
+<footer><div class="wrap wide"><div class="cols"><a href="../index.html">Home</a><a href="../metodo.html">Il metodo</a><a href="../capire-la-consulenza.html">Capire la consulenza</a><a href="../guide/">Guide</a><a href="../strumenti/">Strumenti</a><a href="../glossario.html">Glossario</a><a href="../test-liquidita.html">Mini-test</a><a href="../chi-sono.html">Chi siamo</a><a href="../privacy.html">Privacy</a><a href="../cookie.html">Cookie</a></div>Sagoma Finanziaria · P.IVA 01598930111 · contenuti di educazione finanziaria generica, non costituiscono consulenza né sollecitazione all’investimento. Ogni investimento comporta rischi, compresa la possibile perdita del capitale; i rendimenti passati non sono indicativi di quelli futuri.</div></footer>
 <div class="sticky"><a class="btn gold" href="../test-liquidita.html">Fai il mini-test (2 min)</a></div>
 </body>
 </html>
