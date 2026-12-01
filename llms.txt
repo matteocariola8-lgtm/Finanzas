@@ -26,6 +26,8 @@
 - [Calcolatore del fondo di emergenza](https://sagomafinanziaria.it/strumenti/fondo-emergenza.html): mesi di spese essenziali coperti dalla liquidità.
 - [Calcolatore del potere d'acquisto](https://sagomafinanziaria.it/strumenti/potere-acquisto.html): effetto illustrativo dell'inflazione con ipotesi dell'utente.
 - [Glossario](https://sagomafinanziaria.it/glossario.html): 20 termini di educazione finanziaria spiegati in modo semplice.
+- [Il metodo Sagoma](https://sagomafinanziaria.it/metodo.html): cinque principi per ragionare sui soldi prima di scegliere uno strumento.
+- [Capire la consulenza finanziaria](https://sagomafinanziaria.it/capire-la-consulenza.html): chi può fare consulenza in Italia, come viene pagata, sei domande da fare.
 - [Chi sono](https://sagomafinanziaria.it/chi-sono.html)
 
 ## Note
