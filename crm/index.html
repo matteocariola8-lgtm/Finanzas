@@ -223,7 +223,21 @@ async function deriveKey(pin,salt){const base=await crypto.subtle.importKey('raw
 async function encryptObj(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,enc.encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
 async function decryptObj(blob,k){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(blob.iv)},k||KEY,ub64(blob.ct));return JSON.parse(dec.decode(pt))}
 function meta(){try{return JSON.parse(localStorage.getItem(META_KEY)||'null')}catch(e){return null}}
-async function save(){DB.saved=new Date().toISOString();localStorage.setItem(STORE_KEY,JSON.stringify(await encryptObj(DB)))}
+const COLL=['clienti','notizie','movimenti','attivita'];let SNAP={},PINMEM=null,SYNCING=false,SYNCT=null;
+const _nm=(k,v)=>k==='_m'?undefined:v;
+function snapTake(){SNAP={};COLL.forEach(k=>(DB[k]||[]).forEach(x=>{SNAP[x.id]=JSON.stringify(x,_nm)}))}
+function stamp(){const t=new Date().toISOString();DB.del=DB.del||{};const seen={};COLL.forEach(k=>(DB[k]||[]).forEach(x=>{seen[x.id]=1;const s=JSON.stringify(x,_nm);if(SNAP[x.id]!==s){x._m=t;SNAP[x.id]=s}}));Object.keys(SNAP).forEach(id=>{if(!seen[id]){DB.del[id]=t;delete SNAP[id]}})}
+function mergeDB(R){const keep=DB.cfg;const L=DB.del||{},Rd=R.del||{},del={};
+  new Set([...Object.keys(L),...Object.keys(Rd)]).forEach(id=>{del[id]=(L[id]||'')>(Rd[id]||'')?L[id]:Rd[id]});
+  COLL.forEach(k=>{const m=new Map();(R[k]||[]).forEach(x=>m.set(x.id,x));
+    (DB[k]||[]).forEach(x=>{const r=m.get(x.id);if(!r){m.set(x.id,x);return}
+      const win=(x._m||'')>=(r._m||'')?x:r,lose=win===x?r:x;
+      if(Array.isArray(win.storia)&&Array.isArray(lose.storia)){const ids=new Set(win.storia.map(e=>e.id));lose.storia.forEach(e=>{if(!ids.has(e.id))win.storia.push(e)});win.storia.sort((a,b)=>(a.data||'')<(b.data||'')?-1:1)}
+      m.set(x.id,win)});
+    DB[k]=[...m.values()].filter(x=>!(del[x.id]&&del[x.id]>=(x._m||'')))});
+  DB.del=del;DB.cfg=keep;migrate();snapTake()}
+function schedSync(){if(SYNCING||!DB.cfg||!DB.cfg.pcUrl)return;clearTimeout(SYNCT);SYNCT=setTimeout(()=>pcSync(true),15000)}
+async function save(){stamp();DB.saved=new Date().toISOString();localStorage.setItem(STORE_KEY,JSON.stringify(await encryptObj(DB)));schedSync()}
 function migrate(){DB.notizie=DB.notizie||[];DB.movimenti=DB.movimenti||[];DB.attivita=DB.attivita||[];DB.ver=2;
   DB.clienti.forEach(c=>{if(c.cognome===undefined){const p=(c.nome||'').trim().split(/\s+/);if(p.length>1){c.cognome=p.pop();c.nome=p.join(' ')}else c.cognome=''}
     if(!c.tipo)c.tipo=c.stato==='cliente'?'ing':'prospect';c.storia=c.storia||[];c.portafoglio=c.portafoglio||{pos:[],storico:[]};
@@ -332,15 +346,15 @@ function renderLock(){
       if(pin!==$('#pin2').value){$('#err').textContent='Non coincidono';return}
       const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await deriveKey(pin,salt);
       localStorage.setItem(META_KEY,JSON.stringify({salt:b64(salt),created:new Date().toISOString()}));
-      DB={clienti:[],notizie:[],movimenti:[],attivita:[],ver:2};await save();
+      DB={clienti:[],notizie:[],movimenti:[],attivita:[],ver:2};PINMEM=pin;snapTake();await save();
       try{navigator.storage?.persist?.()}catch(e){}boot();
     }else{
-      try{const k=await deriveKey(pin,ub64(m.salt));DB=await decryptObj(JSON.parse(localStorage.getItem(STORE_KEY)),k);KEY=k;localStorage.setItem(LK,'{"n":0,"u":0}');migrate();PRIV=true;boot()}
+      try{const k=await deriveKey(pin,ub64(m.salt));DB=await decryptObj(JSON.parse(localStorage.getItem(STORE_KEY)),k);KEY=k;PINMEM=pin;localStorage.setItem(LK,'{"n":0,"u":0}');migrate();snapTake();PRIV=true;boot()}
       catch(e){KEY=null;L.n++;if(L.n>=5)L.u=Date.now()+Math.min(3600,30*Math.pow(2,L.n-5))*1000;localStorage.setItem(LK,JSON.stringify(L));$('#err').textContent='Accesso negato'+(L.n>=5?' — bloccato per un po’':' ('+(5-L.n)+' tentativi rimasti)');$('#pin').value=''}
     }};
   $('#go').onclick=go;$('#pin').onkeydown=e=>{if(e.key==='Enter')go()};$('#pin').focus();
 }
-function lockNow(){KEY=null;DB={clienti:[],notizie:[],movimenti:[]};OPEN=null;renderLock()}
+function lockNow(){KEY=null;PINMEM=null;SNAP={};DB={clienti:[],notizie:[],movimenti:[]};OPEN=null;renderLock()}
 let idleT;function armIdle(){clearTimeout(idleT);idleT=setTimeout(lockNow,10*60*1000)}
 document.addEventListener('visibilitychange',()=>{let sh=document.getElementById('shield');
   if(document.hidden){if(!sh){sh=document.createElement('div');sh.id='shield';sh.className='shield';sh.textContent='🔒 CRM';document.body.appendChild(sh)}if(KEY){clearTimeout(idleT);idleT=setTimeout(lockNow,3*60*1000)}}
@@ -348,7 +362,7 @@ document.addEventListener('visibilitychange',()=>{let sh=document.getElementById
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(KEY)armIdle()},{passive:true}));
 
 /* ---------- shell ---------- */
-function boot(){armIdle();cfg();render()}
+function boot(){armIdle();cfg();render();if(DB.cfg.pcUrl)pcSync(true)}
 const TABS=[['oggi','Oggi'],['clienti','Clienti'],['agenda','Agenda'],['mercati','Mercati'],['portafogli','Portafogli'],['andamento','Numeri'],['piu','Altro']];
 const TITLE={mercati:'Mercati in tempo reale',oggi:'Oggi',clienti:'Clienti',agenda:'Agenda',portafogli:'Portafogli',andamento:'Numeri e obiettivi',piu:'Studio e impostazioni'};
 function render(){
@@ -960,7 +974,7 @@ function viewPiu(){
    <div class="card"><b>Rubrica del telefono</b><div class="mut">Salva i contatti del CRM nella rubrica: si scarica un file .vcf, aprilo e scegli Contatti (o Google). I nomi vengono salvati come “Nome Cognome · tipo” per riconoscerli. Se un contatto c’è già, la rubrica può creare un doppione: usa “Unisci duplicati” nell’app Contatti.</div>
     <div class="acts"><button class="btn" id="vc1">📇 Tutti (${DB.clienti.filter(c=>c.tel).length})</button><button class="btn sec" id="vc2">Solo investitori</button><button class="btn sec" id="vc3">Solo non investitori</button></div></div>
    <div class="card"><b>Esporta</b><div class="mut">CSV in chiaro (non cifrato): usalo solo tu.</div><div class="acts"><button class="btn sec" id="ec">Clienti CSV</button><button class="btn sec" id="ep">Portafogli CSV</button></div></div>
-   <div class="card"><b>Mini PC</b> <span class="pill ${C.pcUrl?'':'late'}">${C.pcUrl?'configurato':'non ancora collegato'}</span><div class="mut">Quando arriva il mini PC: sincronizzazione del blocco cifrato (il mini PC non vede i dati in chiaro), calendario automatico e collegamento con lo Studio.</div>
+   <div class="card"><b>Mini PC</b> <span class="pill ${C.pcUrl?'':'late'}">${C.pcUrl?'configurato':'non ancora collegato'}</span><div class="mut">Sincronizzazione automatica del blocco cifrato (il mini PC non vede i dati in chiaro). Se modifichi da più dispositivi, il CRM unisce i dati cliente per cliente e tiene la versione più recente.</div>
     <label>Indirizzo</label><input id="pcu" value="${esc(C.pcUrl)}" placeholder="https://…"><label>Chiave di accesso</label><input id="pct" type="password" value="${esc(C.pcToken)}">
     <div class="acts"><button class="btn sec" id="pcs">Salva</button><button class="btn sec" id="pcx">Prova</button><button class="btn" id="pcy">Sincronizza</button></div></div>
    <div class="card"><b>Installazione</b><div class="mut">Android: menu ⋮ di Chrome → “Installa app”. Funziona anche offline.</div></div>
@@ -968,7 +982,7 @@ function viewPiu(){
   $('#bk').onclick=backup;$('#rs').onchange=e=>restore(e.target.files[0]);$('#cpn').onclick=changePin;
   $('#os').onclick=async()=>{C.objRaccolta=+$('#o1').value||C.objRaccolta;C.objApt=+$('#o2').value||C.objApt;C.objCall=+$('#o3').value||C.objCall;C.soglia=+$('#o4').value||C.soglia;C.firma=$('#o5').value.trim()||C.firma;C.objMeseMin=+$('#o6').value||C.objMeseMin;C.objMese=+$('#o7').value||C.objMese;C.revMesi=+$('#o8').value||C.revMesi;await save();toast('Salvato')};
   $('#ic').onchange=e=>importClienti(e.target.files[0]);$('#ip').onchange=e=>importPortafogli(e.target.files[0]);$('#ec').onclick=exportClienti;$('#vc1').onclick=()=>exportVcf('tutti');$('#vc2').onclick=()=>exportVcf('inv');$('#vc3').onclick=()=>exportVcf('non');$('#ep').onclick=exportPortafogli;
-  $('#pcs').onclick=async()=>{C.pcUrl=$('#pcu').value.trim();C.pcToken=$('#pct').value.trim();await save();toast('Salvato')};$('#pcx').onclick=pcTest;$('#pcy').onclick=pcSync;
+  $('#pcs').onclick=async()=>{C.pcUrl=$('#pcu').value.trim();C.pcToken=$('#pct').value.trim();await save();toast('Salvato')};$('#pcx').onclick=pcTest;$('#pcy').onclick=()=>pcSync(false);
 }
 function vEsc(t){return String(t||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}
 async function exportVcf(mode){const TL={investitore:'Investitore',ing:'Cliente ING',prospect:'Non cliente'};
@@ -981,10 +995,20 @@ async function exportVcf(mode){const TL={investitore:'Investitore',ing:'Cliente 
   try{const f=new File([v],name,{type:'text/vcard'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Contatti CRM'});return}}catch(e){if(e&&e.name==='AbortError')return}
   download(name,v,'text/vcard');toast(L.length+' contatti: apri il file e scegli Contatti')}
 async function pcTest(){const C=cfg();if(!C.pcUrl){toast('Inserisci l’indirizzo');return}try{const r=await fetch(C.pcUrl.replace(/\/$/,'')+'/health',{headers:{Authorization:'Bearer '+(C.pcToken||'')}});toast(r.ok?'Mini PC raggiungibile ✓':'Errore '+r.status)}catch(e){toast('Mini PC non raggiungibile')}}
-async function pcSync(){const C=cfg();if(!C.pcUrl){toast('Mini PC non configurato');return}
-  try{const m=meta();const r=await fetch(C.pcUrl.replace(/\/$/,'')+'/crm/sync',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(C.pcToken||'')},body:JSON.stringify({app:'crm-matteo',v:2,salt:m.salt,data:JSON.parse(localStorage.getItem(STORE_KEY)),saved:DB.saved})});
-    if(!r.ok)throw 0;const j=await r.json().catch(()=>({}));if(j.data&&j.saved&&j.saved>DB.saved){const d=await decryptObj(j.data);if(confirm('Sul mini PC c’è una versione più recente. Usarla?')){const keep=DB.cfg;DB=d;DB.cfg=keep;migrate()}}
-    cfg().lastSync=nowLocal();await save();toast('Sincronizzato ✓');render()}catch(e){toast('Sincronizzazione non riuscita')}}
+async function pcSync(silent){const C=cfg();if(SYNCING)return;if(!C.pcUrl){if(!silent)toast('Mini PC non configurato');return}
+  if(!PINMEM){if(!silent)toast('Sblocca di nuovo il CRM e riprova');return}
+  SYNCING=true;clearTimeout(SYNCT);const U=C.pcUrl.replace(/\/$/,'')+'/crm/sync',H={'Content-Type':'application/json',Authorization:'Bearer '+(C.pcToken||'')};
+  const post=async saved=>{const m=meta();const r=await fetch(U,{method:'POST',headers:H,body:JSON.stringify({app:'crm-matteo',v:2,salt:m.salt,data:JSON.parse(localStorage.getItem(STORE_KEY)),saved})});if(!r.ok)throw 0;return r.json().catch(()=>({}))};
+  try{let changed=false;
+    // 1) scarica quello che c'è sul mini PC (saved vecchio: il server non sovrascrive, restituisce la sua copia)
+    let j=await post('0');
+    const take=async j=>{if(j&&j.data&&j.salt){const k=await deriveKey(PINMEM,ub64(j.salt));let R;try{R=await decryptObj(j.data,k)}catch(e){throw new Error('pin')}mergeDB(R);await save();changed=true}};
+    await take(j);
+    // 2) carica la versione unita; se nel frattempo un altro dispositivo ha scritto, unisce di nuovo
+    for(let n=0;n<3;n++){j=await post(DB.saved);if(j.stored!==false)break;await take(j)}
+    C.lastSync=nowLocal();await save();SYNCING=false;if(!silent)toast('Sincronizzato ✓');if(changed||!silent)render()}
+  catch(e){SYNCING=false;if(!silent)toast(e&&e.message==='pin'?'Il PIN di questo dispositivo è diverso dagli altri':'Sincronizzazione non riuscita')}
+  SYNCING=false}
 async function backup(){DB.lastBackup=nowLocal();await save();const m=meta();download('crm-backup-'+today()+'.crm',JSON.stringify({app:'crm-matteo',v:2,salt:m.salt,data:JSON.parse(localStorage.getItem(STORE_KEY))}),'application/octet-stream');toast('Backup scaricato: salvalo su Drive');viewPiu()}
 async function restore(f){if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='crm-matteo')throw 0;const pin=prompt('PIN/password del backup');if(!pin)return;
   const k=await deriveKey(pin,ub64(j.salt));const d=await decryptObj(j.data,k);if(!confirm(`Il backup contiene ${d.clienti.length} clienti. Sostituire i ${DB.clienti.length} attuali?`))return;
