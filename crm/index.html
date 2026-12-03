@@ -399,6 +399,10 @@ function codaChiamate(){const t=today();
   const due=DB.clienti.filter(c=>!['perso'].includes(c.stato)&&c.prossima&&c.prossima.slice(0,10)<=t&&c.prossimaNota!=='Appuntamento').sort((a,b)=>a.prossima.localeCompare(b.prossima));
   const mai=DB.clienti.filter(c=>!['cliente','perso','appuntamento'].includes(c.stato)&&!c.prossima&&!chiamato(c)).sort((a,b)=>(+b.liquidita||0)-(+a.liquidita||0));
   return [...due.sort((a,b)=>punteggio(b)-punteggio(a)),...mai.sort((a,b)=>punteggio(b)-punteggio(a))]}
+function codaGiorno(){const t=today(),C=cfg(),fatte=chiamate(t,t).length,resto=Math.max(0,(+C.objCall||40)-fatte);
+  const oggiIds=new Set(chiamate(t,t).map(h=>h.c.id));
+  const sc=c=>{let p=punteggio(c);if(c.prossima&&c.prossima.slice(0,10)<=t)p+=25;if(c.prossima&&c.prossima.slice(0,10)===t)p+=10;if(c.prossimaNota&&!/^(Nuovo tentativo|Richiamare|Ricontattare)$/.test(c.prossimaNota))p+=12;if(c.appuntamento&&c.appuntamento.slice(0,10)===t)p+=0;return p};
+  return codaChiamate().filter(c=>!oggiIds.has(c.id)).sort((a,b)=>sc(b)-sc(a)).slice(0,resto)}
 function compleanniOggi(){const t=today().slice(5);return DB.clienti.filter(c=>c.nascitaData&&c.nascitaData.slice(5,10)===t)}
 
 /* ---------- OGGI ---------- */
@@ -486,8 +490,8 @@ function applicaEsito(c,es,nota,root,prefix){
   return es==='appuntamento'&&root.querySelector('#'+prefix+'gc')?.checked;
 }
 function sessione(i){
-  if(i===0)SQ=codaChiamate().map(c=>c.id);SI=i;closeSheets();
-  if(!SQ.length){toast('Nessuno da chiamare ora');return}
+  if(i===0)SQ=codaGiorno().map(c=>c.id);SI=i;closeSheets();
+  if(!SQ.length){toast(chiamate(today(),today()).length>=(+cfg().objCall||40)?'Obiettivo di oggi raggiunto 👏':'Nessuno da chiamare ora');return}
   if(SI>=SQ.length){const t=today(),k=kpi(chiamate(t,t));sheet(`<h2>Sessione finita 👏</h2><div class="card"><div class="grid3"><div class="stat"><div class="big">${k.chiamate}</div><div class="mut">chiamate</div></div><div class="stat"><div class="big">${k.risposto}</div><div class="mut">risposte</div></div><div class="stat"><div class="big">${k.appuntamenti}</div><div class="mut">appuntam.</div></div></div></div><div class="acts"><button class="btn" id="vr">Report chiamate</button><button class="btn sec" id="cl">Chiudi</button></div>`);
     $('#vr').onclick=()=>{closeSheets();VIEW='andamento';AND_TAB='chiamate';RC_P='oggi';render()};$('#cl').onclick=()=>{closeSheets();render()};return}
   const c=byId(SQ[SI]);if(!c){sessione(SI+1);return}
