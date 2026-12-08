@@ -1,178 +1,62 @@
 {
- "aggiornato": "2026-12-07T19:04:26.802Z",
+ "aggiornato": "2026-12-08T18:07:58.771Z",
  "indici": [
   {
    "nome": "FTSE MIB",
-   "valore": 49763.33,
-   "var": -0.2598961778205324,
-   "data": "2026-12-07T16:35:28.000Z"
+   "valore": 49765.3,
+   "var": 0.004621907843182506,
+   "data": "2026-12-08T16:35:30.000Z"
   },
   {
    "nome": "Euro Stoxx 50",
-   "valore": 6188.39,
-   "var": -0.21204473372210286,
-   "data": "2026-12-07T17:00:00.000Z"
+   "valore": 6173.87,
+   "var": -0.23463512154146562,
+   "data": "2026-12-08T17:00:00.000Z"
   },
   {
    "nome": "DAX",
-   "valore": 25799.36,
-   "var": -0.45410560886481816,
-   "data": "2026-12-07T17:00:00.000Z"
+   "valore": 25758.99,
+   "var": -0.156474331060782,
+   "data": "2026-12-08T17:00:00.000Z"
   },
   {
    "nome": "S&P 500",
-   "valore": 7214.29,
-   "var": -1.1344255463200634,
-   "data": "2026-12-07T19:04:24.000Z"
+   "valore": 7245.5,
+   "var": 0.31789316242378696,
+   "data": "2026-12-08T18:07:57.000Z"
   },
   {
    "nome": "Nasdaq 100",
-   "valore": 26411.504,
-   "var": -1.7991433243963124,
-   "data": "2026-12-07T19:04:24.000Z"
+   "valore": 26652.219,
+   "var": 0.7486125627005457,
+   "data": "2026-12-08T18:07:56.000Z"
   },
   {
    "nome": "Oro",
-   "valore": 3783.5,
-   "var": 0.005285099497644517,
-   "data": "2026-12-07T18:54:22.000Z"
+   "valore": 3794.2,
+   "var": 0.24836057521150406,
+   "data": "2026-12-08T17:57:52.000Z"
   },
   {
    "nome": "EUR/USD",
-   "valore": 1.0877,
-   "var": 0.5904920476605576,
-   "data": "2026-12-07T19:04:11.000Z"
+   "valore": 1.0868,
+   "var": 0.4290158423951888,
+   "data": "2026-12-08T18:07:10.000Z"
   },
   {
    "nome": "Brent",
-   "valore": 90.37,
-   "var": -1.375092536490242,
-   "data": "2026-12-07T18:53:57.000Z"
+   "valore": 90.2,
+   "var": 0.34486662860881545,
+   "data": "2026-12-08T17:57:50.000Z"
   }
  ],
  "notizie": [
   {
-   "titolo": "La Fed verso l'aumento dei tassi, Trump alla finestra",
-   "desc": "Wall Street in calo attende le mosse di Warsh. Il presidente ha chiesto un forte taglio",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/la-fed-verso-laumento-dei-tassi-trump-alla-finestra_1967b504-ef40-44b8-9346-4a4f0057f65e.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T18:41:21.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale"
-   ],
-   "temi": [
-    "fed",
-    "wall street"
-   ]
-  },
-  {
-   "titolo": "De Cos: 'Difenderò l'indipendenza della Bce, pronto ad agire sui prezzi'",
-   "desc": "La prima volta al Pe del futuro presidente: 'Condivido la linea sui tassi'",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/de-cos-pronto-ad-agire-per-la-stabilita-dei-prezzi_2fe3930e-4dc8-4d25-807a-a8dbdc0783dd.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T18:40:13.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Giorgetti ad Atreju fa il conto del rialzo dei tassi: \"Gli italiani pagheranno 14 miliardi in più\". E rivendica la stretta sul Superbonus",
+   "titolo": "Stellantis crolla -5,6% e scende sotto 3 euro: cosa muove Piazza Affari",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQalZ2MVRnaWlXRHo5b0dYNGRmbTFqbDJUb0xtTHp4NjQxNXlHWTNhazVRWHM5MjJaUl81R1h3Mk14MTFHbzdCME52Z1NaRzlqRXJkbXVKZEZFWlg3ZmMxeElPYzBhdFB3aXFBbFV4MGZMd056MXRjLUpUTVVOdXlZQWEzbUtBcWd4WDR0RDk2NUNSM2FFT1dlNXVhWF9neWNrcHg5YU1odmZ4MlZKby12ejlzTGs4ck9CSTV1dHhGVlRoNGgtV3hqbk9tR0JwNTZCUGJOYmpBSFJiYmNNVjMxMGpSa2pPZC1yN1l4WlluWkwyVUs3RUhzd0N0V3B6UEM2OXBHZmVrVQ?oc=5",
-   "fonte": "Affaritaliani",
-   "data": "2026-12-07T18:19:41.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Borsa, Europa fiacca con occhi sui tech e attesa Fed. A Milano bene Eni",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOLTBWbzZjZUxBZ0hJLVlLa0IyZ3FodFltQU1RTlB6NUxyaXNjNGZxdkFRMTBJYkFIUTBxTXV4YUU0WHBycTVJZDBMQ0w1dlFqMHF1eTJYbGs3YUEtM1c2N0NORWtxanBzOFNQTi1CWlpncWo4SG52NElUTEk1MFVuamdJOWRITi0wbjVOd3NodXBhaDgweXNsT2ZBbnY?oc=5",
-   "fonte": "lmservizi.it",
-   "data": "2026-12-07T18:04:53.000Z",
-   "score": 8,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Europa",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "europa",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Prudenza sui tassi e rigore con i governi: la prima di De Cos guarda a Lagarde",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObmozV2F2R0tiOFhTZ1pfUFVnRl9GM3RrVjRNRjE0bE5zZGhLM1VFYzNiUzZSdGZqWFhBcmF1dG9mWHlId2xxazJYQkhmbnQ0WEp5Y0R4cjd3SHdJSTdJb2l6WkdTZ2F5OFEwdXVLMU0xXzVud0xfbW1BLTJxb2hXQy1WNldSQlZidGhTVDRfdjZYMDNJREgtU284NA?oc=5",
-   "fonte": "HuffPost Italia",
-   "data": "2026-12-07T17:43:00.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Giorgetti: «Rialzo dei tassi costerà 14 miliardi in più. Stop al Superbonus coraggioso»",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYTlLZDJJV1IteGRvc0ZtUEd4a3JTT0JmSklyaVJRX3dNLVc3alhqc2VVc0lZeDlXc3pfaXJGOWVpNWpBNzV4clZSdmpDQ2tBNmYtYk5HNnNUOGpLUWhMNm5IZTZ3Y1lLZmF3QkR4UUlZdjAxVVNUUUQ3UXNFMkdGRWxoY1BDLUJKd0dvZzNfb1JEc2FBSjRfQkNFQUlwR1d3T0laUWpvdmdtdExFTnc0cnlVbEo?oc=5",
-   "fonte": "Il Sole 24 ORE",
-   "data": "2026-12-07T17:31:03.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Giorgetti: “Rialzo dei tassi non è indolore, gli italiani pagheranno 14 miliardi in più”",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOYnNmNy01M24yRm9rR3dqWVdSczhXWXZvRndKNjlISlpFUF8zMkJkQlVQVXJXei1wa3V2THdZRkFhM1pXODlfbHNzaE1kdThsT1UtZGt3Tm1lNXVmaE8ydkwxdHpXU0dqcUNidVFBRmladnVESElFdFh6UHAwWmZveVY1QklESG5ZTTM3ZFJoTVZHU3paSUdVU0QtVE9PSi16VXU0X2lPRkRvVVhLWk5oRjVvYlgwYzdwc1RKb0NKaXlFbTB4WUo2VVVLbjB3LUxxLWpDaFMzYXNaTTQ?oc=5",
-   "fonte": "La Stampa",
-   "data": "2026-12-07T17:14:00.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Scivola Piazza Affari assieme alle altre Borse europee",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWHlJUTRRSUdHM0YxdW4zQkhQVEZuSnIzQ2xheDdyQ2tPZ2ZCVkRzWGw4NlNYd2ZyWWVISUdhUm1FU1kxQ0lIcHVXNDJCTHgyZ2dnSE9SeFRGMWZQemgzaHljV25PM2RyX1R5bHlGTTFyTkF1UnkxZXljSkI1YndlSV92THV4cmVhbVdlemZZTW93WjlKSkNOWkpfaUo1Rmo0YjNNa0hXSHI2TTVZM3BsM1JUbUdqclN2YWpfZkFUYngzRnNXTW5PQURIaE9LYmRNUmZhT0ZwTXI?oc=5",
-   "fonte": "Borsa Italiana",
-   "data": "2026-12-07T17:02:00.000Z",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYTVzRVNiazQzR05OdDduZXFwbVdON0czdWY5OWxFUm5kX2IxdEdmRWRlMjRGcmE5YUhlZG4zVFZPYU1NWGhwRzJCSXl2U1Z2eTBWeTJNS0ZCMmxOYklrbTRFY25oVndDZC1yLWhBWk5WbjBFNDFDRGFDemZrMmU4Mmpzam1YblZ0d21sY0RXSHUyb25UTFJGRU5uc1ViYmdOcXFBVm9SX19zOEpLbWFmaGMyZHlrXzg?oc=5",
+   "fonte": "SoldiOnline.it",
+   "data": "2026-12-08T17:17:00.000Z",
    "score": 6,
    "categorie": [
     "Azionario Italia"
@@ -183,43 +67,150 @@
    ]
   },
   {
-   "titolo": "Borsa: Europa volatile, in chiusura arretra con tecnologici e industria",
-   "desc": "Londra +0,01%, Parigi -0,01%, Francoforte -0,4%",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/borsa-europa-volatile-in-chiusura-arretra-con-tecnologici-e-industria_27b4698d-034f-42e4-98da-9987c405cdce.html",
+   "titolo": "Lo spread Btp-Bund chiude in calo a 98 punti base",
+   "desc": "I rendimenti dei decennali italiani scendono di 5 punti al 4,16%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/lo-spread-btp-bund-chiude-in-calo-a-98-punti-base_67fffc8e-8a15-42af-bb8b-9c47ab124876.html",
    "fonte": "ANSA Economia",
-   "data": "2026-12-07T16:58:44.000Z",
-   "score": 5,
+   "data": "2026-12-08T17:09:41.000Z",
+   "score": 4,
    "categorie": [
-    "Azionario Europa"
+    "Obbligazionario governativo"
    ],
    "temi": [
-    "europa",
-    "crollo"
+    "spread"
    ]
   },
   {
-   "titolo": "Borsa: Milano chiude in calo, Ftse Mib -0,26%",
-   "desc": "Seduta volatile. Pesanti St e Technoprobe. In controtendenza sugli scudi Lottomatica",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/borsa-milano-chiude-in-calo-ftse-mib-026_1f620a2e-3a1e-417a-9750-4c689ab6a7b2.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T16:45:51.000Z",
-   "score": 8,
+   "titolo": "Borsa: dubbi AI e attesa Fed zavorrano Europa, Milano piatta col tonfo di Stellantis",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBld0NyZVVKWFQ4eFFuUjRwT0NNOUh5OWlRRlE5NV9Pb2x2Yl9xNHhKMnBPYkhraGt1NTNJak1rREowaEt1cmFidnkwTmFnQzZranhjWTk4N3U1MEpnUWJ1cmZtQ3ROajBGdUZhV05PNVlwNThs?oc=5",
+   "fonte": "Il Sole 24 ORE",
+   "data": "2026-12-08T17:06:33.000Z",
+   "score": 11,
    "categorie": [
-    "Azionario Italia",
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario Europa",
     "Azionario settoriale / tech"
    ],
    "temi": [
-    "piazza affari",
+    "fed",
+    "europa",
     "nvidia",
     "crollo"
    ]
   },
   {
-   "titolo": "Wall Street inizia la settimana in calo, Piazza Affari tiene",
+   "titolo": "Borsa Italiana, FTSE MIB +0,00% a 49.765,30 punti: bene Amplifon, giù Stellantis",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMGRZQm1MaFpleWFIdWNFU0JnRktCTk1kTkEzN0FXNjhNQjNLNUhIWGVyVmszMXY1SUM5SXJ0b2gydzBlaVFmVkNmQmV6ZGxjV3duZ3VDbkZNS1lqZmZhalh4UlI2dENUTUNuTFRmdVljdkttSXZqUUpETzhjcUs3b3J4Qi1wbWVxZEM2MDdXU3kzZjI1NEpQMGJJVFI?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5WV0dHZll4cU9TOGhPU2hIRXdLSFhnVi04VEgyX0FLckFXWkFjYlR5eUU2bWFJNUw1Yjh2cVVrQXhGOU9qcXBublFvd1ZaZ3ZLTGZQY3BhcUE0QlRVTTdfVm1oVHVQWGNVQ2RHVElnbk1rLWJtOVVYQg?oc=5",
+   "fonte": "Money.it",
+   "data": "2026-12-08T17:06:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari chiude in parità: Ftse Mib a 49.765 punti, Stellantis cede il 5,64%",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYXdmMHhGTkkxMktRSHZYTVR2eU9GcDgtYzZXMmhrUmZleTY3SVJuOC1nUEFGeThfeDZZaVpQME9heTZ4ZEtrQzdtQl83Z291UjZMX0RfUjZXUjB4RkhYMmYtR043d2tfcHBMSzJiTkVWQVJJTHBhblNQRGp0OEk0RnlOdw?oc=5",
+   "fonte": "capitalist.it",
+   "data": "2026-12-08T17:02:09.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari poco mossa. Stellantis sui minimi da 13 anni, Intesa migliora offerta MPS. FTSE MIB +0,00%.",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbEdySXVMYnhkbTdjZ3hIR0VrUE5Sdm1OaFVyZU9CU3NfZGZ6Q0s2QmxvdXREVWF0WkRlWVJ0dGtwMFdBMDcxUG43dmNjb2FCOWhUS0VvajlrUk92bUxta0ZsSEM1TllxUkhGdEttNXBKd0JOWWg0WGN5c2E2VWowdU5ITHFCZldBR0FjOEozSEJUOG1YR3psWFgyaGZVTlJzRjRCRWFWUFUtUHBSYlhVM3RYd3J1YTc5cmc?oc=5",
+   "fonte": "Ftaonline.com",
+   "data": "2026-12-08T16:57:31.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Europa chiude debole alla vigilia della Fed",
+   "desc": "Parigi -0,43%, Francoforte -0,23% e Londra -0,16%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/borsa-leuropa-chiude-debole-alla-vigilia-della-fed_eecd07d8-77c2-47cf-8142-39b86185aa29.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T16:51:44.000Z",
+   "score": 6,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "fed",
+    "europa"
+   ]
+  },
+  {
+   "titolo": "Borse 8 dicembre in rosso alla vigilia della decisione della Fed di alzare i tassi. Nvidia di nuovo nella bufera, crolla Stellantis",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPT1RZbkZFa2lHbWJ5RGNKd0RZVjJiV3d5eVRBSm53ZWtLZTJHY2dlWEhDN0NBR1FsQ1BrbXBLenFBTml4ZVNNOWp2LUI1WDRFLVlJbnJyWWttdm5vVFlXTU82SnZLeGJQRlhQTnBPdjJncmNwTURsYkw1Smhrbi1keFJoTzdoX3NUeUwyLTZHZXV1YTBFYlNxS1doelp2dGx0RTF3RUJUWDRkQ25ITlRpeHlsWVZ0OWhGbmpxMDdQX044U0podlBwMk5iajJoTVNfR2paUUxZVWlocFVweU5nVFN6Zk1nX2xaSHAzbWtvUkk?oc=5",
+   "fonte": "FIRSTonline",
+   "data": "2026-12-08T16:47:34.000Z",
+   "score": 9,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "fed",
+    "nvidia",
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari si ferma: Ftse Mib invariato a 49.765 punti",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRW0wNjdEbHZodnVnWE0zUEdlTjRQUVR1TF9LdVE0MmMyN2VKa1haVmV6clNxN2VSVUdacWdTTGFzV01yak1wU3I3WWdyRXNiajFBLWI3d3BhOTNDeEZpaURZVENmTWgwMlIycUlEZm8zdG1sdkNUZmlkc3dLV3BTb2pEZDFuSjdiaVVPNjE0ZnJTcUxCa1BwWkM5MlNEQ3ZZZWd6LWYwSQ?oc=5",
+   "fonte": "SoldiOnline.it",
+   "data": "2026-12-08T16:46:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Borsa: Milano chiude la seduta invariata",
+   "desc": "L'indice Ftse Mib resta a 49.765 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/borsa-milano-chiude-la-seduta-invariata_1aea04fa-7374-4d22-a285-fed2a99cf932.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T16:44:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "La seduta di Wall Street è contrastata, Piazza Affari è la migliore tra le borse europee",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcEM2TW1XMnNXamJpelpRV0NBemFQYlFORWx0S1djdzcyYUZtQ1NkQk5fUTFsQ2Jwd3lPcmU5eHkybXRvbWZ1LXdBLWJRSVZYM1lVQXVkZHJKNlNMRFRNVjRTYW1MVVVJOTdZVjZURkh4YnROVDhIS04zeS0zUUhYZ1ZNRUhVaDVBWk94RG1lak16eXhKSkxVYg?oc=5",
    "fonte": "Websim",
-   "data": "2026-12-07T16:28:23.000Z",
+   "data": "2026-12-08T15:52:23.000Z",
    "score": 6,
    "categorie": [
     "Azionario Italia",
@@ -232,268 +223,226 @@
    ]
   },
   {
-   "titolo": "Borsa, dopo il crollo dei chip tocca a banche e industria? Ecco i titoli da tenere d’occhio",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWmdQekJtQjR1M0JQZXNXdjNVM1ZWOGRqVjM1RV9rbnU3MmNPSjRsYkJuTEIybjl0UWZEc3VIVXo5YTFLYUJXZktqNzY0Nk5OSnRoNEltdzJuTHVoYVBWWHVKRUxwclBDYnNxNm9YV3BJcnJ0YUYtVmdSR1RnVG02V1J1c3ByZ0dvQjFMSktLdmlSYnNJQW1Ba2pQeHZidDFMSDNHNUJCWHRSdFNTUXNPSHdIejVtZmpSUHIxb24wR2pfa3U4UWF1NVRNNA?oc=5",
-   "fonte": "Affaritaliani",
-   "data": "2026-12-07T16:18:29.000Z",
-   "score": 5,
+   "titolo": "Borsa: l'Europa fiacca nonostante Wall Street, tiene Milano",
+   "desc": "A Piazza Affari bene le banche. Attesa per la Fed e l'inflazione, rimbalza Nvidia",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/borsa-leuropa-fiacca-nonostante-wall-street-tiene-milano_e902d770-2ab6-4285-9ae5-52dfcaea39b9.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T15:00:48.000Z",
+   "score": 17,
    "categorie": [
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "nvidia",
-    "crollo"
-   ]
-  },
-  {
-   "titolo": "Borsa italiana oggi 7 dicembre 2026: FTSE MIB -0,14% alle 15.45, giù STM e Technoprobe",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQY29KdFU2UzFkTm85cHRXZjBQekRKbFRmM21TSHF3LVJJYXM1SVlPM0JaalVTNk5rRGtKald2Y19Ta3dOU2lQZzZlbFNEYnRQMFdpZ1lCR0w2OXU5cGU4VFBsbXM3c2RRU1BBN3pMQmFDUnJybE55RGNpZE5DTXBqNg?oc=5",
-   "fonte": "Finanza Report",
-   "data": "2026-12-07T16:11:00.000Z",
-   "score": 5,
-   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
     "Azionario Italia",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "piazza affari",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "De Cos, 'condivido pienamente l'approccio sui rialzi dei tassi Bce'",
-   "desc": "'Con shock persistenti la risposta ottimale è una stretta monetaria'",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/de-cos-condivido-pienamente-lapproccio-sui-rialzi-dei-tassi-bce_45387785-d5fe-4448-812f-2aa84eb76d95.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T15:07:27.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Bce De Cos indica la rotta | stabilità dei prezzi indipendenza e lotta all' inflazione",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOamtSbHdxNWtlTWtScEpHMl9IdWxkWXVCaUg3VDVJNkJ6bHkwM29XYURQUDJLNHVkSVBoMC1hd01pajZaNnJaNWc2ZG1IZXNKVnFaNldUbnpyNVJKTmxXRlVmM25pbkZoTlFUalVkTUhiQVIxaFMyWWJKUmVwV25jQVg0QnhvSzQ1bmVwMzh1T1RaYlpvdlZreXpZanVjZFVtdzZTODdxR0lRbWprNWt1UmdqT1gzV3BQN3FPY3lrY2oxV1E?oc=5",
-   "fonte": "Zazoom Social News",
-   "data": "2026-12-07T14:48:21.000Z",
-   "score": 8,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Interrotte le trattative Tesla-SpaceX per la fusione. Il titolo crolla a Wall Street",
-   "desc": "Affonda a Wall Street e perde il 12%, SpaceX -2,51%",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/interrotte-le-trattative-tesla-spacex-per-la-fusione_1e908707-fbd1-4443-9e42-35c3a8fa8dcf.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T14:41:49.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario USA",
-    "Azionario globale"
-   ],
-   "temi": [
-    "wall street",
-    "crollo"
-   ]
-  },
-  {
-   "titolo": "Tassi BCE e mutui: il rialzo di dicembre è già nella rata",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSGtzVVBuRzYzcjJUeVRmZnp6aTRUUDk5Ymw4ck12azRzazZuMldqMXJTRUhoX2tKbnhDWW5SYU5ycDdQS2xoa0pUTnU2bDZjc1U1T01RNllnYm9NVkpmbTBtaE1yNXF4bTZTZEJaMXFSMVd4X2l3SXl2SEJOTHFzNGJiX1hOS3BWbThDaGpEYUJXamcyWERGU1pn?oc=5",
-   "fonte": "Investire.biz",
-   "data": "2026-12-07T13:57:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce",
-    "conti deposito"
-   ]
-  },
-  {
-   "titolo": "Atteso rialzo dei tassi Fed: inflazione al 3,3% e vendite sui titoli IA - Notizie e Statistiche",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT3pWbWNzU0JNVG1RT0Q1WFZRem1LeS1nT2xZTTBDODE4TmQ3VmIzUHdRRElodHVUaWtYQ2dqbzJON1k2eGwxNUxIUUNRam9iZDlPM1JndXRrUXJtcExwelRNMGEwaXItaWJhRmhtWTNNN2tSX3h5TUwtdDQ3aGt0U19jcEx4a2NaWEduRFF6NHB3YkRBQXZ0bjdGemxtbUQtSzFPUkhVckg2bzRVM0lWUW5xZw?oc=5",
-   "fonte": "IndexBox",
-   "data": "2026-12-07T13:31:49.000Z",
-   "score": 12,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "UBS sposta al dicembre 2026 la previsione di rialzo dei tassi della Bank of England",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdGtod3hvV1lpeThnU25fLUxVY1dDZFE2eFJxM3FtRWZybXZ1cVBXdWlSamxiUTh3SUVTQVRuVnVrOTVVQlNpaF9KMm1BSFF2V002cXNwUm9rRkduRmVXSi0tdm1xZTl4R1JISGFCazVVcV9QbjRrMEhwSlZWZElhTHdOeTBLTjFieTROclRBNFljUHlMY1gxdDJn?oc=5",
-   "fonte": "IndexBox",
-   "data": "2026-12-07T13:30:37.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Fed, probabile rialzo dei tassi a dicembre: inflazione al 3,8%, decisione il 9 dicembre - Notizie e Statistiche",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNHdZTW5POFRyUHNxX3dZdVk1ZzR2RE1oQlNZTUtTQWhZV3U0ZDZpQk9PazZsODVTTTVBd0Q5Sl92cDYzbm9DZFZyUE9FUWxUcVBLOC1ucEhOdm9WMVd6S2lpVFoweDVoUVF1WDNmdlZneEJTNUhSbGJ0S3dSS0wwMk0telNGX2o4NmlKVGI4VHZ6dGJaQkNtenZCWElXQ1VTaXM1YVZR?oc=5",
-   "fonte": "IndexBox",
-   "data": "2026-12-07T13:22:04.000Z",
-   "score": 12,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Borse europee poco mosse con focus sul tech in attesa della riunione della Fed",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNSVEyM1czYmJZYkxUNU9qRUs0QnUyS01VNlIwYTFQbVE5U3FHRHpjbFJmeHFyckhrRHhQZjlKaWRramZPYU5kZnduZXRNVGdFWDQxRVRlWVQ5SmxwY2hFQi0ydEZLMjVQeEgxeUowVmt0bTluWlV1bXN3ZmZleEpkT1JmZDVxN25XRUZaR1I1Z2JUbHR6NU9Mc1JXNzJkclh3QnZQVDlxMll3aDVVMjBkXzVpZ0h5UHlZY250NV9fR3pYelBUMTZram5CNENJUlRkRDZqLV9VRlFndG5HTkNzQjFGZlRNMU1wdjNsaGhwYzZ0SmxuTHc?oc=5",
-   "fonte": "Borsa Italiana",
-   "data": "2026-12-07T13:07:00.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Borsa: l'Europa in altalena in attesa di Wall Street, Milano +0,1%",
-   "desc": "A Piazza Affari scivola Stm, brilla Amplifon. Spread Btp-Bund a 97 punti",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/borsa-leuropa-in-altalena-in-attesa-di-wall-street-milano-01_0d8cb0c8-77aa-4a00-8020-8640b7fa5512.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T12:16:20.000Z",
-   "score": 15,
-   "categorie": [
-    "Obbligazionario governativo",
-    "Azionario Italia",
-    "Azionario USA",
     "Azionario globale",
-    "Azionario Europa"
+    "Azionario Europa",
+    "Azionario settoriale / tech"
    ],
    "temi": [
-    "spread",
+    "fed",
+    "inflazione",
     "piazza affari",
     "wall street",
     "europa",
-    "crollo"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari batte Wall Street, in 10 anni ha reso più della borsa Usa: la scoperta di Deutsche Bank",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQR3hPeFpMRmVlMEU5cTlGd3BmVk1HQ2N3Q21YQnlFaVFPTE1kdURVanRwUmNENmpzYlNNTVMzZXZ6T29rYi04SkpVQW4xa1BkekJXR3NCTG9rdEIyclRjNURETkRKRkNXMWYzU29nVEZsV2huV2hraVdDMEdUd1NGWEVQN250YVQ2ckE0YU83Y1l5OUN1YnAweTctY0FySWtZRUcxRy1PQzQ2Ylh3UEtmZi1PdVEtQjZ2Rjk2aTJHUVNTN21JY2xRcE54N2hRczhBMmhKeWdwVjBUWnp2?oc=5",
-   "fonte": "Milano Finanza",
-   "data": "2026-12-07T11:32:00.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario Italia",
-    "Azionario USA",
-    "Azionario globale"
-   ],
-   "temi": [
-    "piazza affari",
-    "wall street"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari: calo per Technoprobe",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ2tmX2txTjZzMUNpRUljWGpwSjFYZGNFOUIxZHo1ZF9fNUtoQ1lXUzRyZzNXRFQ3aGdfYm9sVThEQkVXdWowWFIyQWZrclZncXJKaUVDZkdYeXQ0S1ZSSFV6WU9XTl9lQVQ5dzRsV0hOZGZSeWt1Z21MOEN5VENoOHp5YThOdExSYWJvdnF4b3pnQXA3MWVoTg?oc=5",
-   "fonte": "Teleborsa",
-   "data": "2026-12-07T11:30:05.000Z",
-   "score": 5,
-   "categorie": [
-    "Azionario Italia",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "piazza affari",
     "nvidia"
    ]
   },
   {
-   "titolo": "Piazza Affari: scambi al rialzo per Technogym",
+   "titolo": "BCE, Pablo Hernández de Cos verso la presidenza: cosa cambia per tassi e mercati",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNEJwR0h6SFd0VXRycm9pNk5nZkgwRlJkUkNFT1ZlWExnU09yU19GU3dkS0t3NERGN2JCN21WRVRLeGFLN2p5ajJtMzBvN1E5cG5SZ05fcjN4VjNiUVFCX3lvQkVFZ1JZRDk5V085RkNkSGhTeE0zclRtWVpyOWFRTTJ2NUVLWWxnS2dWUmsyVzlRTjJKelN1TG1RVDJTNzVVVFhoRjJR?oc=5",
-   "fonte": "Teleborsa",
-   "data": "2026-12-07T11:30:05.000Z",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQT09NMWdxVFdOQi1jcWp2WGdXS1lLYkxraW5zclJpeGMwVmlDYklnYi1lanZHWDNPQjNiWC0wcFZKMElhVTVrWEd3R3dCMk9BQ2wxZjJoYzZ2RU8xYVNBRjNJRnVlRTdOeXU3eDNSZnhmYTV5OWxnZHViczBJUHZYcG13c2hkOEkycUg5UUVwZGZ2NnRtQmhQNUhKZXBZQ3Q2WWZuWFJEVkRDSVU2WnlLYlJ3?oc=5",
+   "fonte": "Traderlink",
+   "data": "2026-12-08T14:56:00.000Z",
    "score": 5,
    "categorie": [
-    "Azionario Italia",
-    "Azionario settoriale / tech"
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate"
    ],
    "temi": [
-    "piazza affari",
-    "nvidia"
+    "bce"
    ]
   },
   {
-   "titolo": "Borsa: l'Europa gira in rialzo, in calo i titoli di Stato",
-   "desc": "Sale il petrolio, giù il gas. Si rafforza l'euro sul dollaro, in ripresa il Bitcoin",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/borsa-leuropa-gira-in-rialzo-in-calo-i-titoli-di-stato_700d792c-7849-4459-b69e-8831866bee3e.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T10:45:00.000Z",
+   "titolo": "Piazza Affari, da Poste a Ovs: quali sono (e come vanno) i titoli più esposti allo shopping natalizio, sempre più anticipato",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxOZjJJbXVDUmpyaXk1cmJvQk5ST3NtR293VWxnWkkyUmtVcVdxaFJleTRzc1otSm9mdHQ2bUlBUUF0WndQTmZ2Vm04WEdUQ3lqZ08tZnRqOW5qX3I4NFFoLUpKNUFmXzF6TUZUdW1pV2JhZzVIbmVKZ3M1U0JDM2hNTFlQbG1sNzNsZkxwby1qcUdFSVBHS290bmFhcHlDRklRWFFIZjU4QWtUak43VkRIZ1R0dnZtcHd4NkV1Mkh6MHplVDVmSkg1dGZFUlR3dVZqTUNKaEgyTmRqV25NbDNEdGpFVkZIaTM0WVN4cnNJZTVoeTlSc0JDcjJ5Ny1PbzNibHJwNnRkWG9IME1IRzJSWUdMcVNDNFBtNFh5ejlKMWFxVlBYamZmQ29QTFlyVTVzaklmdjRnYVJwVzZRQzBF?oc=5",
+   "fonte": "Corriere della Sera",
+   "data": "2026-12-08T14:45:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Lane (Bce): “Il calo dell’inflazione a novembre non risolve il caro energia. Sui tassi la risposta è stata misurata”",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNVVhtc3MzaUxVNHZUZE5LREtPekxwcUx4MFVUOEhaT2RpaWlfZGRLV3J2cTl1YUJQU08zb25TZ09KVWhzT0FMTVdFV2xnYUdPcnBlRkhDU21vUFgyOEhQRHZ1MFFjeTBJdVR0WGpBaUhUVkxDaF9MNU0xOUJXNHpFV2xBdmYySVBfeE5aVXNoRWhxeUFkTWJ0Y3VIanBwOUtYQlEzckpiTURod3UtQ09UZEVaWkhZRi1aZTRQSG9aZWFDb0E2QU9OekRwTTZTWnBONE1SNWMxSF81VXJlVXZsY29rOGs5czh0UVE?oc=5",
+   "fonte": "Quotidiano Nazionale",
+   "data": "2026-12-08T14:26:13.000Z",
    "score": 8,
    "categorie": [
+    "Liquidità / Monetario",
     "Obbligazionario governativo",
+    "Obbligazionario corporate"
+   ],
+   "temi": [
+    "bce",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "TGR Piazza Affari del 08/12/2026",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOSHpZb0pmNlQtaXhkb3k3RkpPRVhsQnpOTm55OEh3a1BpX0hRUmpmdnR6N2NYR1V4WVFaQjhTRHJiYlVCdHFLMmg2MkRVVjdiLUg4LVZkaFVxeWVPajB2M1pwZ1VYQlp2YWhkblV4ZnozRzRveEw4c0ZwUkR1eWZGdUl6Qk14STRtRHI5UHV2Z1d2c2NIMGlzd2c2cHJXNmd0UjhBbGZqb2NSVzctYU5Cd25jZzM5a1hqN2FYN29TREs2RDNnN21mZlZNeWdJTjNPVExScXVn?oc=5",
+   "fonte": "RaiNews",
+   "data": "2026-12-08T14:24:26.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Tassi, presto la decision della FED. De Cos: \"Pronto ad agire con decisione\"",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sMHNMUVlEQ2tjd09PYVd0ZVZxNmE5WGN4RkRQODY4WW0wU3FiRHZUT3dhUDNXb252eld0MUJvaG5uTnZ4WmlhcjJxVTN4MGRSaGpuMGIyMW85aU1GQXF2bUFoc0dFbVozd3hN?oc=5",
+   "fonte": "Capitalist.it",
+   "data": "2026-12-08T13:58:54.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
+   "titolo": "RAINEWS * ECONOMIA E FINANZA: «PIAZZA AFFARI MIGLIORE IN EUROPA (+0,8%). SU LE BANCHE, GIÙ STELLANTIS",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNaXVDSzNzNTM3TW0zNUZLbXVVYnlOajNQeElQUVdjZjFHRzJUc0RvT3dnZFAxN29UOGNtNEtjMHhzZUZPRzV0THRUWUxxMV9rYkN1NGZzcDFzX3h0VWxVZEVxZjZ3RU5fTW50TlJtWF9FRkpzYmFLWEo1YXVDZHZ2MEpYUDF2ZEhyc21FSC05cU1DdkJNQ2pmQldPYVRkS084NEhsVU80OXZ5Y3VMM1hHTFMzQ3FUUUhtVkRlZmRuUEMxUTk1THJ4amZaTWx6V3ZZUUpYVUJULS10aXVLRUJv?oc=5",
+   "fonte": "agenzia giornalistica opinione",
+   "data": "2026-12-08T13:00:51.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario Italia",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "piazza affari",
+    "europa"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Europa resta positiva con i tecnologici, rialzo per gas e petrolio",
+   "desc": "Milano tra le più solide, l'euro prosegue debole",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/borsa-leuropa-resta-positiva-con-i-tecnologici-rialzo-per-gas-e-petrolio_537a7c98-1e3b-4e98-aa8c-52ebee4fbb91.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T12:02:43.000Z",
+   "score": 4,
+   "categorie": [
     "Azionario Europa",
     "Materie prime / Oro"
    ],
    "temi": [
-    "spread",
     "europa",
     "oro"
    ]
   },
   {
-   "titolo": "Il fiorino resta in una fascia ristretta, mentre i dati sull'inflazione faranno luce sulle possibilità di un taglio dei tassi",
+   "titolo": "Fed, verso un rialzo dei tassi di 25 punti base. Ma da Trump forti pressioni su Warsh. L'inflazione è davvero il faro?",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOQzRrOWx6dURDMlRldmpMVzZ2MGVJZWIzT09IYXBJNDNQYzdlNlg1VzRYeTkxLV90eHI1aVBNakZ2enZhdWRybkw2MXU0R1FSaUp0X0pmbV96NE1OWU9IcDlxWmhHSEZSaENEZWw0ak4zSVhYeXlLUHkzN2pEekVhallrUURWXzh4YjQ2bmEtSnN6eFJ2QTQ1clIyajNLblVfN0RvY05HR1J3Y21DZXhnV0NqdzdtUVV3RW5iTTlHcFFpVm96WG45Y2J1QWdLMVRDSk52ZWVGTE5NRUVtaU9rWVpjUjBDZmtRTWc?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVGViRFRGZFc0bDVaMG1NQ24wRk95SnFxTFBjdU1FQUstZDI4Q0Y3cmpKVXl3Q29wUkVFd0liM2J2THVaME9DMkRUd0xuaXhHSkw3QjNPcFNDTnRQRjhtcDh0Y0hPaXJJVFhXOHdSSFJBR1RjRmVrWEQ0NmVXZ3J6THpRcEFfTnNrVWpvQ2tHSlhpRXhxYmFsN2JqbF9fYllueUZOa1hDbXFDZ3NTYjFZVGJaVG1scmRwLUF5RFk4bDZqRUpVTFB0RGJ3ZXRjZW1yZUJRYjF2VndmZHc?oc=5",
+   "fonte": "FIRSTonline",
+   "data": "2026-12-08T11:53:41.000Z",
+   "score": 12,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borsa Usa, futures in lieve rialzo grazie a ripresa titoli IA, focus su Fed",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQd1NoXzkxRUpoakNyWk1BMTBlbmJ3TVVmUU1QSWQ1eGlCU08yNHZNd0F0SjJ4dDIzckFkQVE2NDU1ZGpEdU8tZllFT3h1eWhjUHFwZUIwa3VBb2R6aUdYZ2p3eG1MTTJObmtReWUtRUEzWC1TOEpnendQcGUtNmtZZnFJVjhWUE9CWlhCMExjYTk5VkVtVXIxcjNsUVNkTmUzZlJqdkltaE1jWDREZk5fakRkdXU5LWhPNkNIaEVrQ2lFdlNRaWVz?oc=5",
    "fonte": "MarketScreener Italia",
-   "data": "2026-12-07T10:18:38.000Z",
+   "data": "2026-12-08T11:30:42.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari migliore in Europa (+0,8%). Su le banche, giù Stellantis",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQZWVnTWt2NEtodGcxaGtNcmxDamNvdXZXbl9BVHZmMWIwVXhJOVR6empmeDI5Ni16S3Q5QUEyd0x5Y3BVdEc1S0k3LTBtb2JfclJhd2dtd25CU25BRGlXQWU1dmN1cnU0RlhpUUd0OWtFVzhQZHhPWmhaT2JaYkZfN29BM1lmZFlUS0pYUjZPMlZLLWppNmpTS2pHSXQ0TUFzTnI0Vms5elEtdlJlN0tvQmZBNGpCLWcxQzNRUUdMR0VlN3dlVURTT2VZMjJIUWpwUkc4dU5uemVzSWRLT2fSAeMBQVVfeXFMT3dCaEZpMFZtT2lNbzFvZWRTaGV5TGVFOTBuTVhqeFRiS3V0bU14UHB0amdhRmNCaHBRaGhNTWpIYjJfU3dSQy1SMTV0c21HSWJsV0F4bkQxLXVJYjZqT0g2VUoyS2sycEg1NmtYRmlxcGZXM3gwT2pnV0ZXVWRGb2pFWUp1OVZ3OExRSGRpeHNRbkdaTXhYbVl0aE9Yd1psTUdtTlVmSzVTRUdpb0hlZzVaYmc1dDl1a3ZBSWhXNkwwRjFMYUo2QXZFYXUzcURpUl9XTGhTb3JfX3ZFV29rV3ZTS0U?oc=5",
+   "fonte": "RaiNews",
+   "data": "2026-12-08T11:27:00.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario Italia",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "piazza affari",
+    "europa"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Europa allunga con il tech in evidenza, Milano +1%",
+   "desc": "Il prezzo del gas a 78 euro con tensioni ad Hormuz, debole l'euro",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/borsa-leuropa-allunga-con-il-tech-in-evidenza-milano-1_bf45f81e-8a39-440c-82c8-de5a276f8974.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T09:59:22.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario Europa",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "europa",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "FTSE MIB sopra quota 50.000 punti grazie ai rialzi di banche ed energetici, mentre Stellantis arretra",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUVJmSmgzTTU3VGRGUlVuN3RrbmxSZXZ1eE1hcVRrQ2xsckpzNHRaWnlBOXVpUzdoSzNHdW5tOUNmNHJwQWd4RW5mck9IMDhXSXJ1QUl6akhFN2V0UmdsWkFTeU1GTDNCclpKOFV4enVsWkRZeDE5TzlYWG9zSTd3aQ?oc=5",
+   "fonte": "Yahoo Finanza",
+   "data": "2026-12-08T09:49:52.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario Italia",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "piazza affari",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Un'inflazione persistentemente superiore al target potrebbe richiedere un rialzo dei tassi, afferma una banchiera centrale polacca",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQMFZpX2l3NnRoM2JxZy1RTXNLZDA4My1BUkhXR1NwQlhTTElZMXo2YnlsNGJndEVuY2d6UDRZWGwxa25EdmQ0dFd4T2EwYUF2VHltLWNjQUxmWENZZ1lCeE5obnA2OElwUHpLNTRLYjZjXzMwZWlUWTZIM202T0NUNTd0NjdjdDdBRDl6bURnYS1wdkZrRHNOMnpiX09zbkJneDZSUk5TOFFLdFZiTkhVcFpGdVlicjZwQmMwMUVhMC1WRXRpWDZONW8yekR3VXdJNWRFWWZXSXo2a2NVdklzTGtxbmhpT3hGaXc?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-08T09:49:48.000Z",
    "score": 8,
    "categorie": [
     "Liquidità / Monetario",
@@ -506,97 +455,88 @@
    ]
   },
   {
-   "titolo": "BCE, possibile nuovo rialzo dei tassi a dicembre secondo il governatore della Banca di Francia",
+   "titolo": "Piazza Affari, nuovi giudizi su Amplifon, A2A e Nexi. Accordo tra Mare Group e Azimut",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQblBualN4QXN6Q2tWd05fWVFEV0xPQXJ3OVVIRFRIQkdEMzh6eU1LRHZyMmxxMlNkZ3JYU0NKU0hsanQ4SzZZR0h4dDFXcTJpNHhGd3ppOW54SUNiUFRLSElNNnd0OVd2Z2ZCQ3VxX0Y1UGJxTzZIVTJ3aVlwV3VwVDZTU1hLUVZ6aHc?oc=5",
-   "fonte": "Yahoo Finanza",
-   "data": "2026-12-07T10:17:42.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Bce, la Ue ha campioni per competere nel tech ma completi l'Unione delle Borse",
-   "desc": "Il blog cita Asml, Zeiss, Infineon. Meno fondi su auto e acciaio più su knowledge economy",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/bce-la-ue-ha-campioni-per-competere-nel-tech-ma-completi-lunione-delle-borse_3f482861-7add-470a-b8d3-2313642ff9e1.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-07T10:15:33.000Z",
-   "score": 7,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "bce",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Trump preme sulla Fed per un forte taglio dei tassi",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5qQXBXX2dvV0dXNldkekRJdmZQMEpIaFBfMUNQM1lUZDU1cnFsRkh6MUNfVXQySEROODlYUWYycDlVbEtUYzV0SndnMUozbUx0ODREdTc2dnVkbFdzYVNUNnZMeDM?oc=5",
-   "fonte": "Italia Informa",
-   "data": "2026-12-07T09:30:00.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Borsa italiana oggi 4 dicembre 2026: FTSE MIB -0,40% in chiusura, giù i tecnologici, vola Fincantieri",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSFNGcGJsckNZN1JFS2VoMjNMNVBMRV9mT0ljcURLTkgtWldIbnpSOVlNSTFrc3VMXzhXYk9RTExBa18zSnNHcWdsN0k0WG1VR08ta21qdlE4QmVVd0w4LTc2VC1IdHl3dkktdlRhUmxHdVJBLUlWWU1YR1Q5UHZ3cw?oc=5",
-   "fonte": "Finanza Report",
-   "data": "2026-12-07T09:29:47.000Z",
-   "score": 6,
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPT1JQdEJsNTRGUEJxbUo4OEJGTmFqc2dJM29KM2h2Z0JsMEZ3d2hPMHZmaWtZb0NYdHJuQ0cyc1NqQXRRSHlxV1QwbFFmRnZYZm43S25TY1RNMzZXbE54TGFOUTdCakZhSmFPWE04OXNOTWZtbnZ0ejlxeFBzbHlYTk5HWnNHcTNpdVRiNU1YdC10RHJZX1RyMUxWWEJOaHJiclRkWGkxVmx5NUJwNTlMNGZ6S0xwNVJaUzEwYThMZXVPaDNVUDNlODhPVW1SdEVsV2haWmVLTF9ieTJZV2ZabWR3?oc=5",
+   "fonte": "Traderlink",
+   "data": "2026-12-08T09:29:27.000Z",
+   "score": 3,
    "categorie": [
     "Azionario Italia"
    ],
    "temi": [
-    "piazza affari",
-    "crollo"
+    "piazza affari"
    ]
   },
   {
-   "titolo": "Borsa: caso Nvidia e Fed frenano Europa, a Milano (-0,3%) scatta Amplifon",
+   "titolo": "Calendario Borsa Italiana Natale 2026: tutte le chiusure di Piazza Affari, Wall Street e le scadenze fiscali di fine anno",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObzVURnpfbzBPeTJWVUVZQUltamU5bmp3eGN1THM3MnhrVk9CNl9iTXBPaktSVXNrU19ESnFKa0kwTHd3UGVSSFZjRzNvQ2J5X3REN2xnZ0hacGZtWXl0S0Q1T3F1WXgyZzJFdXRHUnptNnNFdHl1akltWHNCbGJBUWRiZFlKU0ljTkhYX3F4b3VwSG9JWnpHamFDZC1RY2dBdjFNc1l0U3lmUTlSZC1uSUVqMA?oc=5",
-   "fonte": "Il Sole 24 ORE",
-   "data": "2026-12-07T08:27:30.000Z",
-   "score": 8,
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTC14a3NWT2Mxb3RheEtCTk1Hc3dnRk16dHk1bnRJTXRPQjZyRUp1dTlFMGhDVnNSTWJYcWhWTGVkTXpSSlI4WTQzVTN1MjRYNGF4YjZsRXc2d0loX3hWWHRYdndaRURVSURRWDNzZUhZb0VFUGVlQ2FSUEYtNjItckxpV0pfenVtaEtDcXNSYzJxaVVGMDdfYlNXOTdReGxBZ0c1QVptOGdEVlZLNW5ZbVdXaGs?oc=5",
+   "fonte": "Benzinga Italia",
+   "data": "2026-12-08T09:25:06.000Z",
+   "score": 6,
    "categorie": [
+    "Azionario Italia",
     "Azionario USA",
-    "Obbligazionario governativo",
+    "Azionario globale"
+   ],
+   "temi": [
+    "piazza affari",
+    "wall street"
+   ]
+  },
+  {
+   "titolo": "Lo spread tra Btp e Bund si allarga e sfiora i 100 punti base",
+   "desc": "Il rendimento del decennale resta in calo ma risale al 4,2%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/lo-spread-tra-btp-e-bund-si-allarga-e-sfiora-i-100-punti-base_d4235b42-d138-4dcd-8a65-db62eefe639a.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T09:01:46.000Z",
+   "score": 4,
+   "categorie": [
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "spread"
+   ]
+  },
+  {
+   "titolo": "Milano e gli Eurolistini avanzano, petrolio in calo sostiene Piazza Affari",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMkkzWHRlaWZURjZ1Q1FyVGxqcnBiUEU2bl9RVmNfZ1huMXhDYkl6SWJGcERIWWlSVGI4dDVzM0dZMDByNHJsTUlSbjNJdWprMmt3Y3F0c3FENjNXcVdhdGZEbHBGcVdVWkZOeE1zUXBVTDZnWTVhNVRhZnh1M0ZpYUpLb3NRT3pvU0J0UU1Gd00?oc=5",
+   "fonte": "Traders Union",
+   "data": "2026-12-08T08:55:43.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario Italia",
+    "Materie prime / Oro"
+   ],
+   "temi": [
+    "piazza affari",
+    "oro"
+   ]
+  },
+  {
+   "titolo": "Borsa: Europa parte in rialzo con rimbalzo tech, a Milano (+0,6%) giu' Stellantis",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5fVkluVG9zYUh3VWdkaWozbzQxSmR2M0NKMHBrMklYQmFGbjRsNll3Xy1DOS1MUTkyZDhFbmNZdkJER0hzMTdZeUltUDI3dklZbEpNU21xckJ3bGtLWjJxMmZIa2JZVllKeW9uektlaG14dlha?oc=5",
+   "fonte": "Il Sole 24 ORE",
+   "data": "2026-12-08T08:48:19.000Z",
+   "score": 4,
+   "categorie": [
     "Azionario Europa",
     "Azionario settoriale / tech"
    ],
    "temi": [
-    "fed",
     "europa",
     "nvidia"
    ]
   },
   {
-   "titolo": "Il caso Nvidia agita i mercati, le Borse frenano nella settimana della Fed",
+   "titolo": "Le Borse tentano il rimbalzo tra il caso Nvidia e l’attesa per la Fed",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTFVrWE9BczBISGdmSVUyWDZfNGt6alM2QkxlZGVjMm15bEF3QlltY0pYeXM1elZEOUtZS1hKR2kxa0l4THFJWnR1NVJELVhPZTJMZ01CLW1HaU8yZjVPMTRQQkNHN1NxU3Y0bXA4cEF4WmNYSk16c0RjRG14Ul9oVXdsZU1VOEZWZkJRY2ZRRUp4VklWaFZydmJNV1Q3X1plOFA5eWlkZlY4U3ZCUDRMaVhrSzhWdWpoOEg1TjBn?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTVo4azV2eGs2Mm8xX01jQU5RRmFud3JfZ0lBbXBIOG1mc2dQYjZRU0w2UFlXMEZVVVpGcXNYZ1dYWHR2QnhZNDVxbEo0NEtvczFCRDFYcktEbUlUZjluRkY4eEhwUEc5cWljX1dIMnR5ZE8yS1dQZENWeTUzSGVRbTM5NmdKRU1SaWI2bm44V0NtNEFxcUhTTkM1bFM1RjZFVEYtSUNUTDBQdTNzT1FYSWFBX1FuRlU?oc=5",
    "fonte": "Financialounge.com",
-   "data": "2026-12-07T08:18:00.000Z",
+   "data": "2026-12-08T08:21:00.000Z",
    "score": 6,
    "categorie": [
     "Azionario USA",
@@ -609,30 +549,79 @@
    ]
   },
   {
-   "titolo": "Borsa: Europa verso avvio in calo con occhi su tech e attesa Fed",
+   "titolo": "RAINEWS * POLITICA: «GIORGETTI DIFENDE LA MANOVRA: \"PESANO INFLAZIONE, TASSI DI INTERESSE E BOLLA IA\"",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBUVC1TUnEyTndkSFJxTEQ5STM5YlpvdzdrSzlaVUlydDFfeW5CeDdSTlNxZ1ZkclFJNG9Kd2FvaGRIMjhlUzJrcklLT0VFRk0wQV9xS2ppcFQ3MTRLTkFxWjNJQTBoTUJjd3Bsc1BieDd5U1lp?oc=5",
-   "fonte": "Il Sole 24 ORE",
-   "data": "2026-12-07T08:03:28.000Z",
-   "score": 8,
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMV9IX1JqSC03MlFPblJwbjJLdGV6eGhpUWJyZUVkdXVEUTlQOXNfT1RkM1JIR2VBbnc1SGJFdU1lYVBkR0xza0tYU05tbkoxY0RsalJNVl9tUFdPRnVjNjREWk9zZkdHUjRhRDNPcmo2cTdWUV9oWExlWjVPQmQ0YnJ4YUp5SlREZnFFb1R3VUVlN3AtYTRuRGY0RFlJUDdrVjVRc0F3Xy16ZmIzRlNKR2lNNGZNZ0RrZnBVbENTUFlMSHM5X1hkYjdhYlVWNS1PeENiMEdaUHJLc003UmgtZ1J4cw?oc=5",
+   "fonte": "agenzia giornalistica opinione",
+   "data": "2026-12-08T08:00:46.000Z",
+   "score": 5,
    "categorie": [
-    "Azionario USA",
     "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "inflazione",
+    "conti deposito"
+   ]
+  },
+  {
+   "titolo": "Borsa: Asia positiva, verso rialzo anche Europa e Stati Uniti",
+   "desc": "La lente del mercato resta sempre sull'intelligenza artificiale",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/borsa-asia-positiva-verso-rialzo-anche-europa-e-stati-uniti_31d8283b-c0f6-4e38-981f-48a185e84738.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T07:57:40.000Z",
+   "score": 4,
+   "categorie": [
     "Azionario Europa",
     "Azionario settoriale / tech"
    ],
    "temi": [
-    "fed",
     "europa",
     "nvidia"
    ]
   },
   {
-   "titolo": "Prezzo dell'oro prima della decisione sui tassi Fed e dei dati sull'inflazione USA",
+   "titolo": "I dubbi sull'AI e l'attesa Fed zavorrano le Borse Ue, Milano chiude sulla parità col tonfo di Stellantis",
+   "desc": "Wall Street contrastata. A Piazza Affari bene gli oil e le banche. Sul fronte del risiko, Intesa ha annunciato l'intenzione di alzare il corrispettivo cash dell'Opas su Mps, se verrà raggiunta la soglia del 90%",
+   "link": "https://www.ilsole24ore.com/art/borsa-prove-rimbalzo-l-europa-occhi-puntati-ancora-tech-AJIGWKfC",
+   "fonte": "Il Sole 24 Ore Finanza",
+   "data": "2026-12-08T07:38:00.000Z",
+   "score": 15,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario Italia",
+    "Azionario globale",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "fed",
+    "piazza affari",
+    "wall street",
+    "nvidia",
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Lo spread tra Btp e Bund in avvio è in calo a 98 punti base",
+   "desc": "Il rendimento del decennale italiano scende al 4,18%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/lo-spread-tra-btp-e-bund-in-avvio-e-in-calo-a-98-punti-base_703df835-16f5-4e19-b729-9740deb6353a.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T07:33:41.000Z",
+   "score": 4,
+   "categorie": [
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "spread"
+   ]
+  },
+  {
+   "titolo": "Oro stabile in vista della decisione della Fed sui tassi e dei dati sull'inflazione statunitense",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWHRnTnU5QkhmTjN6M1F0ZE1odUR0NDljVXpNVnRVRWJKWHhBRFdQdFNYdWhuUWMxaVdCZ2dzeFdDQXd5WXVfbUVxQVhkb0JfanJKTV9LYjIzbHEwN2xrQWJvOFRuQkJfWmJJZzlPbVpLUi0zZGJNRE5qRldCQmJJLWdsTlZROXUzS09idXlRTGEzWDRLQl9ieUhVc0ZEMkZjSnpRY3ZLY1RXM2l6VTYyS01jcFQwRlRaRExFbERsaw?oc=5",
-   "fonte": "Invezz",
-   "data": "2026-12-07T08:01:00.000Z",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORks5dTY4ZVlnTlZGTHpNLTlnaVNBellMWFJ3dElFMnZLV0V6ZTc3R3JGckZRWGw1UVBoSXdibG1BWEh4RjQ2VGFJd1hpT2YwRlhBZTE0NXljYm51Tmt0R2JEdXJ3N0QtV3p2VG5XcXE2aXFtSGhveEtJc0h4UnpLMjB5RjRLUC1ZVlAtRnJNRXJvbjF2dmtSdnJjMWlteFdIMFVsU2I4alZKZER5THMxckEtU3R5Zw?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-08T05:36:27.000Z",
    "score": 9,
    "categorie": [
     "Azionario USA",
@@ -647,88 +636,72 @@
    ]
   },
   {
-   "titolo": "Tassi Fed e Inflazione USA",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1fenBLTmtjeTJyeGVESnRua2JhTTVEX3V5bjhTeUdSOXNlSmpfM3lpNXFJaHJvdFhHeGU1b3BnVkExQVJCdVh1V1dVcmxfbXZnQ3ppZmRISkhKU1FEVXRQY1ZOYzZhb1NHMFg3MlI0NFFQcXpGYm9z?oc=5",
-   "fonte": "XTB.com",
-   "data": "2026-12-07T06:51:00.000Z",
-   "score": 7,
+   "titolo": "Borsa: Tokyo, apertura in ribasso (-1,06%)",
+   "desc": "Pesano i titoli Ai con l'incertezza su Nvidia e l'attesa per la riunione della Fed",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/08/borsa-tokyo-apertura-in-ribasso-106_53ca0ba5-ae61-41b8-938e-4218a784a577.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-08T00:22:55.000Z",
+   "score": 6,
    "categorie": [
     "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "fed",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Giorgetti difende la manovra: \"Pesano inflazione, tassi di interesse e bolla IA\"",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQd1V0MC1fVDJYVktBel9TX3FQRHo1QkZqZkFhSUNyQnQtLXpYM2xJZUJxZGdnMmZPSk5NbFpTSWFRWTRMUUpKbUtRZU1IRGRyVnk0WnZDTUJiYU9rNlI1ekF1VHJGa20yNm5nczVtRkR3YkZ0bWVSZ0p4SXpsR3ZBQkdYNUo1R2JUTjJtTldHMEpFV0h2TUR2RmFCbWRDeVVSNUdjZGZrbDUyYklyMmMxZndFdWFWbWlBd0pyYWZwdmhzbFdXLXdzMkpmOG1EV0g0LXk3ejFVWEdRM2ptdmRKNktITTk1TGVaOEZCdXlFY3TSAfABQVVfeXFMUHdVdDAtX1QyWFZLQXpfU19xUER6NUJGamZBYUlDckJ0LS16WDNsSWVCcWRnZzJmT0pOTWxaU0lhUVk0TFFKSm1LUWVNSERkclZ5NFp2Q01CYmFPazZSNXpBdVRyRmttMjZuZ3M1bUZEd2JGdG1lUmdKeEl6bEd2QUJHWDVKNUdiVE4ybU5XRzBKRVdIdk1EdkZhQm1kQ3lVUjVHY2Rma2w1MmJJcjJjMWZ3RXVhVm1pQXdKcmFmcHZoc2xXVy13czJKZjhtRFdINC15N3oxVVhHUTNqbXZkSjZLSE05NUxlWjhGQnV5RWN0?oc=5",
+   "fonte": "RaiNews",
+   "data": "2026-12-07T23:54:06.000Z",
+   "score": 5,
+   "categorie": [
     "Obbligazionario governativo",
     "Liquidità / Monetario"
    ],
    "temi": [
-    "fed",
-    "inflazione"
+    "inflazione",
+    "conti deposito"
    ]
   },
   {
-   "titolo": "Mark Zandi di Moody's avverte di un “grave errore” in vista di un atteso rialzo dei tassi da parte della Fed",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcUxoeS1vX1dMSEZHV2lBWE5mYVJwYnVrbzV0WXVpVmliT0lUWTFVZUY0QmlUcFJIZ2NXTTdxT1dpLVFtVWdodWlNbkZOWGlhNy1ud1AwcFpLblpyU29LMExoZlU0cXRQbjN5bnRRcU9QNzE5Vy1RVlliVk9FYm5rdWFBZFozRVk?oc=5",
-   "fonte": "Yahoo Finanza",
-   "data": "2026-12-07T06:09:02.000Z",
+   "titolo": "La Fed verso l'aumento dei tassi, Trump alla finestra",
+   "desc": "Wall Street chiude in calo con Nvidia e Tesla, Dj a -0,67% e Nasdaq a -1,49%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/07/la-fed-verso-laumento-dei-tassi-trump-alla-finestra_1967b504-ef40-44b8-9346-4a4f0057f65e.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-07T21:29:57.000Z",
    "score": 9,
    "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari, cosa guardare nella settimana “corta” tra aste dei BTP e delisting",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSk5sdHBPRVE5WXEwY252bk1mTnFUNFBPdWdIX3U0NUtNVWNfXzFvTmw3cHIxLUU1SlhId0pQY3BockY0cTEwYWNjeUxTMGZmLXhCUWlyU3V4eTNDaWt4OUs1WHlQLTVrVDVhSWF6WG1sbG9TeHFfV25MR0hnM2RyRjVpXzVWc2VYVXk3dDZ2YUtfZUFxUE96RE5Pa2xzMzJsSHFNTVUwc1oyT29wcW5EMDhTVzBKSEhnekxRSg?oc=5",
-   "fonte": "Morningstar",
-   "data": "2026-12-07T06:00:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Obbligazionario governativo",
-    "Azionario Italia"
-   ],
-   "temi": [
-    "spread",
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Stati Uniti, la Fed tra inflazione e lavoro che rallenta",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVHhGLUppVTVyNzkzNzM2RElzbTI2UUNFdVU0SUNSRWtsTWtpcTBTdFZYdVhVanI5NkRRaVBkTG1FQzM4aE5HMEMweDlxbWxYQjhRZzczSXlKTnRoRTFKUGJyR0xMb1V0cV93U2hVZzNobGNBSTBzSW9uSHdqcFlKSUExd1N3MU1oTWUxUGxEVVU?oc=5",
-   "fonte": "Italia Informa",
-   "data": "2026-12-07T05:30:00.000Z",
-   "score": 7,
-   "categorie": [
     "Azionario USA",
     "Obbligazionario governativo",
-    "Liquidità / Monetario"
+    "Azionario globale",
+    "Azionario settoriale / tech"
    ],
    "temi": [
     "fed",
-    "inflazione"
+    "wall street",
+    "nvidia"
    ]
   },
   {
-   "titolo": "Moulin della BCE segnala un altro aumento misurato dei tassi questo mese con l'inflazione al 3,7%",
+   "titolo": "Giorgetti: sui tassi 14 miliardi in più. Energia, inflazione e bolla tech pesano sui conti",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb2ZNVHJZMGctYWNtWVR6Wkx3OTBJUmNLbzNCNVlod0JtTzBkYWJVTVV6elJKU3RvTjdhOTJUcnE2OTNrSHpvRU5KdWNraFM5NFg1dmRmTWZIU0VBanlwbnU1Rmd5dVVjZnlocTlHMDRDSDkxWThLVDYyLXIzZHU2eEx6WEF4NGQ0UllKSDE5VlNVRFVBVmt2Qzl3SVF5MUd5TlNyYW9qRm80Q21LeERwLVd2ckpWZw?oc=5",
-   "fonte": "IndexBox",
-   "data": "2026-12-06T23:00:44.000Z",
-   "score": 8,
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBoNmNVeVFPYzNKa25nX1c0Q3ZGdXJQVzVab2NRdlpTWEo4WElIOTR0ckgzVmFCeEt4OXRPekdLYU9jWktzMjRKd0FNSUJabFM2czk3NWF2b0tjX210MDJZWUw3QkdLWU0zRVp4eV9hMnhsMk0?oc=5",
+   "fonte": "WebMagazine24",
+   "data": "2026-12-07T20:04:39.000Z",
+   "score": 5,
    "categorie": [
-    "Liquidità / Monetario",
     "Obbligazionario governativo",
-    "Obbligazionario corporate"
+    "Liquidità / Monetario",
+    "Azionario settoriale / tech"
    ],
    "temi": [
-    "bce",
-    "inflazione"
+    "inflazione",
+    "nvidia"
    ]
   }
  ]
