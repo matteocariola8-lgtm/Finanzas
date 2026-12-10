@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><body>pont<script>
+(async()=>{const b=location.href.replace(/pont\.html.*$/,'');
+for(const d of [10,11,12,13,14,15,16]){const r=await fetch(b+'s'+d+'.png');const bl=await r.blob();
+window.opener.postMessage({storia:d,blob:bl},'https://business.facebook.com');}
+document.body.textContent='fatto';})();
+</script>
