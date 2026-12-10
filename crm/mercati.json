@@ -1,349 +1,62 @@
 {
- "aggiornato": "2026-12-09T20:41:01.434Z",
+ "aggiornato": "2026-12-10T22:28:10.125Z",
  "indici": [
   {
    "nome": "FTSE MIB",
-   "valore": 50452.52,
-   "var": 1.3815332060685157,
-   "data": "2026-12-09T16:35:30.000Z"
+   "valore": 49787.82,
+   "var": -1.3184151586625181,
+   "data": "2026-12-10T16:35:29.000Z"
   },
   {
    "nome": "Euro Stoxx 50",
-   "valore": 6210.3,
-   "var": 0.5900655848117481,
-   "data": "2026-12-09T17:00:00.000Z"
+   "valore": 6120.96,
+   "var": -1.438574746746796,
+   "data": "2026-12-10T17:00:00.000Z"
   },
   {
    "nome": "DAX",
-   "valore": 25975.26,
-   "var": 0.8395894546222915,
-   "data": "2026-12-09T17:00:00.000Z"
+   "valore": 25605.05,
+   "var": -1.425239897369292,
+   "data": "2026-12-10T17:00:00.000Z"
   },
   {
    "nome": "S&P 500",
-   "valore": 7195.31,
-   "var": -0.8511698570227026,
-   "data": "2026-12-09T20:41:00.000Z"
+   "valore": 7046.57,
+   "var": -2.9139954470128826,
+   "data": "2026-12-10T21:26:47.000Z"
   },
   {
    "nome": "Nasdaq 100",
-   "valore": 26520.633,
-   "var": -0.6397115993158721,
-   "data": "2026-12-09T20:40:58.000Z"
+   "valore": 25980.117,
+   "var": -3.2485780468764207,
+   "data": "2026-12-10T22:15:59.000Z"
   },
   {
    "nome": "Oro",
-   "valore": 3799.4,
-   "var": 0.06056996878143138,
-   "data": "2026-12-09T20:30:52.000Z"
+   "valore": 3705.4,
+   "var": -2.5356422639280956,
+   "data": "2026-12-10T21:59:59.000Z"
   },
   {
    "nome": "EUR/USD",
-   "valore": 1.0875,
-   "var": 0.03260217127038655,
-   "data": "2026-12-09T20:40:09.000Z"
+   "valore": 1.0769,
+   "var": -0.8928944649964703,
+   "data": "2026-12-10T22:28:08.000Z"
   },
   {
    "nome": "Brent",
-   "valore": 87.58,
-   "var": -3.493112947658404,
-   "data": "2026-12-09T20:30:12.000Z"
+   "valore": 89.59,
+   "var": -0.12262759418559786,
+   "data": "2026-12-10T21:59:54.000Z"
   }
  ],
  "notizie": [
   {
-   "titolo": "Warsh respinge il pressing di Trump, la Fed rialza all'unanimità i tassi",
-   "desc": "'Con il presidente ho un ottimo rapporto'. L'inflazione corre, altri due ritocchi nel 2027",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/warsh-respinge-il-pressing-di-trump-la-fed-rialza-allunanimita-i-tassi_45b630df-d655-4ee5-840a-aca82da4e6b3.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T20:33:14.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Fed alza i tassi di 25 punti base, il Presidente Warsh: \"Inflazione elevata\"",
+   "titolo": "Per i mercati è l’ora della Fed, a Piazza Affari riflettori su Stellantis – Videonews",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQR3MtakpOMFdSd3F4X2habF9NbXVjRzFwUnRZSmQ5THRwUWFaZjM5TUhKWkhYTTg1Q2xLWEh5eURaUGFrdXkyZTN6WjFlMkw4WGN1SWNlNERhSUNId1NVbHNySlhRMDZxQVFBcFZmSjdLQXdMX1p2YXZsdm05aTQtamlHYkhpczlIOERUd3Jzdno1VHZQcmxrRXA3WmFrRUpxdVcwYjJ1T0dxZnN6RzhwSHY2a2xVLXZCZndXOUxqWml6WlY1WkdN0gHPAUFVX3lxTFBRUkdxZVZ0cXg1VU9wR3o1N2hwemFhUGpDZnZHQzFaNW0weU5ub3AtSXFQbF81aWI0TjRDSk5ONkxHR3Vqa2RKV2kxSFB5dkRaV0NTQ3JnWHRzYUYxQ1NOWjh5Q3lGSVhWdkNQQWJ1czR4OFJwWEVHQ09QRFI4bElWUkZOOGNZNlBKY3ktakc0TlVOc3RINjMtc05xRUFUUWY3WWtiUHdMUmNmUGl1RXFNVUJJNDQ2UDl3TFFYN1ZQazRydWVxYlRhVTlOZURiRQ?oc=5",
-   "fonte": "L'Unione Sarda",
-   "data": "2026-12-09T20:17:02.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "La Fed prevede un aumento dei tassi di almeno il 50% nel 2027, in un contesto di inflazione elevata",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR3dUcXF5cDVCV25XR05YM242QlotVDFnY1daUHhHZDdHdG9MOFd0TkRiWE9LZmtMVTlscU5MdzlQemtIdW1IWmQ4Z1E3T2syLUEwSVcwNzVmTm1iRFRhVmNpNVBoU0NYMkRHU2ZLX2xCM054Y3JPM3FNQVROWW5Ga1ZDbmFTdUpTWnNYajdwaE1mTXZfZllpVk9uSy1FaXFN?oc=5",
-   "fonte": "Informat.ro",
-   "data": "2026-12-09T20:05:14.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "La Fed alza i tassi contro l'inflazione, Warsh: \"Erode la senzazione di benessere dei cittadini\"",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQUdHUXdkeXBVSThjQi1uQUFQMUMzN0Utd0stbzUtV1FUU2xfNFZ5MDF4ODNJNkpFSU54MEpCVkhLNTRLVHppTEU4RXptTWp5TVpPR3JrQkd6Q3dRa0JRajBZRUpGRWFkLTZ1dk9reWRuNzQ0YUFfYmxwemV2U1BzbDJOa2tRUlRPOEpNQ0VjZEdEUE5lMGZnV3Bwb3I1WklKdTBMWW8tUnRNbmdTREZZdVVKUGZhY3pveUF4UzF0THZRbG9HUWhoOGJVWkdDTk4xSXhONUQ3TFR5VDhDNFlKejdFZEJ4VEQtYzR2MmV6QjJtRV9FN05fWWVRTnpIUHp0OHJn0gGIAkFVX3lxTE8wRmllSVJLTDhTVTVfakR5VGRYS0ZJdTBKLTRsTzVrYzlhaklRY2tHcWE1cFR0U09XSEx1RXJaVGtzdWV0UTd6VW9qNU5TUTBuM09LTF9qUGxNaWdKYndvdHhhZkpneGIzUkwyM1hyWE10Q19qQ1FJUHN4VnNZVEVSQ2FtbEhsRVF6MnBvYkpkWUllWVpyXy1reGw1ei11MF94NXlFSEhERVpubFNtLTNUMmxVdWtRYzNrb2NDV1hVMVc0RzVGMzQyVE9yVXVDU0IwM0VwMklxNXQyRmtuSGxranJvdE1SVFl3RWFQSVVoRlVTZ25JU1VuTENzLWRfTWNWTHREM3hOUA?oc=5",
-   "fonte": "RaiNews",
-   "data": "2026-12-09T19:51:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "La Fed approva il secondo rialzo dei tassi del 2026. Previsti altri due nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZDNHLUxYLWxtamgwOGpFUzR5R29FdVc5UjJvMnJDV1lvZjQ5a3BuVGp2NDJ0MDh6RkRCT2tJSU93a1kwazEzQjdUS01YNkxmd0tVN3A2VmtGazFKYzdfWGxjWGV2Tkh4UkpqNUFmYzVXZTRDcVJJb2diTzdpaFpXand4dll5ZmtOY2g3NC1kQ0EzWFRQU3NoZ3lfMDRkTnd3ZTU5emNRTl9YX0twUTR5RDNHTkE5Q0xGUnNlWEtXWGQwZTNQcWR6OFFR?oc=5",
-   "fonte": "la Repubblica",
-   "data": "2026-12-09T19:48:00.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Fed alza i tassi d’interesse al 4%-4,25%. Almeno altri due rialzi nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdnV3SzhqUE5tMTZDUWN0QXZuRUZEVjlQMDZfZWxkU2ZIT0NmSXh0UzdmZ0dQYjlqQldxUkFOazY5Ti1aeUNxQ2YzeXMycTEtdGlhd2hrWU0xNHB6MTU2Nktvb2hDWTZpc2VoVVAtNC1wOFFycEJHVlZ4VGI5Vk9YNGFxNTVWT1BvRkoyMG9hRUU4ZEk?oc=5",
-   "fonte": "Il Sole 24 ORE",
-   "data": "2026-12-09T19:47:25.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "La Fed alza ancora i tassi e sfida Trump: cosa cambia ora per mutui, euro e bollette in Europa",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORS1lR0YxLVhiSWJiLVJuMG5lcnhvcDFNVmVnYTUwT19oaTd2VzE3cnRsN1J0bE9QbFl4TFZjbDNuU3BZUWk5MFk5ZUE5T3Bqdm1SWlNCSFpZeDVlRHZiU0ctZ2Z4Z1d0aTM4ZmZlZkJLbGJDeVlweWJyeXd2ZkNBQzhGZllqWjlGa1VMOUlrUDBkNElKb1FmUFRhemwxcURJbGZZ?oc=5",
-   "fonte": "Open",
-   "data": "2026-12-09T19:45:18.000Z",
-   "score": 8,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Europa",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "europa",
-    "conti deposito"
-   ]
-  },
-  {
-   "titolo": "Fed rialza tassi d’interesse: i motivi della decisione, gli scenari e cosa voleva Trump",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9kUHVLcXpkSURVS3BSUjFOVE04eEpHN2NVa0w4YmFiWWZocXlXbDhVYUIzUHhRZWhaNGlhbTAxRkFLUHBITk8yYldocnJLVEt2dkNjNHR0anA0WGpBUVNnaElyR01aWVlNXzZGa1pmUjZwVTQ?oc=5",
-   "fonte": "Sky TG24",
-   "data": "2026-12-09T19:42:24.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "La Fed alza i tassi per contrastare l'inflazione",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbFdtc1h4SHBDbXdaZFVFa3NKWjZyZ0dEYWkweV96UUE3YXNfcHE3cldlQ0RBWjVyZW9Eb3dNM1NXM2RjSG1aZVRfVDF4SDlOSW5jV3pBVGJldWhQY2pyZVNZSWVLVS1xa0NWWnFya1B2TGp1WU1kQ3pfSy1PeGxFWGNRajNuLXN6?oc=5",
-   "fonte": "AGI",
-   "data": "2026-12-09T19:41:45.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Natalie Harp, la 'stampante umana' fedelissima di Trump",
-   "desc": "E' stata lei a scrivere ai membri del board della Fed. Polemiche sulla sua malattia",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/natalie-harp-la-stampante-umana-fedelissima-di-trump_8cf5dd8d-e333-4729-8aef-63e805b3064f.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T19:34:14.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Da Powell a Lisa Cook e Kevin Warsh, gli attacchi di Trump alla Fed",
-   "desc": "Il pressing per un taglio dei tassi iniziato nel primo mandato, finora senza successo",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/da-powell-a-lisa-cook-e-kevin-warsh-gli-attacchi-di-trump-alla-fed_2189c501-ba01-4013-9da0-893f26584ca0.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T19:31:03.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Fed alza i tassi Usa di 0,25 punti. Aumentate stime del Pil (+2,9% nel 2026) e dell’inflazione",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVkFGYVpWUWVOby1vbndhQzRuY0RwcU1NUE9yX0JsYXRfOG4zcWQ3QU1nOUlWZ0ZFeW15d2xwSG80bldlOHNUOTJoa05QT1d2T1dFejQ1c3RTOVM0aWdMbjdyTFhKV1VLcVc4WkJ5dEI5R1JIaDhmTlhncUdLUG9LOE9ScUlrU2plMFUyeDEyNkc5VnVmcTFuUEgzbkVveFpvc2ZCTzFGUTJuWWZiU3JGRC1LbGxPUnpDejlN?oc=5",
-   "fonte": "Askanews",
-   "data": "2026-12-09T19:27:21.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "La Fed alza i tassi d'interesse di 25 punti base (nonostante le pressioni di Trump): attesi altri due rialzi nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQNmVPbEpCWHEwQ3hzMVppTnVJd1JtbFRLRks2MVZwZkdjOUJodkhETlZ3N1dMblVCdWRUQ1FNMV91N1lUTzRvREFoeGF5RWRYNzdlUFc4WWtaS3dnT0RKdnlvbG9oZ0ZTcWtuNVpGTmhvOWZJa01nQkJsY0lrSXdKVGFCLWVIWWxBTkJXWXc0TDRfMU9oQmp0TmQ2US16UVFXUTVXa1hKZ1cweE1mbDd3dEtKMFVVRGxwRTk0eWJ4d3VNeVNGaG8tSUcwUS1ITzMta0F1Y1pud2hvTEM4SWVNa2hjVFdaeHRYN2tfYXlMXy11YndRcEdac0J0X01VS3E3a3plZ0JzUDFQUEMtcHZlTUpPWUFhWHYxUmdjSdIBnAJBVV95cUxQNmVPbEpCWHEwQ3hzMVppTnVJd1JtbFRLRks2MVZwZkdjOUJodkhETlZ3N1dMblVCdWRUQ1FNMV91N1lUTzRvREFoeGF5RWRYNzdlUFc4WWtaS3dnT0RKdnlvbG9oZ0ZTcWtuNVpGTmhvOWZJa01nQkJsY0lrSXdKVGFCLWVIWWxBTkJXWXc0TDRfMU9oQmp0TmQ2US16UVFXUTVXa1hKZ1cweE1mbDd3dEtKMFVVRGxwRTk0eWJ4d3VNeVNGaG8tSUcwUS1ITzMta0F1Y1pud2hvTEM4SWVNa2hjVFdaeHRYN2tfYXlMXy11YndRcEdac0J0X01VS3E3a3plZ0JzUDFQUEMtcHZlTUpPWUFhWHYxUmdjSQ?oc=5",
-   "fonte": "Corriere della Sera",
-   "data": "2026-12-09T19:19:13.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "La Federal Reserve ha alzato i tassi d'interesse per contrastare l'inflazione provocata dalla guerra in Medio Oriente",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTjJhYWI3Sko1dTUzOE92Mmw4Q2R6UEdIVWY4QWl0SGVCRlRndnpkckhVeU9wWlAwVGRiZHN6cm9DNjVUZmtCampPZUM3bHNvcFcxVVVnUHI4a0VoVzh4QkdLWlFUYXNNcGJWZ0lVOE9PWWtqSkROQk5uSnFnRHJGVFRqMW5mZUp5dHlxTkJ2ZVFhMkNxdlE?oc=5",
-   "fonte": "Il Post",
-   "data": "2026-12-09T19:00:35.000Z",
-   "score": 14,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA",
-    "Azionario globale"
-   ],
-   "temi": [
-    "bce",
-    "fed",
-    "inflazione",
-    "dazi"
-   ]
-  },
-  {
-   "titolo": "Borsa: Europa fiduciosa su doppio fronte Fed-Nvidia, Milano (+1,4%) ritrova i 50mila",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9EMDI0SjhRSE1HQWo2TWlBVnRfbmJ2NnNMVjNaRVMyOW1RUG05UnlKaElyX0t4b1hTc1U5SGl2SnhpNDF6Q3Nrd1dZMndEWXhaZXNJTlpNck1HR2VRWnBwVFZjRURWSEd3dmxSVzdSVWxHOEs3?oc=5",
-   "fonte": "Il Sole 24 ORE",
-   "data": "2026-12-09T17:04:40.000Z",
-   "score": 8,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Europa",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "europa",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Borse 9 dicembre in rialzo in attesa della mossa della Fed sui tassi e dei conti Nvidia: Milano miglior piazza azionaria d'Europa",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQSldZbDEtQVlveWpMSWIyRHZ6eDFxVndrZEgzRzRIV09UWTk3ZElEamVNQXBJWDJkOUNfWTV1YXBqRWlkT3pkakI0YjB6WmRWVFZJdnVZUUdSUVc1N05WOXB1WWVCV2VmdmRialp1TXBsNnM4TURzTXo5RVJJWG9US2dPYkRrT3NoTllrZEJiTm9vMlNGYmUzVk83QkFPTmVGcmYtVkhCM25JSmVGMDVEb0ZzV2VHNzlKUWpsbHZyYXYtUWxmUzJ2SHZwRDVuSllCLThwTkhUWk9JMnR5YkNLVmF3YXRKVzM5cnpnZUxB?oc=5",
-   "fonte": "FIRSTonline",
-   "data": "2026-12-09T16:47:40.000Z",
-   "score": 8,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Europa",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "europa",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Per i mercati è l’ora della Fed, a Piazza Affari riflettori su Stellantis - Videonews · Video",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPblQ3UXVrWXZZanRqR2d2VFlzcDlQNG0teUdBXzRZUGlqSS0zdjV3ZW1QX054MEx4T0ZlQ1BwbElUMXM2R0xjbEtxTXlPOUN1eXlQY3ZFTkNkc0NpeE4xVVdpTkRob2U5ZlV2NVY3bklsVlNFU05XeDd2ZTVXMGJaSFM4TkNzaElVMFcySWZpSW8zaHlOV2ltS29NdHRYNk9HY1BJZWQ5VUItUGtxcXQ5RFpiQzBaM2xaY251aHBoRVctZnM5VE8zS0VTaDA?oc=5",
-   "fonte": "Quotidiano Nazionale",
-   "data": "2026-12-09T16:20:59.000Z",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcUZrZ19ndjRPazEyU3FfTWVMN3NQdTU1Q2t5RWo2aV8td0ZkR19ubi05TVFoVWl2UFBkcWw5ellaMXVodXg5aElFV2UzR1hqT0RET1g0RzkyZ05fc3czYTEwaHdvdE85SjVKMkNyeXdyODBXRFJ2VmI0RVVqTHZDSDRVd01jUlFuSnFwcUJBanNZZUFjWjNCMjRMclhRX1hHRUhBWnljTUV4RmIyQ1NVcGJ3b1RzOU1rV1lpS2VqUXM5aS1Z?oc=5",
+   "fonte": "Istituto Comprensivo Vivaldi – Catanzaro",
+   "data": "2026-12-10T20:12:00.000Z",
    "score": 7,
    "categorie": [
     "Azionario USA",
@@ -356,67 +69,346 @@
    ]
   },
   {
-   "titolo": "Borsa: l'Europa allunga il passo con Wall Street positiva, Milano +1,3%",
-   "desc": "Il petrolio cresce ancora, Wti a 83 dollarì, Brent sopra 91 dollari",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/borsa-leuropa-allunga-il-passo-con-wall-street-positiva-milano-13_14e437a5-9136-4602-877b-556266c8470a.html",
+   "titolo": "Borsa: Milano scivola con l'Europa e Wall street, pesano Ai e inflazione Usa",
+   "desc": "Piazza Affari -1,3%, pesano le banche. In forte calo l'euro, tiene lo spread",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-milano-scivola-con-leuropa-e-wall-street-pesano-ai-e-inflazione-usa_1d8d7dcc-5d91-464f-8699-e4a9becf563f.html",
    "fonte": "ANSA Economia",
-   "data": "2026-12-09T15:33:32.000Z",
+   "data": "2026-12-10T18:59:10.000Z",
+   "score": 20,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
+    "Azionario Italia",
+    "Azionario USA",
+    "Azionario globale",
+    "Azionario Europa",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "spread",
+    "inflazione",
+    "piazza affari",
+    "wall street",
+    "europa",
+    "nvidia",
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Borsa: pesano Fed e inflazione Usa, banche e lusso mandano ko Milano (-1,3%)",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5mYTZJR0xIeWJSd0FmMUlPWEZEbTNyclNVc0d6cUQ5bkRFdmhCczBxOW5rTElSb3FJMVpRSUpiUENrM0lVTHNNQWJvbFBSQVp0bXV6Y01jUEpCRV9YeGhuSm1nNXhmRWFIVUp2elloN2xyS0VJ?oc=5",
+   "fonte": "Il Sole 24 ORE",
+   "data": "2026-12-10T17:05:32.000Z",
    "score": 7,
    "categorie": [
     "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "I titoli europei chiudono nettamente in ribasso giovedì dopo il rialzo dei tassi statunitensi; l'inflazione tedesca rallenta ancora",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPYk1COWZNeW8wY2lzWFg5cThPcjFEaS1sUVUzN2RmSXRHTktXRzdzSmhsMWhpOF9oNGhOQkJWMWw2RXRIWXJDRFhBWDJSMXJGODZ2aDk2dWJNT2RNWFhJMmoxSXoxaEZ5cXk4b0JUNmhTVWl1SDJEdHZndXh6c1Z5d2ZaM1p5aFpFMlR1akpuMk13WGNGM3RjMS03YXJxamlCNC0zN2x2SW5aWjZ0UERvcHpSdkFQZWd0ZWo1eG0xeFFIanJ3S3k5emtyNjA3NGhyZ1UxVHhPUVZ3Q2p6bVBpRHFzalVIbm5wRkE?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-10T17:00:41.000Z",
+   "score": 8,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate"
+   ],
+   "temi": [
+    "bce",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Europa peggiora con Wall Street, scivola l'euro",
+   "desc": "Piazza affari cede fino all'1,1%, male le banche. Tiene lo spread",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-leuropa-peggiora-con-wall-street-scivola-leuro_53f928c7-0ea4-4ec8-96f7-34b1410e8a33.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-10T15:41:27.000Z",
+   "score": 15,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Azionario Italia",
+    "Azionario USA",
     "Azionario globale",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "spread",
+    "piazza affari",
+    "wall street",
+    "europa",
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Fed alza i tassi, inflazione CPI in linea: almeno due rialzi nel 2027",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNWcyTnR3bkJ0cWx4bUk5cUpiZC1wNXMyMVBWZG14Tk42alFSMy1jTDhXaWNNQk9kcjl2QjUwbWktZXlxVzZaSkhPQ2NZVFlsUHFvQmdSemRvbHY5U21tcERTQTRCeWl2VkFvTHdMWXRsYy1HZW80d0lJYUlsamI3MFotSTVyMzBDTXYzeUNlbjRrZXV0dzdFV3dmN1FsaUlmQW9VbFZBVUU1RmdxbFJRX3N3?oc=5",
+   "fonte": "Websim",
+   "data": "2026-12-10T15:28:00.000Z",
+   "score": 7,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "CPI di novembre: inflazione ancora elevata, la Fed alza i tassi - Notizie e Statistiche",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbTAzSDZKaWlScDZmWGVzbjVqSGNTWnV4bE0yOXNwYm5OYTdxWUVFZXZlUVBxZmNzYVMyTVl3cXhFOGpfa0FZOUJhNnB2ZjVKTHBIZUExb1NvRmttRE5LWHN4OTV3UnFmMVVJUkR5cndPQ1g2V2x3ZUlSVWNKMnI2UXNKWFFxSHFpUV9BeG0yNnk1cnVzNFZJMVNjNXhlY0UzSWc?oc=5",
+   "fonte": "IndexBox",
+   "data": "2026-12-10T15:20:52.000Z",
+   "score": 7,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borsa: Milano fiacca (-0,3%) con Wall street, recupera il dollaro",
+   "desc": "Gas e petrolio positivi, spread Btp-Bund calmo attorno a quota 100",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-milano-fiacca-03-con-wall-street-recupera-il-dollaro_f1d7d82d-85f3-45a4-bbbb-bd1a37d94b37.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-10T14:50:15.000Z",
+   "score": 9,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Azionario USA",
+    "Azionario globale",
+    "Materie prime / Oro"
+   ],
+   "temi": [
+    "spread",
+    "wall street",
+    "oro"
+   ]
+  },
+  {
+   "titolo": "Stati Uniti, prezzi al consumo in calo dello 0,1% a novembre: Trump invoca il taglio dei tassi, ma l’inflazione annua resta al 3,7%",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNTzd6d1NRY1VWUVVHV3cwMHcwemRCVFZRWEE3MGw4T0ZaT3Vfd0F4b3FmY2FPQkVPalpvNDR0eXpQRVBWTnRvcVFCVWIwQldBX0pkZjhfWVNWRzZVZWVBcnRnMzNUbHlYXzJqQTVQQWMyTEE0SE5kOWVtdzFKWXkwV1VRcWE2Z19pSHp1bzRRbTF2SlA2YWhPMTdiN0J3di1VQ3FMZkwtYTA2OTNiOVBLenhKSVM0aGNtemVrS2VxLWlNT0wzT1hGRzlIXzZSUkRnQlFRTEkxdUtIQ0h1SlJibW5Ub0pnejg3MnJV?oc=5",
+   "fonte": "Agenparl",
+   "data": "2026-12-10T14:47:28.000Z",
+   "score": 8,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate"
+   ],
+   "temi": [
+    "bce",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Gli operatori aumentano le scommesse su un rialzo dei tassi da parte della Federal Reserve dopo i dati sull'inflazione",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPRkdGRE1JNk44bWlrSHlMSTZtT0lJdG9TRVFxU0FzbzRGbUFNZGlJQklnS3JJQnd2eFJnWmt4QVBFQ0FTUjN1NWFvVm9Bd0FpUUNsOHNoSFpwbndOcVFYeVoyRGNJUzZienZKM3FuR3Y1bWozRnFqd2Q5ZWF1R2pSTDB4OVp0QzJROUtyM3ZuNVh5UDk5Z2Z4NVZWLWNpaHBKclJ4bnBuVEdEZGVBNUxUYnhTcXdpRWl3RUlDM19yTEI3Xy03SzYtMWZLSExHOUFodWkwOU5Kd2FwMTRfMFR5dFpJeGtvWWNQczZZ?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-10T13:46:24.000Z",
+   "score": 12,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Europa resta debole dopo l'inflazione Usa, Milano -0,6%",
+   "desc": "Spread calmo sui 101 punti base, l'euro in calo dello 0,4% contro il dollaro",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-leuropa-resta-debole-dopo-linflazione-usa-milano-06_fcab9b07-3967-43b2-8c9f-264ff9fdcd06.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-10T13:40:57.000Z",
+   "score": 9,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "spread",
+    "inflazione",
+    "europa"
+   ]
+  },
+  {
+   "titolo": "I futures azionari scendono in vista dell'importante rapporto sull'inflazione al consumo dopo il rialzo dei tassi della Fed",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNX3Qtbzc5T21zZVJ0N2pEbGdza0xnSmZOaV9wc0tORVo5a3FiRUlMZ1hpYVNxNnFMU3Y5UWZERUQyZWxVdWVvOWxBcHpyazkwYkZwWjBBYzVOdmR2cUlDZXRtV3RuT2RCMl9nMXlfaE9zS3JkWGt0UHhROEo3S1RMUEFzYnJrdmNqelZnajc0d2FIQy1wR0Y5UDQ2VngxVXVhYTFndzJvUTZndFNpb19rOUdFdVlyWFk2dUp6bzFLOXhraDQtS3pqQXJkZTFRWWNHX2p3NGplT05mbVhtMVp6NXVaY3JfS2NueTNJ?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-10T13:17:18.000Z",
+   "score": 12,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Europa conferma il calo con i tecnologici, lente su inflazione Usa",
+   "desc": "Passa in rialzo il petrolio, lo spread oscilla su quota 101 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-leuropa-conferma-il-calo-con-i-tecnologici-lente-su-inflazione-usa_4a7d647e-1caf-4eb1-b19e-c94674da5295.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-10T12:13:42.000Z",
+   "score": 11,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
     "Azionario Europa",
     "Materie prime / Oro"
    ],
    "temi": [
-    "wall street",
+    "spread",
+    "inflazione",
     "europa",
     "oro"
    ]
   },
   {
-   "titolo": "Piazza Affari chiude in rialzo dello 0,98% con l'Europa positiva e focus sulla Fed",
+   "titolo": "L'inflazione CPI negli Stati Uniti: primo banco di prova per una Fed orientata al rialzo dei tassi",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNakhOa0NUUGRMLVIyS0YyMExfZGoyV2dLRS1kc3ZGRG5PSjNOSF9lNWFVMmU3RzZSdU5Pd1lJazBlN1FtLVMtNjFpb0lEdG1jM2V3OUU2SWNkYVdSVUVmWXBhaGxuMDZHVEMxd3lxUDh4eG9KVEpFdUVxTGllRHFRVEcyYzh5d3VpQlpWamdXbDk1SGFaNjFlNEJHam1GekpoMHpxTGdMNlc4bkJOU3FqeWxONlNZcXh3U0MwQUhDYmlXWnlYcW0wLWJBbzN0ZGhTckxZdWpWUjJzUXN2TjItMGRSQmw5d9IB5gFBVV95cUxNakhOa0NUUGRMLVIyS0YyMExfZGoyV2dLRS1kc3ZGRG5PSjNOSF9lNWFVMmU3RzZSdU5Pd1lJazBlN1FtLVMtNjFpb0lEdG1jM2V3OUU2SWNkYVdSVUVmWXBhaGxuMDZHVEMxd3lxUDh4eG9KVEpFdUVxTGllRHFRVEcyYzh5d3VpQlpWamdXbDk1SGFaNjFlNEJHam1GekpoMHpxTGdMNlc4bkJOU3FqeWxONlNZcXh3U0MwQUhDYmlXWnlYcW0wLWJBbzN0ZGhTckxZdWpWUjJzUXN2TjItMGRSQmw5dw?oc=5",
-   "fonte": "Blasting News",
-   "data": "2026-12-09T15:18:15.000Z",
-   "score": 9,
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQUjJJYXZlaVRDRjFERWdWTWkzRHhuNGUzZDFZSDFaNEZlQWRKeUlrSHR1dENpSkw4NTg0UHZjcHFEclV6dG1MZEJiMVZVaHJyb3prRXRkZGRoZlZoY0poMW91VDlEN3pRaUlQeW8tMVg4M2R3MTI5RURJRjRZejM4dEg5dlRNNFNReXFZSE44Nmtxd0hJRl9RUnNPTVIteVYwcjIyd1p5RUp5Wl9PSnA1bk9TeHFRc19lblgyNlZiUlp1U0V2dHJDa0EyVW8wVW01MzhBSXd3?oc=5",
+   "fonte": "XTB.com",
+   "data": "2026-12-10T12:11:35.000Z",
+   "score": 12,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Economia italiana in breve, la Banca d’Italia: inflazione al 5,6% e Btp al 4,68%. Il credito continua a crescere",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQQjVuY0E4Y1JWb1BlamE2MmhhdEJJYXVQbjUtVVdPR3NmQVdYUjlxRTktRjhZSUUtSHNNNDhUQ1JyWVYyVDlrcFRwZnpUOFR4b1QzUEZBcTgxZjc5OXp0RFY2VXJXelhvaVlZZXRFNEhPVU0wSzB3SEdHTHR3Mkl5Nm03SWVJQQ?oc=5",
+   "fonte": "SimplyBiz - Dedicato a chi opera nel mondo del credito",
+   "data": "2026-12-10T12:00:00.000Z",
+   "score": 7,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "spread",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Inflazione al 3,7% nell’area euro e tasso BCE al 2,50% prima della riunione di dicembre",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOR3RSZEFudGZRSXZwMzYxdDJqdTlOOU5OeTJYXzBWa1hIbW1Oc1hvS3owS29nTlhQdnlCVEJuUTBSRkpBYmN1aGgtX1RKRmFXWDF0SF9weGNNU2F4RS0zd1NkbDdDeU85dU9aakVEV3p4VW10QllfR0ZRSy14cWVDSmdjRVdNZw?oc=5",
+   "fonte": "Sbircia la Notizia Magazine",
+   "data": "2026-12-10T10:50:00.000Z",
+   "score": 8,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate"
+   ],
+   "temi": [
+    "bce",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari, FTSE MIB in calo in avvio dopo la Fed. Inflazione USA al 3,7% annuo",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0xM2g2VHU2LUlUeXJCcFVsUVAwOEVnSVRkSFBSd29tZlFfSDM5LTA4a2ZIYngtcDVKM2NrWjdjNW5TNVRQVDg1VW43TWFvMTBRTFJWaFFsODljVE9NQThPcVVJYS1Rd0xQMXpoTGx2bl9MMnNSekpCaHZLLU4?oc=5",
+   "fonte": "Sbircia la Notizia Magazine",
+   "data": "2026-12-10T10:44:00.000Z",
+   "score": 10,
    "categorie": [
     "Azionario USA",
     "Obbligazionario governativo",
-    "Azionario Italia",
-    "Azionario Europa"
+    "Liquidità / Monetario",
+    "Azionario Italia"
    ],
    "temi": [
     "fed",
-    "piazza affari",
-    "europa"
+    "inflazione",
+    "piazza affari"
    ]
   },
   {
-   "titolo": "Cybersecurity, titoli in volata a Wall Street. L’ETF per investire da Piazza Affari",
+   "titolo": "Usa: la Fed alza i tassi d’interesse, Trump la mette sotto accusa",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaWd3XzhKSnhCalVIM3hKMkJxTkhXYmdxVDdVNWRzMHplcHFnQTI5cG1qMzFxREwxdXZ1bE5HOF82MldtSTJ1cHJaVUxGRFR1ai1xb2NpaXJsc0RiQW1aeXlQaWpCM3dkdlFTV3IyNGZfZnFLbFBxdUc4aTRrcmNiU3pid3p0T1pXWFRvQ1J0X2FFdnlTVWM2REh4TUhlc0dnUVJMTA?oc=5",
-   "fonte": "Money.it",
-   "data": "2026-12-09T15:13:35.000Z",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTDN3OWhXOHRSa3dnNEJnbHdKaXQycGFhWFp2QVY2bDRVajZaNkVCYWNqcUNBRGRZYjFZSmVnSnNVOFlLSV9tcVlLMnMxZHFOaEdYcUdtTmpXMkZGZ0FNOTNVMkllZTZ5eF9xLUVXdUwtNjl3b003S1d4c19zbEhjOFdYanMyVXpwckpuOXdIYTJuaU81ejEwU3d1dU0?oc=5",
+   "fonte": "The Watcher Post",
+   "data": "2026-12-10T10:38:16.000Z",
    "score": 9,
    "categorie": [
-    "Azionario Italia",
-    "Azionario USA",
-    "Azionario globale"
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
    ],
    "temi": [
-    "piazza affari",
-    "wall street",
-    "crollo"
+    "bce",
+    "fed"
    ]
   },
   {
-   "titolo": "Per i mercati è l’ora della Fed, a Piazza Affari riflettori su Stellantisnews",
+   "titolo": "BOT: l'ultima emissione 2026 arriva dopo la FED e prima della BCE",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPX2xzX2NEMmRRdTd3OUNqVkJmTjFWMlVtWFp4NTR0amVpU1NpZVNCYjgyOHE5QXBLMVhGd1BvOGVYY0tlM29yLVFud0tLSXpockFMeFZCcUVBc0I3OUdKZVhxb1J4RURYLUtFVXZ6Yk5qMWlFMm9rZUFURmcxeURaeUh0SlhJdGNXWUVGRXhTTy1JXy0yT1NBM01EcUc2d3ZqX3Bn?oc=5",
-   "fonte": "La Sintesi",
-   "data": "2026-12-09T15:12:00.000Z",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOU19aR2NJR1gzbncyb21uakNGUVVKNExoSDJhb29WUGtSaFVlUzQ5OFdXRnpGcmlpREEyT1FJMWk1R3VZTHVEbEVYT0hYS09TcHVHRkk1ZThSeWlxVDVBajNZMlpSSTM5RDFyMzhwOTlfeF9zaWxFZzhDQ0dDUDVIMnpBb2Z3UlpINE84U2NMcDVDSzFlUFAtcHgyRmRCSy1rc1pnc2luQ3ZBSTBSWTRWRW9ERFhiYnZPdjVWMHI0Q2M0MlVnRjNiZi1LdVpnN3NGbWt1ZG5PdkM3Z2s?oc=5",
+   "fonte": "Websim",
+   "data": "2026-12-10T10:20:12.000Z",
+   "score": 9,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Fed, tassi su di 25 punti base e altri due rialzi nel 2027: Piazza Affari apre in calo con le banche (10 dicembre 2026)",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRjB3STcyZ3dUSm9fV3pqTG0xRkFMNkZIdDdCWFFma1ltanpBbFhFNTN6WDh3ZVBwVXFDRXBtcS16eF8tVGNEUFVlWDJCNmNFN3FEZUFkRDYyN29Pc1NsU3UzaU1NdUdMRUxyYlk1Q29DVFBIZVhZUGxMQlpaNXZJZGVFNGo4ZTFLZ2VqV3lOT011OXk5OFBCLURSQk44dw?oc=5",
+   "fonte": "Finanza Report",
+   "data": "2026-12-10T10:08:00.000Z",
    "score": 7,
    "categorie": [
     "Azionario USA",
@@ -429,11 +421,111 @@
    ]
   },
   {
-   "titolo": "Kevin Warsh e il dilemma Fed di dicembre tra tassi e inflazione",
+   "titolo": "Futures USA in calo mentre Nvidia segnala possibili sanzioni e gli investitori attendono i dati sull’inflazione dopo il rialzo dei tassi della Fed: Dow Jones, S&P, Nasdaq, Wall Street",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQWERFNWVCbUpMRWx1SFBkZkhuUTZqRzR5TktjaXhwUUVBQ3BmTHV1bnBoY25TYkpLV2gtM0VBY190R3VXdldtU2FpOFZHeDJTVEZINk1SVmV3QnVyVWVLNzlNM2NLdnp5QnlBaFNQVzJzSldVaTRHekhXaUw3anBDYy1qMHZGbTFTR3hTR2hTX0ZmV2hVLV9aWVVfVHV5OEV3bGR1T3ZCbDVYU1pPV0lpWHNGUkpDdkNzcXc?oc=5",
-   "fonte": "Benzinga Italia",
-   "data": "2026-12-09T14:55:06.000Z",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeHNDanlNRjhoM1RWNDNHQTRscDJlNDhRZFpOcVlBaUtTRDNOMVZYdDR1emUxc2swdEExSEY4RnQyLVZRSzFBeGU3b1RqSzhUWmYtVmx3LVdiUmZTZ2h4Z2VicFpvaWRCNE5mMEZiQW5CWExBQWRtV0tFbHdwZ0RFZWFxVi1YNHRyaWc?oc=5",
+   "fonte": "Yahoo Finanza",
+   "data": "2026-12-10T09:57:36.000Z",
+   "score": 19,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA",
+    "Azionario globale",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "inflazione",
+    "wall street",
+    "nvidia",
+    "dazi"
+   ]
+  },
+  {
+   "titolo": "Rialzo dei tassi della Fed: l'impatto sull'economia americana",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBCX2J1bjhpcE1zTzR1OW9UUHRMd0JlTGUyMnVKMU8yc1dKeGJUb0oyNDI2RTBQaHhVQXM4MFhqdXg0RVRxTk1sLVd6S3BvUVo4VmRrUlVrbFBVVDRXSFZRSDJRaXpOaG9kb1A1VnFGRkV2Zw?oc=5",
+   "fonte": "The Cryptonomist",
+   "data": "2026-12-10T09:41:46.000Z",
+   "score": 9,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Bitcoin sale del 7,5% prima del rialzo dei tassi della Fed e resta a 50.740 dollari",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWZ1R1ZmxqZ0lwVkRBNnoyanFPa1dxSmFWUFhXM1U4bUhfaE9YMVRwR0g3ZXpoTHpxalVvdHVvdFJCdjJFbkl1LTNrTkpOZkRudXFFRFpwUjFval9NT0ZlOEcxYTV1bG9aYlpSNnZn?oc=5",
+   "fonte": "TradingView",
+   "data": "2026-12-10T09:38:37.000Z",
+   "score": 9,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Rialzo dei tassi della Fed, Bitcoin resta sopra i 50.000 dollari",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5sWGlsSmI1dVNiUS1YWUhRcUgwTm9ETElyQTR4U21tbnNlOVhBcW0xcTZZb2hDZGoxWXpWVGZFRktUNG1ycVMxSkpqbElGSml5MnRfSGJJZ0Z3eGRqYzVpQi1kM0s3N1VLdTJOSG5Tcw?oc=5",
+   "fonte": "The Cryptonomist",
+   "data": "2026-12-10T09:38:37.000Z",
+   "score": 9,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Europa si conferma in calo dopo la Fed, lente su inflazione Usa",
+   "desc": "Debole il petrolio, gira a 77 euro il gas. Lo spread a 101 punti base",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-leuropa-si-conferma-in-calo-dopo-la-fed-lente-su-inflazione-usa_7135b243-7b87-4b86-891f-e428525b2ddc.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-10T09:31:07.000Z",
+   "score": 15,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
+    "Azionario Europa",
+    "Materie prime / Oro"
+   ],
+   "temi": [
+    "fed",
+    "spread",
+    "inflazione",
+    "europa",
+    "oro"
+   ]
+  },
+  {
+   "titolo": "Pictet WM, Fed alza i tassi di 25 punti base al 4-4,25%, atteso un nuovo rialzo a gennaio 2027, inflazione core al 2,7%",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOQUVsN0s4YmwxMm12MWFZNF9XWnhTT0NBUFZpc2ZzOVpIRHJyaWlsN01Mem02RWhCN0kzZFpqcTRnNG9wYzlNUEE4ajFJQnhHSUtGdlA2dWVraWZNd2h4STh0bmwtUDJDcnFXTUZlOW1oZURqM1U4WEIwSDY4VjRQUG1uUlg2MGZyekxqeHFFdWoybGtWZzZ4ZzFDd24tbUd5VWNxSUhpT3FHNjFuWDJrdDRaMjJHbjZMR2FYZTZyb0daNFR0b0w2M1pvN1lsdVJWR1FCajMycVNoUE04WmdmVDZnNGFWNUNuTElxMGE2M3JQZEU3WmZ1ZXVkV1RKTElLRWxlNHNNRVdzUQ?oc=5",
+   "fonte": "Il Giornale d'Italia",
+   "data": "2026-12-10T09:24:57.000Z",
    "score": 7,
    "categorie": [
     "Azionario USA",
@@ -446,84 +538,237 @@
    ]
   },
   {
-   "titolo": "Fed, stasera la decisione sui tassi: il mercato si aspetta un rialzo di 25 punti base, cosa guardano BTP e spread",
+   "titolo": "La Fed alza i tassi d'interesse per frenare l'inflazione, durissimo Trump: \"Ammazzate l'economia\"",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQVExWmExOVRDTC04S2loajFNU0JyUU5uX3p4UzZhVXAxb1RGOGxXSEd3ZGxZR0JZREpkcTcxTkpZYUthTWV4OWZEWnpQMWxKaFJCVVd3TUU1eXFOTERyYUZwRm10T19mdzFzZ2NBVUlHbE5qQnMwTlZ0UlY5bHZKcGY1ZmxIeXNKQmlhelhvZmhzRkY5ZjlSWldvanI?oc=5",
-   "fonte": "Finanza Report",
-   "data": "2026-12-09T14:48:00.000Z",
-   "score": 8,
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQeFVGV2pBUUJsekx3RXlZRGdpVmVPazhmODExa2ZJeU9HRFJOMUc1eFZ2bVpoVU1YWmkxdkpWQTI0X0xBQ0JlMUpYSEJueWNrYTk3NVdtbVNLcmNCdTFmRG82Q182ODIzUjVLUW9YeG1HQnJBYzRxU1NXSXpDaGxmVDJYUHNqT1RXMDBCUmJMQUx1WVk0WHllUXQwdFIwallCUjkwUzIyRXBmNV9NOXVHX0o1ME9IRmxtR2tWaTFVZEw2U251eEVUVzRpWDg0U1dBbWc?oc=5",
+   "fonte": "LO_SPECIALE »",
+   "data": "2026-12-10T09:19:53.000Z",
+   "score": 12,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "L'oro arretra mentre la Fed segnala prospettive di tassi più elevati; riflettori sui dati sull'inflazione",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOM25YZ2VrYzcwZXZMaU1EZmJDOThJQm5Tb2V6Mk5ZQmhPbGx1eWh0NjFqUkdBRVFhNm1nenZ4RVlmN1JrWEZjRXIxc0dXT3padzZFdW40Umd2a1dPYnltSzUxV0ZzWWxxQU5SenJxeGhNazY2M3czTF9oNWZqRkQzV1dkWWxYZFdkeWRNSnlWZDg3QnFQQURaekhtb1hFMWZ6elFxRHFKbFVtZlJPRzBuVFFMYm1XdTI3YWpobU1ZYkFpU3VGZFlWRGxONXFlTUppSWVvZEhtNHVsWTg4X2VMaA?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-10T09:04:45.000Z",
+   "score": 9,
    "categorie": [
     "Azionario USA",
-    "Obbligazionario governativo"
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
+    "Materie prime / Oro"
    ],
    "temi": [
     "fed",
+    "inflazione",
+    "oro"
+   ]
+  },
+  {
+   "titolo": "Borsa: Europa debole dopo Fed e Nvidia, a Milano (-0,7%) giu' le banche",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1rcFlQek4zR2FHMXFOcHJhRjlPZ0pkNmxjbDk0UDRTTFBQWHZwOUs3djFwbVd4clpPbTlEeHNselkyeXljRHJkN0pKVVd6N3NTTEZjekJTU3hHSE5ZeGZhWlBfM1FZWVpFQ0laUGZwT0w0RHdJ?oc=5",
+   "fonte": "Il Sole 24 ORE",
+   "data": "2026-12-10T08:51:30.000Z",
+   "score": 8,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario Europa",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "fed",
+    "europa",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "La Fed alza i tassi e frena le Borse europee, ora occhi sull’inflazione Usa",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX01Tak5fLS1Oa3JoV29VUFBtc3UwTVJONEtNOGI1WTBLcEhzbTFFVDM5cW14dGtsQ0VCQ19TUTk0SWxPMUtpc3l0RlY2OXRiU2JCZVVJSTd4Tl9xcnB6bEdWQzBoY2RJdFN6dTF5QkpNUHU1LTRnZDhFNzBiYjJmenBlcWVySWpsY0FJNEEzLXB0eGxtRzdadTR5endnVlJpUFZoQndfZHR2MXNsSFV2dHNvb0pMUUtqdHJJTkt3?oc=5",
+   "fonte": "Financialounge.com",
+   "data": "2026-12-10T08:28:00.000Z",
+   "score": 7,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borse, dopo il rialzo dei tassi della Fed -1% per il future sul Nasdaq",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZjFpOHlFSnViRUZzVll5QkVtQldjZHBuVE5LaW81QWhFeVo2VEtScU9GM1VNblg3cGxaaDZET2hhZnVrZHVRLVFyaVhoMlRwOUJ1TlN0ejdFd29lM280YlBocjQyeVhSek9nMUhiT0cta2E1SWF2N25zUkVnSUNEQndzRHRhUFBDZmhnOTNkS2VuWTJkQ0ZPZkJRb3NTZFZhWmFGVkRHQVVGR01XLVJYTGZoN2hWMklhY2tsNU1BZ1pLeUFZNXRzb01vRHlfYjNOaWZvMlZfak9BOEHSAeABQVVfeXFMTk5UdjdodFYwSjI1U2hZOTBsSnNGSVRnd3NNZ2MtRFUxMXFGbEpCSjlMVDBFSHRjOEV3TEk1amxVR2I4TWp4a2ZFWWJmQjk4ZjVkcjRvM0dTRlRHRFdId2FOaVZDeFdSUVdtUTNuUDllRUhLejBwTDFKZ2lpZXBvekRhVHJ2Z0cxcW5Nc3AxN2xFc2ZjNms0TTd3aHRtb2d1MHVvSXA1c3BqdTVxdE85cWJuR2V5NDVZLVJfTlpUazhvUE0yM0NYRG81NzkyQUVtaVB6WFAxSklSeERsOWQyVXk?oc=5",
+   "fonte": "RaiNews",
+   "data": "2026-12-10T08:24:00.000Z",
+   "score": 12,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA",
+    "Azionario globale"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "wall street"
+   ]
+  },
+  {
+   "titolo": "Rialzo dei tassi USA, cosa cambia per l’Italia? Gli effetti su BTP, euro e risparmi",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9BbE45QTdpWXhtTkJiazlxY240aVMyWUQxWWExVXN6N0Izb0hPVnB3VG5RcmFrMUpYZlVONWM3QVFUV0RUTnpNNU1RcXMybmhZY0NNOHd0MTV0RUFzRVViUEZPQ3dnLU9lYUhSckg2QUR0WFFuZ1ZiaTBROGo?oc=5",
+   "fonte": "Investireoggi",
+   "data": "2026-12-10T08:13:16.000Z",
+   "score": 9,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate"
+   ],
+   "temi": [
+    "bce",
     "spread"
    ]
   },
   {
-   "titolo": "Borsa: l'Europa si conferma positiva in attesa della Fed, Milano +0,98%",
-   "desc": "Lente anche su Nvidia, risale il petrolio, lo spread in saliscendi a 99 punti",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/borsa-leuropa-si-conferma-positiva-in-attesa-della-fed-milano-098_32af01eb-56b1-4d54-a463-62ee8adc1df4.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T14:45:41.000Z",
-   "score": 14,
+   "titolo": "Borsa: Europa verso avvio cauto dopo Fed e Nvidia, oggi occhi su inflazione",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBZZVV1ZnVxNlhrNklvdkZGRFRKOXlLSUxxb1l5NUJCdnJoa2ZDeFoxdkttT2h6OFl1Yzh2Ql9OV1BnUzkzZTgxb2RyUWp6TldGSXBNX2syMkRLXzBuYkhoT2lDWGVhVnZvMkZWODVSVEtMT3My?oc=5",
+   "fonte": "Il Sole 24 ORE",
+   "data": "2026-12-10T08:05:20.000Z",
+   "score": 11,
    "categorie": [
     "Azionario USA",
     "Obbligazionario governativo",
+    "Liquidità / Monetario",
     "Azionario Europa",
-    "Materie prime / Oro",
     "Azionario settoriale / tech"
    ],
    "temi": [
     "fed",
-    "spread",
+    "inflazione",
     "europa",
-    "oro",
     "nvidia"
    ]
   },
   {
-   "titolo": "Borsa USA: Wall Street apre in calo in attesa della Fed",
+   "titolo": "Fed alza i tassi, lotta all’inflazione prosegue",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQlJkNVg4VHdRLXhqZUY1Zl9kN2l5ZHU5MWdoZ0VEZjBpUXNfcnRXV0FDWVplZnBKT1pJWlBucnpZcFF1dGxEUXUxYmlvN2xaY3pwRTA4UDZEQjdHOWoyOG92VzdfVVJFYlByS0pDeDY0cDhDNUlJZmJVd0MxZTJWaFl6RTNOR0lVUmNrRWNJS3BrUjA2YW5CZUpIWm1nTGtlMVdieGxuQUFuQWhRd3c?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQWVfZjJPVl9mZXA3OTdjZW9NenB0S3BfdTBVeFBacENQODB4aUFpTlRZcWJaRzBJNVFZRV9iaDJtMlFnRDVjLV9xV0RBSVZ5RHhKOTBKMS1mSjNRZ2Nsd2tUSG9VWGFmd3JvT2RhR3BEZ2NTaDdkNnd5aHpjeDZmZXZOSEpSYVJQZGZ0R0hLdW9fbUtX?oc=5",
+   "fonte": "Borse.it",
+   "data": "2026-12-10T07:51:00.000Z",
+   "score": 7,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borsa: Asia positiva dopo la Fed, l'Europa è attesa debole",
+   "desc": "Mercato guarda oltre l'aumento dei tassi. Lente sull'inflazione Usa",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/10/borsa-asia-positiva-dopo-la-fed-leuropa-e-attesa-debole_284eebfd-b5c1-4d87-9b79-8af2855f8b65.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-10T07:41:55.000Z",
+   "score": 9,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "fed",
+    "inflazione",
+    "europa"
+   ]
+  },
+  {
+   "titolo": "Fed al rialzo dei Tassi. Oggi l'Inflazione USA",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZ0RBcVZZdllLRWk3Vk9Lc2tXaWdBcTNENjlEVG5qRUF5TUc0bkttLVB3dS1GUlF4RkJaNG5GVktWRGNzbkZEcUNTcDNoUENVOVlVUXUtNmh3V052Q2FmMW8zYk9xSk96aURfOWV3MUdGMjVhMElickJaQ0ZUOFhqV3gxVWtPMzFrR3pVdkFEaXQ?oc=5",
+   "fonte": "XTB.com",
+   "data": "2026-12-10T06:59:00.000Z",
+   "score": 12,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
+   ],
+   "temi": [
+    "bce",
+    "fed",
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Borse: pesano Fed, timori Ai e inflazione Usa. A Wall Street DJ -3,1%, Nasdaq -3%. Milano (-1,3%) giù con banche e lusso",
+   "desc": "A novembre la crescita dei prezzi al consumo americani si attesta al 3,7% come da attese, ma resta al di sopra del livello obiettivo. Rimangono i timori sul tech e sull'intelligenza artificiale. Si rafforza il dollaro",
+   "link": "https://www.ilsole24ore.com/art/borse-asia-rialzo-l-aumento-tassi-fed-settore-tech-volatile-AJpWoThC",
+   "fonte": "Il Sole 24 Ore Finanza",
+   "data": "2026-12-10T06:34:00.000Z",
+   "score": 12,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
+    "Azionario globale",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "fed",
+    "inflazione",
+    "wall street",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Dopo la Fed sui tassi Wall Street +0,01% e aperture Asia in rialzo",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQRmxzdFVEckJ2QU1yWWtsQnBSWFpqNURnR1NrbnJkbU11T1FDTVk0emF1VUF6Zk5pM3ZMTFNYVEVKaUIwTGxFcGE3Q3NxUE1sVFV0eDN0empnTlZXQ1ZNM2JDWDB4cW5QWG5yN1NFYUpOeEtnNENMUlFrQWJJZzA4X1dtWjFFcTl4Q2VnUQ?oc=5",
+   "fonte": "Italia Informa",
+   "data": "2026-12-10T05:30:00.000Z",
+   "score": 7,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario globale"
+   ],
+   "temi": [
+    "fed",
+    "wall street"
+   ]
+  },
+  {
+   "titolo": "Azioni giapponesi in rialzo in apertura dopo il rialzo dei tassi della Fed; accelera l'inflazione alla produzione",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPd2RVeklPR190aktFcTNCbWZvbldjeGpOMU9NN0NOVUNhOTJadWdYekc3S2FRUUpSYXRxV1dZYjdKSmVxbVNubUtnUEhkOXM5cFVYUzlRcjcyMFNtR1c2ZVhuT2RtRXA2WUlaOGZCRkJNZzYzand1TnM4TDNpQUFackVRSFpDMkI3aVdEdHowRUNFcEtEdEtZbTJDMEdZSzRJOHo5NUF0NEpVZlN5ejhqNnpPa3NJTnBCYVg2RGZMd1p3Ul8xQXljbVU2YnVuVG9RYWdJVUh0aUc3R1pHRHZpWW01QUpJc0w1V0E?oc=5",
    "fonte": "MarketScreener Italia",
-   "data": "2026-12-09T14:44:17.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale"
-   ],
-   "temi": [
-    "fed",
-    "wall street"
-   ]
-  },
-  {
-   "titolo": "Wall Street apre in calo in attesa della Fed, Dj -0,27%, Nasdaq -0,14%",
-   "desc": "S 500 perde lo 0,13%",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/wall-street-apre-in-calo-in-attesa-della-fed-dj-027-nasdaq-014_befbd0e2-cacd-42d2-8a34-e1684395572c.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T14:35:16.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale"
-   ],
-   "temi": [
-    "fed",
-    "wall street"
-   ]
-  },
-  {
-   "titolo": "Allianz Global Investors, previsto un rialzo dei tassi Fed di 25 punti base a dicembre e altri 50 punti base nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQYXQtdGNkYjRQU3FsWkZHSHhlZ1pFWjZ1blBRTlYxMTl2LVU4eWpiejdpWmZlRF9MQnZ0eW1DRmxGbjVwWDFvRlEyRmRreE9tODFwM3BGUDNPWDNqaG9xWEFWMXJrTVBlN3lOUWVZUGw1WUpPSU9Fa0pZaWZyWXljdWtrTlNMNlhjYTZoYW5zenRiWXFYdUZHQzFKS2ozY2F2ZXJoMlQ1dWJISGZGTnoxZlVDQVdYaGFkTjlmYVJMMWxnQnI4RHE2Rk5HSEpLM19LTkw2UWhfVHhaaEc5Z1RuYnBQNFZOX3pmYmVtSTdLNF9sX2JSR21JTldCLVdCbjE2eXlQTzNfMkY0S2tj?oc=5",
-   "fonte": "Il Giornale d'Italia",
-   "data": "2026-12-09T14:16:12.000Z",
-   "score": 9,
+   "data": "2026-12-10T00:24:14.000Z",
+   "score": 12,
    "categorie": [
     "Liquidità / Monetario",
     "Obbligazionario governativo",
@@ -532,250 +777,26 @@
    ],
    "temi": [
     "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Lagarde, la Bce è 'ben posizionata' per riavere un'inflazione del 2%",
-   "desc": "'Aspettative d'inflazione nell'area euro sotto controllo'",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/lagarde-la-bce-e-ben-posizionata-per-riavere-uninflazione-del-2_613741de-7247-44b4-bb90-4207d9209ff9.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T14:00:55.000Z",
-   "score": 8,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce",
+    "fed",
     "inflazione"
    ]
   },
   {
-   "titolo": "Borsa: l'Europa positiva in attesa della Fed, Milano +0,4%",
-   "desc": "Vendite sui tecnologici in vista della scadenza con la Sec di Nvidia, male i future Usa",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/borsa-leuropa-positiva-in-attesa-della-fed-milano-04_bb421249-10d4-48a9-982f-25bee57b992b.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T12:32:28.000Z",
-   "score": 8,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Europa",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "europa",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Borsa oggi 9 dicembre: l'Europa sale aspettando la Fed e Nvidia in una giornata decisiva per i tech, Milano su con le banche",
+   "titolo": "Wall Street chiude sulla parità una seduta volatile post Fed",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNNjl0dlY4aWJ3UWxOWWZtR1lQc2U2RzJobTM0Q3k2MzdyeUdtMGtNb01jcE1abVZtNGZNaDNFby13Y0M2RXc5MWFUb0N4MG54MU9CR3BnLWNVdmNRQUxnSGZ3NUJtSDFwV1hwcWQxWDczZDhmQl8tT1c0dkpONTFfdW5nVGxxTUhWOXRNM0t6d3JPQVRqejg3dTYxelZfeGkwa002NDZzdHFVOERqOTdWTkVMTEV0WnRSaTZXd2JwQk4xZ3Q4Nkt0blFZejR1dl9feWRVWUhPRXB5TzA2VGdoOGczeXJXdw?oc=5",
-   "fonte": "FIRSTonline",
-   "data": "2026-12-09T12:27:27.000Z",
-   "score": 8,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Europa",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "europa",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari positiva con l'Europa. Focus sulla Fed",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPd2I1N0pwcElwUEd4TGRZVTJkVlpuU0RYWS1hYmY3QW4wZ19Zd2k4dS1ObmdJZzRoZHh0SjhhMWpaYkNNYXBpQVNaN1Q2dHRiZHhLQ01RZlowWGhIeGduOHFRWmNNb3NMM0I5MFl0UlJFMkU5OEhpTlRnVjktRUdyS3JBeDBKRU1tcjM0VUtURG53YWg0YTZDNmk0bUJBeklubXdjM1AxWllOUHlDTDBpUk1mLVZXZTFhZnJIMHhFN1FXWlI0YVFPQW9YUmR1WGFBN0JvdUhDN0tXVEg3U1dJ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNa29WREJucE52c0JwN21DTlFWcDBhOV9NbkZLc05ndlJnTnVxZWlJSFgwaVRSTXlheUx3ZEVjcUVJQnVTWlNkQ3MxeElTUTdpUl8wMlJrbTBscWRDeERkVFZlZUJQemJWcnFHT1g2WjFsVzVEV2pWbThlUU5vMmhuc0hWMUJpaXRLWW1YMXZLMkhXOWtjNC1OOG9zMUwycTk3SDJWSU12TERqMkdvTUJCVzhraFlZY2JFak5jbVhlN0E1eUpCcC16VTBVS1hIYmIwV0NYOFdCZWRLb19pVklWSFVlODVHRVdmMWxEZ2tR?oc=5",
    "fonte": "Borsa Italiana",
-   "data": "2026-12-09T12:00:00.000Z",
-   "score": 9,
+   "data": "2026-12-09T23:10:00.000Z",
+   "score": 10,
    "categorie": [
     "Azionario USA",
     "Obbligazionario governativo",
-    "Azionario Italia",
-    "Azionario Europa"
-   ],
-   "temi": [
-    "fed",
-    "piazza affari",
-    "europa"
-   ]
-  },
-  {
-   "titolo": "Borsa: l'Europa avanza nonostante i tecnologici in attesa della Fed",
-   "desc": "Male i future su Wall Street, faro sui conti di Nvidia. Treasury sotto il 5%, Milano +0,5%",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/borsa-leuropa-avanza-nonostante-i-tecnologici-in-attesa-della-fed_32ce8932-6072-4d32-be0c-109e3fb82813.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T11:04:22.000Z",
-   "score": 11,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale",
-    "Azionario Europa",
-    "Azionario settoriale / tech"
+    "Azionario globale"
    ],
    "temi": [
     "fed",
     "wall street",
-    "europa",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Lane (Bce), rallentamento inflazione di novembre non cambia la situazione",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOU0RSQTc0RlpEU0NZTnlsQk9lVVhBV3kydWl0WjVoOXNyYUptcnBHTEJ4a2Rjc2dhMEJkcDNnbkxIbDVfdEhOLVd2TjBsZk5CRG5VX0pHazdKQ2tDUjdSdUIwelVyMUhOR1AxYTZjMkRTWDdZN3U1Q0lIbGVYWG10bDJCTjJ2cnJuVjdYMldqZDI3UXRmbzk5d2dndVpfUFROeTBnekRrbjlOaVotQXhQSG9RdGNRcTJ4RF9La1hqVUMtUi1HRHBOYndEUWlCYkdBcEJUcEVubTIyNDVfZGV3QWdTYW56RlZlVEE?oc=5",
-   "fonte": "Borsa Italiana",
-   "data": "2026-12-09T09:05:00.000Z",
-   "score": 8,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Borsa di Milano in rialzo con l'Europa, Fed e Nvidia al centro dell'attenzione",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObHI0eFRPcmNiZTlYOGJSZS10b3g2M203c1JmMWtSOFU3ejRoVU9icjdZRmJOSUNNcmoxRTdQb0xsRHBwdTUwcXEtTDFvOEpMRWdDSXF5UFpHcGZXdVZGSTkwUFp3Z2lkakxFSFNneW5zY3QtaEVQN1N0enBmaTBfQlByVWxCUEJhTzk0?oc=5",
-   "fonte": "Traders Union",
-   "data": "2026-12-09T08:31:41.000Z",
-   "score": 11,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Italia",
-    "Azionario Europa",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "piazza affari",
-    "europa",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Fed, verso un secondo rialzo dei tassi del 2026 a dispetto di Trump? Le previsioni su cosa farà Warsh anche nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQa2NCb3Y0UEhoMlY2amRhNnY0TzdyQnIwRjFkVURFcDEzN1JSTlBhN3B0cjJ1LTJKSVBnejJJb3N4ZWxDLU5qNklQdTJkUmtrWC1nZlV5enpnLXZYenM2OTdVRmNQeTc3UEF2bTNBWXVBeGtFWDdHV25vVGhRblhsQmxDNE9JSi1fdUE?oc=5",
-   "fonte": "Forbes Italia",
-   "data": "2026-12-09T07:57:49.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Borsa: Asia in rosso con i tecnologici, attesa per Nvidia e la Fed",
-   "desc": "Oggi il termine per dare i conti alla Sec, male i future sul Nasdaq, avanzano i Treasury",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/09/borsa-asia-in-rosso-con-i-tecnologici-attesa-per-nvidia-e-la-fed_2e5a05b7-a510-42a3-941c-292deb20eea8.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-09T07:30:36.000Z",
-   "score": 9,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "wall street",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Le azioni di Piazza Affari su cui puntare nel 2027. L’avvertimento di Citi sui Btp",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORkhTb0laU2pMdDVLMV9jdDM5WEJiME9WYTA5UF9IRUZrcnh3dnhNWFpUbVJkRTdHOTZpdWI0cjQ4dEp6SU5Ld2lTY3JtelVWdFI1QmxNTk9QUUZENXVkRWlGcGdqZE9ZVG5PTW1vRGhNRFZWcmptNFNFVTF3ZHE1bGZnTGNrbi1qUnFMd2xGZVVXdXlyR1JDRkNUNnR3a3pkRzFMbFAtWHpLNTNRSmhVM2hQTkxOM0c1N3c?oc=5",
-   "fonte": "FinanzaOnline",
-   "data": "2026-12-09T07:21:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Obbligazionario governativo",
-    "Azionario Italia"
-   ],
-   "temi": [
-    "spread",
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Europa in attesa di un rialzo dei tassi di interesse di 25 punti",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVUN6YzR5TENSOEVBTlQ5aGhTM29JTmtQeFpvSzI1TnBEUDhweFp4RENTMDd2Qmg4Qm41VEttRzZjckxlLXZRNS01T3VoUzdySktXRFJ4Sy1qNTRCZm9wQ2F0ZU5TdEFzY2cxQnBKMnpJNXE3dWZCYkZnd0xWU3pZSEZ0cE5FWEZ1MkFraU11akpoREhiV0NQeUp0QVhKV1UxSUFwSl9WVnFiZw?oc=5",
-   "fonte": "Salerno Notizie",
-   "data": "2026-12-09T06:32:53.000Z",
-   "score": 7,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario Europa"
-   ],
-   "temi": [
-    "bce",
-    "europa"
-   ]
-  },
-  {
-   "titolo": "L'assistente di Trump ha inviato richieste di taglio dei tassi ai governatori della Fed: avrà effetto?",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPbnJmalNpUlNDR003T05kZ1hKbEtfSE9FTlFmREk1RTVXWEhfSDBHcXh6UjlOaEVnRDRmUDZDTnZlSkFEVmNwQ1pOOW1HMFZYZ2FwaEtSQ2lOUk1ZSTMxb1E5WE9yTlNNWXctN2tOTWNKV2R4dUhDSU1teHZYUS0taTFENWVtQkJhdlZYMFdsdmpPaVBKZkRNbnpPNXNuUHhrSFlVdzB6b1hTUjg3NlM0dmRQbGpiZ0VUZXdpTWlGbU1UUU1VXzlPNUlIWVRrN1o2QXJ0WlNtWjI?oc=5",
-   "fonte": "Invezz",
-   "data": "2026-12-09T06:10:00.000Z",
-   "score": 11,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "bce",
-    "fed",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari guida l’Europa con banche e industriali in attesa della Fed",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQLWhXcWRva2k2QVA0b1FnMko1UU83TGxBOGRPakxSeUEtV245ei0ydDBpNUlub2EwWEdpTklPRGRLclRxSk1RTVB2ZmtXRUc3dWU1ZUgxRU9EYXdGTlh2Wi13VGMxU3A3NVpTRFhhdTB5WUplZmU3MlpPRFpnNGNHakxMRmFRR19RdFNR?oc=5",
-   "fonte": "Euroborsa",
-   "data": "2026-12-09T05:00:00.000Z",
-   "score": 9,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario Italia",
-    "Azionario Europa"
-   ],
-   "temi": [
-    "fed",
-    "piazza affari",
-    "europa"
+    "crollo"
    ]
   }
  ]
