@@ -355,9 +355,9 @@ function renderLock(){
   $('#go').onclick=go;$('#pin').onkeydown=e=>{if(e.key==='Enter')go()};$('#pin').focus();
 }
 function lockNow(){KEY=null;PINMEM=null;SNAP={};DB={clienti:[],notizie:[],movimenti:[]};OPEN=null;renderLock()}
-let idleT;function armIdle(){clearTimeout(idleT);idleT=setTimeout(lockNow,10*60*1000)}
+let idleT;function armIdle(){clearTimeout(idleT);idleT=setTimeout(lockNow,120*60*1000)}
 document.addEventListener('visibilitychange',()=>{let sh=document.getElementById('shield');
-  if(document.hidden){if(!sh){sh=document.createElement('div');sh.id='shield';sh.className='shield';sh.textContent='🔒 CRM';document.body.appendChild(sh)}if(KEY){clearTimeout(idleT);idleT=setTimeout(lockNow,3*60*1000)}}
+  if(document.hidden){if(!sh){sh=document.createElement('div');sh.id='shield';sh.className='shield';sh.textContent='🔒 CRM';document.body.appendChild(sh)}if(KEY){clearTimeout(idleT);idleT=setTimeout(lockNow,120*60*1000)}}
   else{if(sh)sh.remove();if(KEY){PRIV=true;armIdle();rerender()}}});
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(KEY)armIdle()},{passive:true}));
 
