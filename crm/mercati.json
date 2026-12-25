@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-25T13:33:53.924Z",
+ "aggiornato": "2026-12-25T19:44:30.952Z",
  "indici": [
   {
    "nome": "FTSE MIB",
@@ -51,6 +51,49 @@
   }
  ],
  "notizie": [
+  {
+   "titolo": "Assunzioni con sgravi ai minimi: solo il 7,3% ha un incentivo, crolla l'esonero giovani. I dati INPS",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaVg3VEljenVZcXAyb0FyY3ZwcU1UWUw5dWV3LUxWUUJHNzlwc242UWNTT1hxaWdiVXk5NGUwRUpldnd1SExxNlFPbk52YUNXN2lWOUNxMmUwSnNxWE9XZXZHVXdqRmRxaHk0SWdPbWZXVjJtRkJzVWtVMFRQWllLTTVrOVhDQUhQbnc?oc=5",
+   "fonte": "Money.it",
+   "data": "2026-12-25T18:51:05.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "nvidia",
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Spread Btp/Bund chiude a +106,68 punti",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeXREeFhCNlRYWVJKd2ttNW5GZWxnZnFDRU1BLTkyMkc3d2tzTGM0WWJfMGJyc2xqWnBQbEQ0UW1ERGJOQU1iQkl3ajdFX3h1QXZEb18wbV9Od2QxVFRYMGJabnJfX045ck96eHpZdmJHRUFsbm5RZml5YjRMeURqdTMtaHZOOTJmVDJOVkdtb2diTE92Q1Z3S3pRd2Q0LXJFZldCMFNNa0xIb0EzVVN1SDJfa3YzUmJEYkRaNHd5akZSSjZpNGlDM0JHa1BfQjg?oc=5",
+   "fonte": "Borsa Italiana",
+   "data": "2026-12-25T17:00:00.000Z",
+   "score": 4,
+   "categorie": [
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "spread"
+   ]
+  },
+  {
+   "titolo": "Oro: perché il 2027 può essere un’occasione di acquisto storica, ecco perché e a cosa fare attenzione",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ZMzRtYy12ZUFVTXZMbXdxeGhpYkRJcGhOYkRFWWFlU3FtODNiLUJ5eFBpbzdYTnEwZThTZ0JLZXJYVk1UcXBCTXR4a0VYV3NvVUdKdV9Eb0ZmWXpsR19HQ1FPTXc?oc=5",
+   "fonte": "Money.it",
+   "data": "2026-12-25T12:35:38.000Z",
+   "score": 2,
+   "categorie": [
+    "Materie prime / Oro"
+   ],
+   "temi": [
+    "oro"
+   ]
+  },
   {
    "titolo": "Investire in BTP conviene ancora? Il conto da fare tra tasse e inflazione",
    "desc": "",
@@ -124,34 +167,6 @@
    ],
    "temi": [
     "high yield"
-   ]
-  },
-  {
-   "titolo": "Mutui e prestiti più cari, ma conti deposito più ricchi",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSElQTmZvckd6WDNSU0ZJdUdubzBPZzNNSDFwUHNVaVFoOHZtVl9CYlZBZ0Y2ZFZpSnBwd0pXeXFPQkFGdTVTYUZiUnAzaXFqVHNxdXYwQ0RzM3YxNEFaUkZoR1NfZlBwdmJBbG4zWVFRU0RkbzZTTDAtbjQzNFZhcGhFb2JyOVFkQlg4YmY0eUI5VC1USnZkLWdKS3l0aG8?oc=5",
-   "fonte": "The Epoch Times Italia -",
-   "data": "2026-12-25T08:44:17.000Z",
-   "score": 2,
-   "categorie": [
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "conti deposito"
-   ]
-  },
-  {
-   "titolo": "Senato: Manovra assegnata alla Commissione Bilancio, fissato per domenica 27 dicembre il termine per la presentazione degli emendamenti",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPbExjc3BWNTNHNFljZnZUR1lQc0VqaDNZUTdDdGFxLUU2Q2JxNXBoclRReF9rR2k2ZFRzS3Z3eUdaVnJ6QnRaazR1ZU41Tmk0RFlvNzk5R1BCQTVMNVdOWlc3VFoxUDNISWdGVnliRlpaZ1NUUmFLX0F0OTRiUGxibzVwNHJnNDhYSXZXYkNfYjZ4TG13VkszVmpyX2FpM2xUR2huZUVlMXZrd3R6UW1ZVk0tcnVQaVNlTTBzNGJ0U1JqNkc2OUIyVXlxaFpNcmx1Z1FRR2dWVVF1a1hweVFfV0E3SWtxb1U2TFRwbFhIdGU?oc=5",
-   "fonte": "Agipronews",
-   "data": "2026-12-25T08:05:34.000Z",
-   "score": 2,
-   "categorie": [
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "conti deposito"
    ]
   },
   {
@@ -229,6 +244,20 @@
    ]
   },
   {
+   "titolo": "Mutui e prestiti più cari, ma conti deposito più ricchi",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSElQTmZvckd6WDNSU0ZJdUdubzBPZzNNSDFwUHNVaVFoOHZtVl9CYlZBZ0Y2ZFZpSnBwd0pXeXFPQkFGdTVTYUZiUnAzaXFqVHNxdXYwQ0RzM3YxNEFaUkZoR1NfZlBwdmJBbG4zWVFRU0RkbzZTTDAtbjQzNFZhcGhFb2JyOVFkQlg4YmY0eUI5VC1USnZkLWdKS3l0aG8?oc=5",
+   "fonte": "The Epoch Times Italia -",
+   "data": "2026-12-25T05:44:46.000Z",
+   "score": 2,
+   "categorie": [
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "conti deposito"
+   ]
+  },
+  {
    "titolo": "Borse, il 2026 sull'ottovolante: un anno di stelle cadenti e di ultimi alla riscossa. Ecco che cosa è cambiato sul mercato, forse per sempre",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNenJDREc0aEptSDhPcHA5RWRUTVVRX1dyYXRCUE5XN3l3eS1rM04td0hxdWVfX3M0d2hkTzZxWVJNcU5BVXRyelBSeUp3SXZlNTFmSnVsbmxXNkRkR1NyTVluVDRXVDAyY3BEWnNRdGwtRWszMm9NOVZHdWRMZnJiUkJ6b1pkTUpRX1dZYWwxMEVTdlFrVFcxN09pLWdBRnphSGdObFFqY0pJMnl6S2dwRHo2ajRRMlNjMUlSRUJFd0twbjh4RzNWQTdvazNnT3lIVHo5UG1Qdk15VFJVRW5LLVF1RUdsUTdLNUlxTFhudi1aVkNuTTZvdg?oc=5",
@@ -296,139 +325,6 @@
    ],
    "temi": [
     "inflazione"
-   ]
-  },
-  {
-   "titolo": "Prospettive economiche del CBO: PIL, inflazione e tassi d’interesse fino al 2029 - Notizie e Statistiche",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONllpbG9pdnpnVGEtR19xby1iMUU2anFrTnBNMHQtUVVfTG11UUNOQ1lxV1NMX3FIYmItQ1FxVGhYeUUyQ0hxLU5sWVNRZ2lRUWhmVzFVeVpwTXFwQ2NXVE1Vd3gtMmhBV3ZxalVuQTJIekZ5djQ5MnYtbDQ2Q2tWOWRpakpyVHV0WnhDajdnd0NXQlMzN1E?oc=5",
-   "fonte": "IndexBox",
-   "data": "2026-12-24T18:02:42.000Z",
-   "score": 8,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "BTP: rendimento 4,33% alle 18:00",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYWM4eXJEYldvcTVhbmdGMXh4dWFSbWt1SmxjSS1BUm1UYy13RWNuYzhDQ1B1VTRUWEhvQmZfdW95VGg5dlEwR2xfNktVM1B1cVlnamlZdjlVQWpLS1FSZDF2UEV4WVN2bXRIQndpV3pMMHd1cTlURWtOUnE1WldXeUVxT0RkZW03YTdJTjRySEJ4T05mRHVHRHliVVd2Z2FVTUJQN2lSbl9iUXdzem9XNXAwVTh6NzluS3Q4a3Jfb0VIRVpMaEE?oc=5",
-   "fonte": "Borsa Italiana",
-   "data": "2026-12-24T17:00:00.000Z",
-   "score": 4,
-   "categorie": [
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "spread"
-   ]
-  },
-  {
-   "titolo": "Meglio un BTP al 3,9% o un BTP lungo oltre il 4,5%? Quanto si può perdere se i tassi salgono nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPV0FITkl3RnRWaUZOcHVKazQyTW9leHYzRTFQbEtQVDc4VGNtdzBRNzZwVGtXWl9jZ2wxLWM4TlMzZ1VnenFzU1VSZFo3QnJnRU9xdDFneW92eWtuTk92cDViallaMHo4MUhLWVhEZEVBZGtzTTdCeENvUzR1Znc3NmVGUXBtcjgxcS1LWG9JcE9mZkVKN3M1WFFyeks1SXNZWWF3bEVmNWJlSGZkdGY1alk0dHdsNVVw?oc=5",
-   "fonte": "Money.it",
-   "data": "2026-12-24T16:53:00.000Z",
-   "score": 4,
-   "categorie": [
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "spread"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari, le previsioni degli analisti per il Ftse Mib nel 2027. Occhio alle banche",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRHFzb0N4UzF3Tm5wdTMxZFAzX0dnaXdUTk1YQ1lrUVRnMlN4a05Pam9iMWhGRkRvTWFFUzFYWXJXNFVtS3hMRHl2X1RLdGdINlNKbkhNVFJGeERxcGRKanh2dDlacUVEZWtwWnF2a28tQ2gxRjdEdTdpZWdsZHlGRw?oc=5",
-   "fonte": "Forbes Italia",
-   "data": "2026-12-24T15:35:23.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Seduta abbreviata in Europa: Francoforte chiude a più 0,4 per cento e Parigi a più 0,3",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNaGpPLXM5UU9RekZTMFYxOFlrUG92MmxzN2NvM2Vmcld1d2dTMVZkOThjMVJrNURLQVR0NWoyOXdsdmF5ekhJamkzYjd0V2d0ZDJyR1R0Ujluell0akhOU3J1eWg1T3FnQUE5MzVMY1NHTEp5emRjS01XRTJTV1ZUSUZLX2plakZxVFhTZjJmQ1R5b3l1R0ZaZWNSMW5zSi1OaHZ4U2lrc2VOc0xxcDVYNFd5cGMtSkVOQnBTUDVBY0ZTNHJYUGJmQzZpSnkzYUFxajB3dzhlQkNDVmfSAeABQVVfeXFMT1NDbDJrNVRhOV9rWlc4bERGNWRaZmp3TjIzUFhaa2VDSlpIdHRzelYzWXg1QjlEdkhUX19YamtEY21VLTI2Y1FoS3JVOUUzT3ktbV9lekEwUzdlMUFhQXV4cEEyMm5GMFBvMzg2eFVYdnJMVmVDYnMxTExXSU5WQi1UMFR4bWk0U0hiTEZfZkg5QzZpWk5HRkJWR2MteU9JM3RCbC10MFJmS0stVExkMWZMUnRSRUQ4VW5FWGRFZ1hkUk1WenBnZVF1S2kzdFZpbW1VekU1WERROU1PS1RVOE0?oc=5",
-   "fonte": "Blasting News",
-   "data": "2026-12-24T14:09:55.000Z",
-   "score": 2,
-   "categorie": [
-    "Azionario Europa"
-   ],
-   "temi": [
-    "europa"
-   ]
-  },
-  {
-   "titolo": "BCE, Schnabel: \"BCE rafforzata. IA e finanze pubbliche rischi per stabilità\"",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPQTZDeFNVQVR3TmxkZmNDazdXa2s5R0pxaHR6dHJYOVlvcTMwendUUmhYOVFlSF9DT0dOblpVcEpVYXdreU1Ra0lqZjNiMjhpYWhYZFdELWdub3lLVlV5dWNydkcxMEMxemYyMEppUk9MaU1iTG5pT0xaOFcybTBPdjBuN0dVX0t2UC1ISnFNelZrb1NMSGtRdTBvRGZqWnVLc3VmWTJWVllsdkpxVjRMdEVqbzFVTGpVNnQ5cjJvWmpuUDRWakZ3Z1J5Y1QtNWEwZUwyOG1fZ2IxMFlsQUZyN1R2MjctUjhCb2NRbmhpRjl1OWttSkE?oc=5",
-   "fonte": "Borsa Italiana",
-   "data": "2026-12-24T14:01:00.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari e le società fantasma: ci sono 20 titoli quotati che non scambiano mai",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNR2tibWVTVkhDZmg0SDdFdmtJaEtHQzFhYjFodGVEbDUyZlVoSm1FdXJ3Y1R6RlpnbzhKcUFWdEU4VGNrbGtyalo4SWZLVVZjemhwbWpiSXdyaXA3UThGM21iSE9qcnBBb01UUnRfMmhsOHZ1QlA1bC10OVdrUDNOMUpycEVNUV9kUnpXVHNwVnZsMlF3ZG91Q2dMSGdqR2tKLUtSa0YzbHcxRmk1amhjNnZ3aFdvazZVdGg1dnN5RHFMdUt4dG5ON2llMHoxc3JSQmc?oc=5",
-   "fonte": "Milano Finanza",
-   "data": "2026-12-24T14:00:00.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Guerra, tassi e febbre dell’IA. Addio 2026, l’anno che ha fatto tremare i mercati",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMXlmQVlNcjhjMlVTOFdjdUp3MjgxTTYwMk1ZYmlMbjQ3aTlTcU9xazFvY2ZINUNlSDlocG9wVklBUDVHa1VtSXgyeDBoa1hncGxvb1cyd1FXUkZiSmxLY2dZd1pEeERaUW1nNmdvaU5lSnduMlRpakRVaWVrMXl3d0tWeHdUaFV2Sm9UWXVFVXZ3VDJ1V2pub2RLY29XWG1HbGotY0NFWF9BNVBjRFpEU0ZvaGxUUWg3Yzdr?oc=5",
-   "fonte": "Affaritaliani",
-   "data": "2026-12-24T13:49:35.000Z",
-   "score": 2,
-   "categorie": [
-    "Azionario globale"
-   ],
-   "temi": [
-    "dazi"
-   ]
-  },
-  {
-   "titolo": "Borsa: l'Europa conclude in lieve crescita, Francoforte +0,4%",
-   "desc": "Solide anche Madrid e Parigi, ferme le contrattazioni sui titoli di Stato",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/24/borsa-leuropa-conclude-in-lieve-crescita-francoforte-04_6be6dfe9-173e-485d-9ea9-fb20248571e5.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-24T13:30:31.000Z",
-   "score": 6,
-   "categorie": [
-    "Obbligazionario governativo",
-    "Azionario Europa"
-   ],
-   "temi": [
-    "spread",
-    "europa"
    ]
   }
  ]
