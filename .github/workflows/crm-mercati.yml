@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/crm-mercati.mjs', '.github/workflows/crm-mercati.yml']
+    paths: ['scripts/crm-mercati.mjs', 'scripts/crm-prezzi.mjs', 'crm/isin.json', '.github/workflows/crm-mercati.yml']
 permissions:
   contents: write
 concurrency: { group: crm-mercati, cancel-in-progress: true }
@@ -18,8 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/crm-mercati.mjs
+      - run: node scripts/crm-prezzi.mjs
+        continue-on-error: true
       - name: Pubblica se cambiato
         run: |
-          if [ -z "$(git status --porcelain crm/mercati.json)" ]; then echo "Invariato"; exit 0; fi
+          if [ -z "$(git status --porcelain crm/mercati.json crm/prezzi.json)" ]; then echo "Invariato"; exit 0; fi
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add crm/mercati.json && git commit -m "CRM: aggiorna notizie di mercato [skip ci]" && git push
+          git add crm/mercati.json crm/prezzi.json && git commit -m "CRM: aggiorna notizie e prezzi [skip ci]" && git push

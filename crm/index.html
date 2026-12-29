@@ -180,6 +180,7 @@ const CATEGORIE=['Liquidità / Monetario','Obbligazionario governativo','Obbliga
 const TIPI_EST=['Azioni','ETF','Fondi comuni','BTP / Titoli di Stato','Obbligazioni','Certificati','Polizze vita / unit linked','Fondo pensione','Conto deposito / buoni','Crypto','Oro fisico','Immobili','Altro'];
 const CAT_COL=['#9cc9d3','#12213a','#3b5b85','#c2410c','#b5651d','#1f7a8c','#2d96a8','#5fb3c4','#7a9cc6','#d64545','#7a4c9c','#f2b705','#5f6f82','#d9a400','#a68a64','#c5ced8'];
 let MKT=null,MKT_ERR=false;
+let PREZZI=null,PZ_TRY=false,CATISIN=null,GEO=null,CL_MODE='lista',MAP_T='tutti',MAP_SEL=null,MAP_VB=null,PZ_SOLO='';
 let PRIV=true, SORT='nome', VIEW='oggi', FILTRO='tutti', Q='', OPEN=null, KEY=null, DB={clienti:[],notizie:[],movimenti:[],ver:2};
 let MK_F='tutte', CAL_M=null, CAL_SEL=null, AND_TAB='ing', RC_P='oggi', RC_F='tutti', PF_TAB='portafogli', REPORT_D=null;
 
@@ -281,17 +282,27 @@ function match(c,q){
 const chiamato=c=>(c.storia||[]).some(h=>h.tipo==='chiamata');
 const chiamatoIl=(c,d)=>(c.storia||[]).some(h=>h.tipo==='chiamata'&&(h.data||'').slice(0,10)===d);
 
+/* ---------- prezzi (file pubblico generato da GitHub Action, senza dati cliente) ---------- */
+async function caricaPrezzi(){try{const r=await fetch('prezzi.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;PREZZI=await r.json();try{localStorage.setItem('crm_pz',JSON.stringify({aggiornato:PREZZI.aggiornato,prezzi:PREZZI.prezzi}))}catch(e){}}catch(e){try{PREZZI=JSON.parse(localStorage.getItem('crm_pz')||'null')}catch(_){}PREZZI=PREZZI||{prezzi:{},vuoto:true}}return PREZZI}
+async function caricaCatalogo(){if(CATISIN)return CATISIN;try{CATISIN=await (await fetch('catalogo-isin.json')).json()}catch(e){CATISIN={}}return CATISIN}
+function live(p){if(!p||!p.isin||!PREZZI||!PREZZI.prezzi)return null;const x=PREZZI.prezzi[String(p.isin).toUpperCase()];if(!x||!(x.p>0))return null;
+  if(x.valuta&&x.valuta!=='EUR')return {v:null,x};
+  let v=null;if(+p.quote>0)v=+p.quote*x.p;else if(+p.pcarico>0&&+p.investito>0)v=+p.investito*x.p/+p.pcarico;return {v,x}}
+function valPos(p){const l=live(p);return l&&l.v!=null?l.v:(+p.valore||+p.investito||0)}
+function pzInfo(p){const l=live(p);if(!l)return '';const x=l.x,d=x.data?fmtD(x.data):'';
+  return `<div class="mut">${l.v!=null?'<span class="pos">●</span> ':'○ '}${Number(x.p).toLocaleString('it-IT',{maximumFractionDigits:4})} ${esc(x.valuta||'')}${x.var1!=null?` · <span class="${x.var1>=0?'pos':'neg'}">${x.var1>=0?'+':''}${String(x.var1).replace('.',',')}%</span>`:''} · ${d}${l.v==null?(x.valuta&&x.valuta!=='EUR'?' · valuta '+esc(x.valuta)+': valore non convertito':' · aggiungi quote o prezzo di carico'):''}</div>`}
+
 /* ---------- portafoglio ---------- */
 function pf(c){c.portafoglio=c.portafoglio||{pos:[],storico:[]};return c.portafoglio}
-function pfTot(c){const p=pf(c).pos;const inv=p.reduce((a,x)=>a+(+x.investito||0),0),val=p.reduce((a,x)=>a+(+x.valore||+x.investito||0),0);return {inv,val,gain:val-inv,perc:inv?(val-inv)/inv*100:0}}
-function pfCat(c){const t=pfTot(c).val||1;const m={};pf(c).pos.forEach(p=>{const k=p.categoria||'Altro';m[k]=(m[k]||0)+(+p.valore||+p.investito||0)});return Object.entries(m).map(([k,v])=>({k,v,w:v/t*100})).sort((a,b)=>b.v-a.v)}
+function pfTot(c){const p=pf(c).pos;const inv=p.reduce((a,x)=>a+(+x.investito||0),0),val=p.reduce((a,x)=>a+(valPos(x)),0);return {inv,val,gain:val-inv,perc:inv?(val-inv)/inv*100:0}}
+function pfCat(c){const t=pfTot(c).val||1;const m={};pf(c).pos.forEach(p=>{const k=p.categoria||'Altro';m[k]=(m[k]||0)+valPos(p)});return Object.entries(m).map(([k,v])=>({k,v,w:v/t*100})).sort((a,b)=>b.v-a.v)}
 function ribilanciamento(c){
   const P=pf(c).pos,t=pfTot(c).val,sog=cfg().soglia;if(!t)return [];
   const tgtSum=P.reduce((a,p)=>a+(+p.target||0),0);if(!tgtSum)return [];
-  return P.filter(p=>p.target!==''&&p.target!=null).map(p=>{const w=(+p.valore||+p.investito||0)/t*100;const tg=+p.target/tgtSum*100;return {p,w,tg,diff:w-tg,eur:(tg-w)/100*t}}).filter(x=>Math.abs(x.diff)>=sog);
+  return P.filter(p=>p.target!==''&&p.target!=null).map(p=>{const w=valPos(p)/t*100;const tg=+p.target/tgtSum*100;return {p,w,tg,diff:w-tg,eur:(tg-w)/100*t}}).filter(x=>Math.abs(x.diff)>=sog);
 }
 function impattati(n){const cats=n.categorie||[],isins=(n.isin||'').toUpperCase().split(/[\s,;]+/).filter(Boolean);const out=[];
-  DB.clienti.filter(c=>c.tipo==='investitore').forEach(c=>{const t=pfTot(c).val||1;let e=0;pf(c).pos.forEach(p=>{if(cats.includes(p.categoria)||(p.isin&&isins.includes(p.isin.toUpperCase())))e+=(+p.valore||+p.investito||0)});if(e>0)out.push({c,e,w:e/t*100})});
+  DB.clienti.filter(c=>c.tipo==='investitore').forEach(c=>{const t=pfTot(c).val||1;let e=0;pf(c).pos.forEach(p=>{if(cats.includes(p.categoria)||(p.isin&&isins.includes(p.isin.toUpperCase())))e+=valPos(p)});if(e>0)out.push({c,e,w:e/t*100})});
   return out.sort((a,b)=>b.e-a.e)}
 const estTot=c=>(c.invEst||[]).reduce((a,x)=>a+(+x.importo||0),0);
 function scadenzeCompliance(giorni=30){const t=today(),lim=iso(new Date(Date.now()+giorni*864e5)).slice(0,10),out=[];
@@ -366,6 +377,7 @@ function boot(){armIdle();cfg();render();if(DB.cfg.pcUrl)pcSync(true)}
 const TABS=[['oggi','Oggi'],['clienti','Clienti'],['agenda','Agenda'],['mercati','Mercati'],['portafogli','Portafogli'],['andamento','Numeri'],['piu','Altro']];
 const TITLE={mercati:'Mercati in tempo reale',oggi:'Oggi',clienti:'Clienti',agenda:'Agenda',portafogli:'Portafogli',andamento:'Numeri e obiettivi',piu:'Studio e impostazioni'};
 function render(){
+  if(!PREZZI&&!PZ_TRY&&KEY){PZ_TRY=true;caricaPrezzi().then(()=>{if(!document.querySelector('.sheet'))rerender()})}
   $('#app').innerHTML=`<header><h1>${TITLE[VIEW]}</h1><button class="hb" id="srch" aria-label="Cerca">${IC.cerca}</button><button class="hb ${PRIV?'':'on'}" id="eyeBtn" aria-label="${PRIV?'Mostra dati sensibili':'Nascondi dati sensibili'}">${PRIV?IC.occhio:IC.occhioNo}</button><button class="hb" id="lockBtn" aria-label="Blocca">${IC.lucchetto}</button></header>
     <main id="main"></main>
     ${['oggi','clienti'].includes(VIEW)?'<button class="fab" id="fab" aria-label="Nuovo cliente">'+IC.piuS+'</button>':''}
@@ -518,15 +530,74 @@ function sessione(i){
 /* ---------- CLIENTI ---------- */
 const FILTRI=[['tutti','Tutti'],['investitore','Investitori'],['ing','Clienti ING'],['prospect','Non clienti'],['mai','Mai chiamati'],['oggi','Chiamati oggi'],['richiamo','Con richiamo'],['est','Con investimenti propri'],['caldo','Caldi'],['tiepido','Tiepidi'],['freddo','Freddi'],...STATI.map(s=>['st_'+s,STATO_LBL[s]])];
 function filtra(c){const f=FILTRO;if(f==='tutti')return true;if(['investitore','ing','prospect'].includes(f))return c.tipo===f;if(f==='mai')return !chiamato(c);if(f==='oggi')return chiamatoIl(c,today());if(f==='richiamo')return !!c.prossima;if(f==='est')return (c.invEst||[]).length>0;if(['caldo','tiepido','freddo'].includes(f))return c.temp===f;if(f.startsWith('st_'))return c.stato===f.slice(3);return true}
+function clToggle(){return `<div class="seg" style="margin-bottom:8px">${[['lista','Lista'],['mappa','Mappa']].map(t=>`<button data-cm="${t[0]}" class="${CL_MODE===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`}
+function clToggleBind(){document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{CL_MODE=b.dataset.cm;MAP_SEL=null;viewClienti()})}
+const nz=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+async function caricaGeo(){if(GEO)return GEO;try{const [a,b]=await Promise.all([fetch('comuni.json').then(r=>r.json()),fetch('italia.json').then(r=>r.json())]);
+  const rows=a.map(x=>({n:x[0],s:x[1],lat:x[2],lon:x[3],cap:x[4],k:nz(x[0])}));const by=new Map(),cap=new Map();
+  rows.forEach(r=>{if(!by.has(r.k))by.set(r.k,[]);by.get(r.k).push(r);if(!cap.has(r.cap))cap.set(r.cap,r)});GEO={rows,by,cap,italia:b}}catch(e){GEO={rows:[],by:new Map(),cap:new Map(),italia:[],err:true}}return GEO}
+function geoOf(c){if(!GEO||!c||!c.comune)return null;let t=String(c.comune).trim();if(!t)return null;
+  const m5=t.match(/\b(\d{5})\b/);let sig='';const ms=t.replace(/\d{5}/g,' ').match(/(?:\(|\b)([A-Za-z]{2})\)?\s*$/);
+  let name=t.replace(/\d{5}/g,' ');if(ms&&nz(name).length>3){sig=ms[1].toUpperCase();name=name.replace(/\(?\b[A-Za-z]{2}\)?\s*$/,' ')}
+  const k=nz(name);let c1=GEO.by.get(k);
+  if(!c1&&sig){const k2=nz(t.replace(/\d{5}/g,' '));c1=GEO.by.get(k2);sig=''}
+  if(c1){if(sig){const h=c1.find(r=>r.s===sig);if(h)return h}if(m5){const h=c1.find(r=>r.cap===m5[1]);if(h)return h}return c1[0]}
+  if(m5&&GEO.cap.has(m5[1]))return GEO.cap.get(m5[1]);return null}
+const MAP_COL={investitore:'#1f7a8c',ing:'#c2410c',prospect:'#7a8aa0'};
+async function viewMappa(){
+  const box=$('#main');box.innerHTML=clToggle()+'<div class="empty">Carico la mappa…</div>';clToggleBind();await caricaGeo();if(VIEW!=='clienti'||CL_MODE!=='mappa')return;
+  const KX=0.731,X=lon=>lon*KX*100,Y=lat=>-lat*100;
+  const sel=DB.clienti.filter(c=>MAP_T==='tutti'||c.tipo===MAP_T);
+  const grp=new Map(),senza=[];
+  sel.forEach(c=>{const g=geoOf(c);if(!g){senza.push(c);return}const k=g.n+'|'+g.s;if(!grp.has(k))grp.set(k,{g,cl:[]});grp.get(k).cl.push(c)});
+  const pts=[...grp.values()];
+  const cnt=t=>DB.clienti.filter(c=>t==='tutti'||c.tipo===t).length;
+  const chips=[['tutti','Tutti'],['investitore','Investitori'],['ing','Clienti ING'],['prospect','Non clienti']];
+  box.innerHTML=`${clToggle()}
+   <div class="chips">${chips.map(t=>`<button data-mt="${t[0]}" class="${MAP_T===t[0]?'on':''}">${t[1]} (${cnt(t[0])})</button>`).join('')}</div>
+   <div class="card" style="padding:0;overflow:hidden;position:relative"><div id="mp" style="height:min(62vh,520px);touch-action:none;background:var(--barbg);cursor:grab"></div>
+    <div style="position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px"><button class="btn sm sec" data-z="+" aria-label="Ingrandisci">+</button><button class="btn sm sec" data-z="-" aria-label="Riduci">−</button><button class="btn sm sec" data-z="0" aria-label="Adatta">⌖</button></div></div>
+   <div class="mut" style="margin:6px 0">${pts.length?pts.length+' comuni · '+pts.reduce((a,x)=>a+x.cl.length,0)+' clienti sulla mappa':'Nessun cliente con comune di residenza.'}${senza.length?` · <a href="#" id="ms">${senza.length} senza comune</a>`:''} · <span style="color:${MAP_COL.investitore}">●</span> investitore <span style="color:${MAP_COL.ing}">●</span> ING <span style="color:${MAP_COL.prospect}">●</span> non cliente</div>
+   <div id="mpl"></div>`;
+  clToggleBind();box.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{MAP_T=b.dataset.mt;MAP_SEL=null;MAP_VB=null;viewMappa()});
+  const el=$('#mp');const IT=GEO.italia;
+  const bbox=a=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;a.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});return {x0,x1,y0,y1}};
+  const allPts=IT.flat().map(q=>[X(q[0]),Y(q[1])]);const B0=bbox(allPts);
+  const fit=()=>{if(!pts.length){return {x:B0.x0-20,y:B0.y0-20,w:B0.x1-B0.x0+40,h:B0.y1-B0.y0+40}}
+    const b=bbox(pts.map(p=>[X(p.g.lon),Y(p.g.lat)]));let w=Math.max(b.x1-b.x0,90)*1.35,h=Math.max(b.y1-b.y0,90)*1.35;const cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2;const r=el.clientWidth/el.clientHeight;if(w/h<r)w=h*r;else h=w/r;return {x:cx-w/2,y:cy-h/2,w,h}};
+  let vb=MAP_VB||fit();const pathD=IT.map(r=>'M'+r.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')+'Z').join('');
+  const draw=()=>{MAP_VB=vb;const pw=el.clientWidth||320,u=vb.w/pw;
+    el.innerHTML=`<svg width="100%" height="100%" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid slice" style="display:block"><path d="${pathD}" fill="var(--card,#fff)" stroke="var(--mut,#8896a6)" stroke-width="1" vector-effect="non-scaling-stroke" fill-rule="evenodd"/>
+     ${pts.map((p,i)=>{const n=p.cl.length,r=(7+Math.min(11,Math.sqrt(n-1)*3))*u,cols=p.cl.map(c=>c.tipo),col=MAP_COL[cols.includes('investitore')?'investitore':cols.includes('ing')?'ing':'prospect'];
+       const on=MAP_SEL===i;return `<g data-i="${i}"><circle cx="${X(p.g.lon)}" cy="${Y(p.g.lat)}" r="${r*(on?1.35:1)}" fill="${col}" fill-opacity=".82" stroke="${on?'#12213a':'#fff'}" stroke-width="${on?3:1.5}" vector-effect="non-scaling-stroke"/>${n>1?`<text x="${X(p.g.lon)}" y="${Y(p.g.lat)}" font-size="${r*1.15}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700" pointer-events="none">${n}</text>`:''}</g>`}).join('')}</svg>`};
+  const listSel=()=>{const L=$('#mpl');if(MAP_SEL==null||!pts[MAP_SEL]){L.innerHTML='';return}const p=pts[MAP_SEL];
+    L.innerHTML=`<h3 style="margin-top:4px">${esc(p.g.n)} (${p.g.s}) · ${p.cl.length}</h3><div class="list">${p.cl.map(c=>itemHTML(c)).join('')}</div>`;bindItems(L)};
+  draw();listSel();
+  // gesti: trascina, rotellina, pizzico
+  const P=new Map();let moved=0,pd=0,start=null;
+  const toU=(cx,cy)=>{const r=el.getBoundingClientRect(),sc=Math.max(vb.w/r.width,vb.h/r.height);return {x:vb.x+vb.w/2+(cx-r.left-r.width/2)*sc,y:vb.y+vb.h/2+(cy-r.top-r.height/2)*sc,sc}};
+  const zoomAt=(cx,cy,f)=>{const a=toU(cx,cy);const nw=Math.min(B0.x1-B0.x0+200,Math.max(18,vb.w*f)),k=nw/vb.w;const nh=vb.h*k;vb={x:a.x-(a.x-vb.x)*k,y:a.y-(a.y-vb.y)*k,w:nw,h:nh};draw()};
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;start={x:e.clientX,y:e.clientY};pd=P.size===2?Math.hypot(...[...P.values()].reduce((a,q)=>[a[0]-q.x,a[1]-q.y],[0,0])):0;el.style.cursor='grabbing'});
+  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);const dx=e.clientX-o.x,dy=e.clientY-o.y;P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved+=Math.abs(dx)+Math.abs(dy);
+    if(P.size===1){const r=el.getBoundingClientRect(),sc=Math.max(vb.w/r.width,vb.h/r.height);vb={...vb,x:vb.x-dx*sc,y:vb.y-dy*sc};draw()}
+    else if(P.size===2){const q=[...P.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);if(pd>0&&d>0)zoomAt((q[0].x+q[1].x)/2,(q[0].y+q[1].y)/2,pd/d);pd=d}});
+  const up=e=>{const was=P.has(e.pointerId);P.delete(e.pointerId);el.style.cursor='grab';
+    if(was&&P.size===0&&moved<8&&e.type==='pointerup'){const g=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-i]');MAP_SEL=g?+g.dataset.i:null;draw();listSel()}};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY>0?1.2:1/1.2)},{passive:false});
+  box.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const r=el.getBoundingClientRect(),z=b.dataset.z;if(z==='0'){vb=fit();draw()}else zoomAt(r.left+r.width/2,r.top+r.height/2,z==='+'?1/1.5:1.5)});
+  const ms=$('#ms');if(ms)ms.onclick=e=>{e.preventDefault();MAP_SEL=null;draw();$('#mpl').innerHTML=`<h3 style="margin-top:4px">Senza comune di residenza · ${senza.length}</h3><div class="mut" style="margin-bottom:6px">Aprili e compila “Comune di residenza”.</div><div class="list">${senza.slice(0,200).map(c=>itemHTML(c)).join('')}</div>`;bindItems($('#mpl'))};
+}
 function viewClienti(){
+  if(CL_MODE==='mappa')return viewMappa();
   const all=DB.clienti.filter(c=>match(c,Q));
   const list=all.filter(filtra).sort(SORT==='liq'?(a,b)=>(+b.liquidita||pfTot(b).val||0)-(+a.liquidita||pfTot(a).val||0):SORT==='pross'?(a,b)=>(a.prossima||'9').localeCompare(b.prossima||'9'):SORT==='cognome'?(a,b)=>(a.cognome||a.nome||'').localeCompare(b.cognome||b.nome||'','it'):(a,b)=>nome(a).localeCompare(nome(b),'it'));
-  $('#main').innerHTML=`<div class="row" style="margin-bottom:8px"><input id="q" class="grow" type="search" placeholder="🔍 Nome, cognome, cellulare, email, CIF, ISIN…" value="${esc(Q)}" autocomplete="off">
+  $('#main').innerHTML=`${clToggle()}<div class="row" style="margin-bottom:8px"><input id="q" class="grow" type="search" placeholder="🔍 Nome, cognome, cellulare, email, CIF, ISIN…" value="${esc(Q)}" autocomplete="off">
      <select id="so" style="width:auto"><option value="nome">Nome</option><option value="cognome">Cognome</option><option value="liq">Importo</option><option value="pross">Richiamo</option></select></div>
    <div class="chips">${FILTRI.map(f=>`<button data-s="${f[0]}" class="${FILTRO===f[0]?'on':''}">${f[1]} (${all.filter(c=>{const o=FILTRO;FILTRO=f[0];const r=filtra(c);FILTRO=o;return r}).length})</button>`).join('')}</div>
    <div class="list" id="cl">${list.length?list.slice(0,300).map(c=>itemHTML(c)).join(''):'<div class="empty">'+(DB.clienti.length?'Nessun risultato'+(Q?' per “'+esc(Q)+'”':'')+'.':'Ancora nessun cliente. Tocca + oppure importa un CSV da Altro.')+'</div>'}</div>
    ${list.length>300?'<div class="mut" style="text-align:center">Mostrati 300 di '+list.length+': affina la ricerca</div>':''}`;
-  $('#so').value=SORT;
+  $('#so').value=SORT;clToggleBind();
   const q=$('#q');q.oninput=()=>{Q=q.value;const p=q.selectionStart;viewClienti();const n=$('#q');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
   document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{FILTRO=b.dataset.s;viewClienti()});
   $('#so').onchange=e=>{SORT=e.target.value;viewClienti()};bindItems();
@@ -650,7 +721,7 @@ function tabPortafoglio(c,box){
    ${nt.length?`<div class="card" style="border-color:var(--red)"><b>📰 Notizie che toccano questo portafoglio</b>${nt.map(n=>{const x=impattati(n).find(y=>y.c.id===c.id);return `<div class="mut" style="margin-top:6px"><b style="color:var(--ink)">${esc(n.titolo)}</b> (${fmtD(n.data)}) · esposizione ${x.w.toFixed(0)}%${n.azione?' · '+esc(n.azione):''}</div>`}).join('')}</div>`:''}
    <h3>Prodotti</h3>
    <div class="card" style="padding:6px 8px">${P.pos.length?`<table><tr><th>Prodotto</th><th class="r">Investito</th><th class="r">Valore</th><th class="r">Rend.</th></tr>
-     ${P.pos.map(p=>{const v=+p.valore||+p.investito||0,r=p.investito?(v-p.investito)/p.investito*100:0;return `<tr data-p="${p.id}" style="cursor:pointer"><td><b>${esc(p.nome)}</b><div class="mut">${esc(p.isin||'')}${p.categoria?' · '+esc(p.categoria):''}${p.target!==''&&p.target!=null?' · target '+p.target+'%':''}${p.data?' · dal '+fmtD(p.data):''}</div></td><td class="r">${S(eur(p.investito))}</td><td class="r">${S(eur(v))}</td><td class="r ${r>=0?'pos':'neg'}">${p.investito?pct(r):''}</td></tr>`}).join('')}</table>`:'<div class="mut" style="padding:8px">Nessun prodotto.</div>'}</div>
+     ${P.pos.map(p=>{const v=valPos(p),r=p.investito?(v-p.investito)/p.investito*100:0;return `<tr data-p="${p.id}" style="cursor:pointer"><td><b>${esc(p.nome)}</b><div class="mut">${esc(p.isin||'')}${p.categoria?' · '+esc(p.categoria):''}${p.target!==''&&p.target!=null?' · target '+p.target+'%':''}${p.data?' · dal '+fmtD(p.data):''}</div>${pzInfo(p)}</td><td class="r">${S(eur(p.investito))}</td><td class="r">${S(eur(v))}</td><td class="r ${r>=0?'pos':'neg'}">${p.investito?pct(r):''}</td></tr>`}).join('')}</table>`:'<div class="mut" style="padding:8px">Nessun prodotto.</div>'}</div>
    <div class="acts"><button class="btn sm" id="ap">+ Prodotto</button><button class="btn sm sec" id="up">Aggiorna valori</button><button class="btn sm sec" id="prf">Profilo</button><button class="btn sm wa" id="rep">📤 Report WhatsApp</button></div>
    ${P.storico?.length>1?`<h3>Andamento del portafoglio</h3><div class="card">${lineChart(P.storico.map(x=>({l:fmtD(x.d),v:x.val})),P.storico.map(x=>({v:x.inv})))}</div>`:''}<div id="est"></div>`;
   estSection(c,box.querySelector('#est'));
@@ -684,13 +755,16 @@ function editPos(c,pid){
    <label>Nome prodotto *</label><input id="pn" value="${esc(p.nome)}" placeholder="es. fondo, polizza, gestione">
    <div class="grid2"><div><label>ISIN</label><input id="pi" value="${esc(p.isin)}" style="text-transform:uppercase" maxlength="12"></div><div><label>Categoria</label><select id="pc"><option value="">—</option>${CATEGORIE.map(k=>`<option ${p.categoria===k?'selected':''}>${k}</option>`).join('')}</select></div></div>
    <div class="grid2"><div><label>Investito (€)</label><input id="pv" type="number" inputmode="decimal" value="${esc(p.investito)}"></div><div><label>Valore attuale (€)</label><input id="pa" type="number" inputmode="decimal" value="${esc(p.valore)}"></div></div>
+   <div class="grid2"><div><label>Quote possedute</label><input id="pq" type="number" inputmode="decimal" value="${esc(p.quote)}"></div><div><label>Prezzo di carico (€)</label><input id="pcr" type="number" inputmode="decimal" value="${esc(p.pcarico)}"></div></div>
+   <div class="mut">Con le quote (o con il prezzo di carico) il valore si aggiorna da solo coi prezzi di mercato. Se lasci vuoto resta il valore che inserisci tu.</div>
    <div class="grid2"><div><label>Data sottoscrizione</label><input id="pd" type="date" value="${esc(p.data)}"></div><div><label>Peso target (%)</label><input id="pt" type="number" inputmode="decimal" value="${esc(p.target)}"></div></div>
    <label>Note</label><input id="pno" value="${esc(p.note)}">
    <div class="acts"><button class="btn" id="ps">Salva</button><button class="btn sec" id="px">Annulla</button>${pid?'<button class="btn warn" id="pdl">Elimina</button>':''}</div>`);
   s.querySelector('#px').onclick=()=>openCliente(c.id,'portafoglio');
+  caricaCatalogo().then(cat=>{const i=s.querySelector('#pi');const f=()=>{const k=i.value.trim().toUpperCase();const n=cat[k];if(n&&!s.querySelector('#pn').value.trim()){s.querySelector('#pn').value=n}};i.addEventListener('input',f);f()});
   s.querySelector('#ps').onclick=async()=>{const v=k=>s.querySelector('#'+k).value.trim();if(!v('pn')){toast('Serve il nome');return}
     const isin=v('pi').toUpperCase();if(isin&&!/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(isin)&&!confirm('L’ISIN non sembra valido (12 caratteri, es. LU0000000000). Salvare comunque?'))return;
-    Object.assign(p,{nome:v('pn'),isin,categoria:v('pc'),investito:v('pv')?+v('pv'):'',valore:v('pa')?+v('pa'):'',data:v('pd'),target:v('pt')===''?'':+v('pt'),note:v('pno')});
+    Object.assign(p,{nome:v('pn'),isin,categoria:v('pc'),investito:v('pv')?+v('pv'):'',valore:v('pa')?+v('pa'):'',quote:v('pq')?+v('pq'):'',pcarico:v('pcr')?+v('pcr'):'',data:v('pd'),target:v('pt')===''?'':+v('pt'),note:v('pno')});
     if(!pid){p.id=uid();P.pos.push(p);if(c.tipo!=='investitore')c.tipo='investitore'}
     snapshot(c);await save();openCliente(c.id,'portafoglio')};
   if(pid)s.querySelector('#pdl').onclick=async()=>{if(!confirm('Eliminare '+p.nome+'?'))return;P.pos=P.pos.filter(x=>x.id!==pid);snapshot(c);await save();openCliente(c.id,'portafoglio')};
@@ -706,7 +780,7 @@ function aggiornaValori(c){
 }
 function reportWA(c){
   const T=pfTot(c),cats=pfCat(c),C=cfg(),P=pf(c);
-  const righe=P.pos.map(p=>{const v=+p.valore||+p.investito||0,r=p.investito?(v-p.investito)/p.investito*100:0;return `• ${p.nome}${p.isin?' ('+p.isin+')':''}: ${eur(v)}${p.investito?' ('+pct(r)+')':''}`}).join('\n');
+  const righe=P.pos.map(p=>{const v=valPos(p),r=p.investito?(v-p.investito)/p.investito*100:0;return `• ${p.nome}${p.isin?' ('+p.isin+')':''}: ${eur(v)}${p.investito?' ('+pct(r)+')':''}`}).join('\n');
   const t=`Buongiorno ${c.nome||''},\nle invio il riepilogo del suo portafoglio al ${fmtDL(P.agg||today())}.\n\nValore complessivo: ${eur(T.val)}\nImporto investito: ${eur(T.inv)}\nVariazione: ${T.gain>=0?'+':''}${eur(T.gain)} (${pct(T.perc)})\n\nComposizione:\n${cats.map(x=>`• ${x.k}: ${x.w.toFixed(0)}%`).join('\n')}\n\nProdotti:\n${righe}\n\n[commento: scrivi qui due righe sul periodo]\n\nSe vuole ne parliamo con una telefonata di 15 minuti.\n${C.firma}\n\nValori indicativi alla data indicata: fa fede la rendicontazione ufficiale. I rendimenti passati non sono indicativi di quelli futuri.`;
   const s=sheet(`<h2>Report per ${esc(nome(c))}</h2><div class="mut">Controlla e completa il commento prima di inviare. Il testo parte da WhatsApp, non da questa app.</div>
    <textarea data-nomic id="rt" style="min-height:300px;margin-top:8px">${esc(t)}</textarea>
@@ -722,7 +796,7 @@ function reportWA(c){
 function viewPortafogli(){
   const inv=DB.clienti.filter(c=>c.tipo==='investitore');
   const tot=inv.reduce((a,c)=>{const t=pfTot(c);a.inv+=t.inv;a.val+=t.val;return a},{inv:0,val:0});
-  $('#main').innerHTML=`<div class="seg">${[['portafogli','Clienti'],['ribilanciare','Ribilanciare'],['notizie','Notizie mercato'],['prodotti','Prodotti']].map(t=>`<button data-t="${t[0]}" class="${PF_TAB===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="pfc"></div>`;
+  $('#main').innerHTML=`<div class="seg">${[['portafogli','Clienti'],['ribilanciare','Ribilanciare'],['notizie','Notizie mercato'],['prezzi','Prezzi'],['prodotti','Prodotti']].map(t=>`<button data-t="${t[0]}" class="${PF_TAB===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="pfc"></div>`;
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{PF_TAB=b.dataset.t;viewPortafogli()});
   const box=$('#pfc');
   if(PF_TAB==='portafogli'){
@@ -734,6 +808,7 @@ function viewPortafogli(){
     box.innerHTML=`<div class="mut" style="margin-bottom:8px">Soglia: scostamento ≥ ${cfg().soglia} punti dal peso target (modificabile in Altro).</div>
      ${rows.length?rows.map(x=>`<div class="card item" data-id="${x.c.id}" style="display:block"><b>${esc(nome(x.c))}</b>${x.rb.map(r=>`<div class="mut">${esc(r.p.nome)}: ${r.w.toFixed(1)}% vs ${r.tg.toFixed(1)}% → ${r.eur>0?'+':'−'}${S(eur(Math.abs(r.eur)))}</div>`).join('')}</div>`).join(''):'<div class="empty">Nessun portafoglio fuori soglia.</div>'}
      ${vecchi.length?`<h3>Valori da aggiornare (oltre 30 giorni) · ${vecchi.length}</h3><div class="list">${vecchi.map(c=>itemHTML(c,'ultimo aggiornamento: '+(pf(c).agg?fmtD(pf(c).agg):'mai'))).join('')}</div>`:''}`;
+  }else if(PF_TAB==='prezzi'){viewPrezzi(box)
   }else if(PF_TAB==='notizie'){
     const ns=DB.notizie.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||''));
     box.innerHTML=`<div class="mut" style="margin-bottom:8px">Registra una notizia di mercato e indica quali categorie o ISIN tocca: l’app ti mostra subito quali clienti sono esposti e quanto.</div>
@@ -747,11 +822,22 @@ function viewPortafogli(){
     box.querySelectorAll('[data-ne]').forEach(b=>b.onclick=()=>editNotizia(b.dataset.ne));
     box.querySelectorAll('[data-nc]').forEach(b=>b.onclick=async()=>{const n=DB.notizie.find(x=>x.id===b.dataset.nc);n.chiusa=!n.chiusa;await save();viewPortafogli()});
   }else{
-    const m={};inv.forEach(c=>pf(c).pos.forEach(p=>{const k=(p.isin||p.nome).toUpperCase();m[k]=m[k]||{nome:p.nome,isin:p.isin,cat:p.categoria,n:0,inv:0,val:0,cl:[]};const x=m[k];x.n++;x.inv+=+p.investito||0;x.val+=+p.valore||+p.investito||0;x.cl.push(c)}));
+    const m={};inv.forEach(c=>pf(c).pos.forEach(p=>{const k=(p.isin||p.nome).toUpperCase();m[k]=m[k]||{nome:p.nome,isin:p.isin,cat:p.categoria,n:0,inv:0,val:0,cl:[]};const x=m[k];x.n++;x.inv+=+p.investito||0;x.val+=valPos(p);x.cl.push(c)}));
     const ps=Object.values(m).sort((a,b)=>b.val-a.val);
     box.innerHTML=ps.length?`<div class="card" style="padding:6px 8px"><table><tr><th>Prodotto</th><th class="r">Clienti</th><th class="r">Masse</th><th class="r">Rend.</th></tr>${ps.map(x=>`<tr><td><b>${esc(x.nome)}</b><div class="mut">${esc(x.isin||'')} ${x.cat?'· '+esc(x.cat):''}</div></td><td class="r">${x.n}</td><td class="r">${SE(x.val)}</td><td class="r ${x.val>=x.inv?'pos':'neg'}">${x.inv?pct((x.val-x.inv)/x.inv*100):''}</td></tr>`).join('')}</table></div>`:'<div class="empty">Nessun prodotto inserito.</div>';
   }
   bindItems(box);
+}
+function viewPrezzi(box){
+  const Z=PREZZI&&PREZZI.prezzi||{};const m={};
+  DB.clienti.forEach(c=>pf(c).pos.forEach(p=>{const k=(p.isin||'').toUpperCase();if(!k)return;m[k]=m[k]||{isin:k,nome:p.nome,n:0,live:0};m[k].n++;if(live(p)&&live(p).v!=null)m[k].live++}));
+  const L=Object.values(m).sort((a,b)=>b.n-a.n),senza=L.filter(x=>!Z[x.isin]);
+  box.innerHTML=`<div class="row" style="margin-bottom:8px"><span class="mut grow">Prezzi aggiornati ${PREZZI&&PREZZI.aggiornato?relTime(PREZZI.aggiornato):'—'} · ${L.length-senza.length} su ${L.length} prodotti</span><button class="btn sm sec" id="pzr">Aggiorna</button></div>
+   <div class="mut" style="margin-bottom:8px">Fondi: valore quota (NAV) del giorno, non un prezzo istantaneo. ETF e titoli quotati: ultimo prezzo di borsa. Il valore del cliente si aggiorna da solo se nel prodotto ci sono le quote (o il prezzo di carico).</div>
+   ${senza.length?`<div class="card" style="border-color:var(--acc)"><b>${senza.length} prodotti senza prezzo</b><div class="mut">Mandami questo elenco in chat: lo aggiungo ai prodotti seguiti. È solo l’elenco degli ISIN, nessun dato cliente.</div><div class="acts"><button class="btn sm" id="pzc">Copia ISIN</button></div></div>`:''}
+   <div class="card" style="padding:6px 8px">${L.length?`<table><tr><th>Prodotto</th><th class="r">Prezzo</th><th class="r">1 g</th></tr>${L.map(x=>{const z=Z[x.isin];return `<tr><td><b>${esc(x.nome)}</b><div class="mut">${esc(x.isin)} · ${x.n} ${x.n===1?'posizione':'posizioni'}${z&&z.data?' · '+fmtD(z.data):''}${z&&z.vecchio?' · dato vecchio':''}</div></td><td class="r">${z?Number(z.p).toLocaleString('it-IT',{maximumFractionDigits:4})+' '+esc(z.valuta||''):'—'}</td><td class="r ${z&&z.var1>=0?'pos':'neg'}">${z&&z.var1!=null?(z.var1>=0?'+':'')+String(z.var1).replace('.',',')+'%':''}</td></tr>`}).join('')}</table>`:'<div class="mut" style="padding:8px">Nessun prodotto con ISIN nei portafogli.</div>'}</div>`;
+  box.querySelector('#pzr').onclick=async()=>{await caricaPrezzi();viewPortafogli();toast('Prezzi ricaricati')};
+  const c=box.querySelector('#pzc');if(c)c.onclick=async()=>{const t=senza.map(x=>x.isin).join('\n');try{await navigator.clipboard.writeText(t);toast('Copiati '+senza.length+' ISIN')}catch(e){prompt('Copia questo elenco',t)}};
 }
 const MK_GRUPPI=[['tutte','Tutte'],['clienti','Per i miei clienti'],['tassi','Tassi e BCE'],['borse','Borse'],['materie','Oro e materie prime'],['risparmio','Risparmio e fisco']];
 function mkFiltro(n){const t=(n.titolo+' '+n.desc).toLowerCase(),f=MK_F;if(f==='tutte')return true;if(f==='clienti')return clientiEsposti(n.categorie||[]).length>0;
@@ -776,7 +862,7 @@ async function viewMercati(force){
 }
 function newsHTML(n,big){const cl=clientiEsposti(n.categorie||[]);return `<div class="news" ${big?'style="border-left:4px solid var(--flag)"':''}><a href="${esc(n.link)}" target="_blank" rel="noopener"><div class="t">${esc(n.titolo)}</div>${n.desc&&big?`<div class="mut" style="margin-top:4px">${esc(n.desc.slice(0,180))}</div>`:''}</a>
   <div class="mut" style="margin-top:6px">${esc(n.fonte)} · ${relTime(n.data)}</div>${(n.categorie||[]).length?`<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${n.categorie.slice(0,2).map(c=>`<span class="pill">${esc(c)}</span>`).join('')}</div>`:''}
-  <div class="acts" style="margin-top:6px">${cl.length?`<button class="btn sm sec" data-exp>👥 ${cl.length} ${cl.length===1?'cliente esposto':'clienti esposti'}</button><div hidden class="list" style="width:100%">${cl.map(c=>itemHTML(c,SE(pf(c).pos.filter(p=>(n.categorie||[]).includes(p.categoria)).reduce((a,p)=>a+(+p.valore||+p.investito||0),0)))).join('')}</div>`:''}<button class="btn sm sec" data-reg="${esc(n.link)}">Registra</button></div></div>`}
+  <div class="acts" style="margin-top:6px">${cl.length?`<button class="btn sm sec" data-exp>👥 ${cl.length} ${cl.length===1?'cliente esposto':'clienti esposti'}</button><div hidden class="list" style="width:100%">${cl.map(c=>itemHTML(c,SE(pf(c).pos.filter(p=>(n.categorie||[]).includes(p.categoria)).reduce((a,p)=>a+valPos(p),0)))).join('')}</div>`:''}<button class="btn sm sec" data-reg="${esc(n.link)}">Registra</button></div></div>`}
 function editNotizia(id){
   const n=id?DB.notizie.find(x=>x.id===id):{data:today(),categorie:[],impatto:'negativo'};
   const s=sheet(`<h2>${id?'Modifica notizia':'Nuova notizia di mercato'}</h2>
@@ -913,6 +999,7 @@ function editCliente(id){
    <div class="grid2"><div><label>Nome *</label><input id="f_nome" value="${esc(c.nome)}" autocomplete="off"></div><div><label>Cognome</label><input id="f_cognome" value="${esc(c.cognome)}" autocomplete="off"></div></div>
    <div class="grid2"><div><label>Cellulare</label><input id="f_tel" type="tel" value="${esc(c.tel)}"></div><div><label>Email</label><input id="f_email" type="email" value="${esc(c.email)}"></div></div>
    <div class="grid2"><div><label>Data di nascita</label><input id="f_nd" type="date" value="${esc(c.nascitaData)}"></div><div><label>Luogo di nascita</label><input id="f_nl" value="${esc(c.nascitaLuogo)}"></div></div>
+   <label>Comune di residenza (per la mappa)</label><input id="f_com" list="comlist" value="${esc(c.comune)}" placeholder="es. Follo SP, oppure il CAP" autocomplete="off"><datalist id="comlist"></datalist><div class="mut" id="comLbl"></div>
    <div class="mut" id="etaLbl">${c.nascitaData?'Età: '+eta(c.nascitaData)+' anni':''}</div>
    <label>Interesse</label><div class="seg" id="f_temp">${[['','—'],...TEMP].map(t=>`<button type="button" data-t="${t[0]}" class="${(c.temp||'')===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
    <label>Tipo</label><select id="f_tipo">${TIPI.map(t=>`<option value="${t[0]}" ${c.tipo===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select>
@@ -939,13 +1026,17 @@ function editCliente(id){
    <label>Note</label><textarea id="f_note">${esc(c.note)}</textarea>
    <div class="acts"><button class="btn" id="fs">Salva</button><button class="btn sec" id="fx">Annulla</button>${id?'<button class="btn warn" id="fd">Elimina</button>':''}</div>`);
   s.querySelector('#f_nome').focus();let temp=c.temp||'';s.querySelectorAll('#f_temp button').forEach(b=>b.onclick=()=>{temp=b.dataset.t;s.querySelectorAll('#f_temp button').forEach(x=>x.classList.toggle('on',x===b))});
+  caricaGeo().then(()=>{const i=s.querySelector('#f_com'),l=s.querySelector('#comLbl'),dl=s.querySelector('#comlist');
+    const chk=()=>{const g=geoOf({comune:i.value});l.textContent=i.value.trim()?(g?'📍 '+g.n+' ('+g.s+')':'Non trovo questo comune: scrivi nome e sigla provincia, es. Follo SP'):'';
+      const q=nz(i.value);if(q.length>=2){dl.innerHTML=GEO.rows.filter(r=>r.k.startsWith(q)).slice(0,12).map(r=>`<option value="${esc(r.n+' '+r.s)}">`).join('')}else dl.innerHTML=''};
+    i.addEventListener('input',chk);chk()});
   s.querySelector('#f_nd').onchange=e=>{s.querySelector('#etaLbl').textContent=e.target.value?'Età: '+eta(e.target.value)+' anni':''};
   s.querySelector('#fx').onclick=()=>{s.remove();if(id)openCliente(id)};
   s.querySelector('#fs').onclick=async()=>{
     const v=k=>s.querySelector('#f_'+k).value.trim();if(!v('nome')){toast('Serve il nome');return}
     const tel=v('tel');if(tel&&digits(tel).length>=6){const d=digits(tel).slice(-9);const dup=DB.clienti.find(x=>x.id!==c.id&&digits(x.tel).slice(-9)===d);if(dup&&!confirm('Questo cellulare è già di '+nome(dup)+'. Salvare comunque?'))return}
     const old=c.stato;
-    Object.assign(c,{nome:v('nome'),cognome:v('cognome'),tel,email:v('email'),nascitaData:v('nd'),nascitaLuogo:v('nl'),tipo:v('tipo'),stato:v('stato'),fonte:v('fonte'),liquidita:v('liq')?Number(v('liq')):'',cif:v('cif'),scadenza:v('scad'),prossima:v('pd'),prossimaNota:v('pn'),tag:v('tag'),temp,note:s.querySelector('#f_note').value,agg:nowLocal(),nucleo:v('nuc'),ruolo:v('ruo'),segnalatoDa:v('seg'),revisione:v('rev')});
+    Object.assign(c,{nome:v('nome'),cognome:v('cognome'),tel,email:v('email'),nascitaData:v('nd'),nascitaLuogo:v('nl'),comune:v('com'),tipo:v('tipo'),stato:v('stato'),fonte:v('fonte'),liquidita:v('liq')?Number(v('liq')):'',cif:v('cif'),scadenza:v('scad'),prossima:v('pd'),prossimaNota:v('pn'),tag:v('tag'),temp,note:s.querySelector('#f_note').value,agg:nowLocal(),nucleo:v('nuc'),ruolo:v('ruo'),segnalatoDa:v('seg'),revisione:v('rev')});
     c.mifid={data:v('md'),profilo:v('mp'),scadenza:v('ms')};if(c.mifid.data&&!c.mifid.scadenza){const d=new Date(c.mifid.data);d.setFullYear(d.getFullYear()+3);c.mifid.scadenza=iso(d).slice(0,10)}
     c.doc={idScad:v('ds'),mandato:s.querySelector('#f_mand').checked,privacy:s.querySelector('#f_priv').checked};
     const pi=v('pi');c.proposta=pi?{importo:+pi,prob:+v('pp'),chiusura:v('pc'),creata:c.proposta?.creata||today()}:null;
@@ -1037,7 +1128,7 @@ async function importClienti(f){if(!f)return;const rows=parseCSV(await f.text())
     let st=g(ix.stato).toLowerCase();st=STATI.find(x=>st.includes(x))||(st.includes('appunt')?'appuntamento':st.includes('rifiut')?'perso':'nuovo');
     let tp=g(ix.tipo).toLowerCase();tp=tp.includes('invest')?'investitore':(tp.includes('ing')||tp.includes('client'))?'ing':'prospect';
     let fo=g(ix.fonte);fo=FONTI.find(x=>x.toLowerCase()===fo.toLowerCase())||(fo?'Altro':'ING');
-    const c={id:uid(),nome:nm,cognome:cg,tel,email:g(ix.email),nascitaData:normDate(g(ix.nd)),nascitaLuogo:g(ix.nl),cif,liquidita:normNum(g(ix.liq)),stato:st,tipo:tp,fonte:fo,scadenza:normDate(g(ix.scad)),note:g(ix.note),storia:[],portafoglio:{pos:[],storico:[]},creato:nowLocal()};if(ix.citta>=0&&g(ix.citta))c.tag=g(ix.citta);if(ix.priv>=0||ix.mand>=0)c.doc={privacy:/^s[iì]/i.test(g(ix.priv)),mandato:/^s[iì]/i.test(g(ix.mand))};if(c.tipo==='investitore'){const d=new Date();d.setMonth(d.getMonth()+cfg().revMesi);c.revisione=iso(d).slice(0,10)}
+    const c={id:uid(),nome:nm,cognome:cg,tel,email:g(ix.email),nascitaData:normDate(g(ix.nd)),nascitaLuogo:g(ix.nl),cif,liquidita:normNum(g(ix.liq)),stato:st,tipo:tp,fonte:fo,scadenza:normDate(g(ix.scad)),note:g(ix.note),storia:[],portafoglio:{pos:[],storico:[]},creato:nowLocal()};if(ix.citta>=0&&g(ix.citta)){c.tag=g(ix.citta);c.comune=g(ix.citta)}if(ix.priv>=0||ix.mand>=0)c.doc={privacy:/^s[iì]/i.test(g(ix.priv)),mandato:/^s[iì]/i.test(g(ix.mand))};if(c.tipo==='investitore'){const d=new Date();d.setMonth(d.getMonth()+cfg().revMesi);c.revisione=iso(d).slice(0,10)}
     if(c.scadenza){const d=new Date(c.scadenza);d.setDate(d.getDate()-15);const t2=iso(d).slice(0,10);if(c.scadenza>=today()){c.prossima=(t2<today()?today():t2)+'T10:00';c.prossimaNota='Scadenza vicina: richiamare'}}
     DB.clienti.push(c);n++}
   await save();alert(`Importati ${n} clienti${dup?', '+dup+' già presenti saltati':''}.`);VIEW='clienti';render()}
