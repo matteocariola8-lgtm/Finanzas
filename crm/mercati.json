@@ -1,56 +1,266 @@
 {
- "aggiornato": "2026-12-29T15:25:47.813Z",
+ "aggiornato": "2026-12-29T21:48:21.440Z",
  "indici": [
   {
    "nome": "FTSE MIB",
-   "valore": 51521.69,
-   "var": 0.2426017082709153,
-   "data": "2026-12-29T15:10:43.000Z"
+   "valore": 51582.98,
+   "var": 0.36184991341907735,
+   "data": "2026-12-29T16:35:29.000Z"
   },
   {
    "nome": "Euro Stoxx 50",
-   "valore": 6296.09,
-   "var": 0.08663447857141036,
-   "data": "2026-12-29T15:10:30.000Z"
+   "valore": 6296.88,
+   "var": 0.09919281894425572,
+   "data": "2026-12-29T17:00:00.000Z"
   },
   {
    "nome": "DAX",
-   "valore": 26513.35,
-   "var": 0.22215405310324599,
-   "data": "2026-12-29T15:10:43.000Z"
+   "valore": 26493.64,
+   "var": 0.14764899597592795,
+   "data": "2026-12-29T17:00:00.000Z"
   },
   {
    "nome": "S&P 500",
-   "valore": 7401.84,
-   "var": -0.2308974742812151,
-   "data": "2026-12-29T15:25:45.000Z"
+   "valore": 7393.4,
+   "var": -0.3446598935333358,
+   "data": "2026-12-29T21:36:57.000Z"
   },
   {
    "nome": "Nasdaq 100",
-   "valore": 27896.004,
-   "var": -0.10251472801613931,
-   "data": "2026-12-29T15:25:43.000Z"
+   "valore": 27755.77,
+   "var": -0.6047022079731762,
+   "data": "2026-12-29T21:48:18.000Z"
   },
   {
    "nome": "Oro",
-   "valore": 3587.5,
-   "var": -0.43296320483567957,
-   "data": "2026-12-29T15:15:44.000Z"
+   "valore": 3555.5,
+   "var": -1.3210872961096192,
+   "data": "2026-12-29T21:38:07.000Z"
   },
   {
    "nome": "EUR/USD",
-   "valore": 1.0676,
-   "var": -0.20929501170041434,
-   "data": "2026-12-29T15:25:42.000Z"
+   "valore": 1.0628,
+   "var": -0.6579606017564763,
+   "data": "2026-12-29T21:47:45.000Z"
   },
   {
    "nome": "Brent",
-   "valore": 88.39,
-   "var": -1.952303378911947,
-   "data": "2026-12-29T15:15:31.000Z"
+   "valore": 86.87,
+   "var": -3.638382107999553,
+   "data": "2026-12-29T21:36:47.000Z"
   }
  ],
  "notizie": [
+  {
+   "titolo": "Piazza Affari",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE51S0FhMTlXejI4ZS1MMFM3VGpHS1N6blk1N1g5Y1VxYUlfSmItdGR5T3Q3Z1I1WnA3RjBwaW1HMml5d2VISTZWSVJGX1VYcHhuOHhmSmNaT1NfRVl6enE5bEVRcVRwT3ZUMUhRd0RJcTEwUGNOZWRud0drbw?oc=5",
+   "fonte": "Quotidiano Nazionale",
+   "data": "2026-12-29T19:07:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Intred, la fibra che sfida i big. Dalla Val Trompia a Piazza Affari «La Borsa ci ha dato solidità»",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQNTFDaDIwVDJRSk5rcDlRWXkyRXU2RmN2bW5fMnFtelA0T004eUcxajNRa3NFWlBSM2E4TXNKXzZzeTZqeGtGd05lOGRFbUh5ZjV3Ym1DQ3dEdW0wdUxoM1NqanRodzNWSjh0ZlA1TG1xcTNELXM2N0FLRWljWWZ2QXFkejRBVnozY0tFSWdOUFlidll6MUZaQ2wwLUxCUGkzcXQyaDdxbTJKSGZPU0hkdk5PeVBPcVM4c0ZMZVlvX0hxN2M4T1p6TnBhSlQybU5iWXNyeEJiRnJucWp3MDFreDNaWjhRaWNsLTBsUk5Rcw?oc=5",
+   "fonte": "ItalyPost",
+   "data": "2026-12-29T19:00:01.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Borsa: Milano tiene con l'Europa in attesa dei verbali della Fed",
+   "desc": "In forte calo (-4%) il gas, debole il petrolio. Ok Saipem, Eni e Unicredit, giù Cucinelli",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-milano-tiene-con-leuropa-in-attesa-dei-verbali-della-fed_fd8d2b86-9b14-4d05-bc95-e4d81bb17914.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-29T17:51:33.000Z",
+   "score": 8,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario Europa",
+    "Materie prime / Oro"
+   ],
+   "temi": [
+    "fed",
+    "europa",
+    "oro"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari chiude in rialzo, FTSE MIB a 51.583 punti: Saipem ed Eni guidano i guadagni",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQanZILXEydlA1Njh5eC1xY2F0Ty1KRzN2X2JKNHl2Vk9Mc1owSm9iZ1ZtMkRRbzhKUEZJcHRWQVlaNGpMOE9CdVBucEFTbkZPN3BmV0hiQkxtclR6ejFUekszVkVSb1Z3ai1DdkF6NFFhSXdUWnBPeXFmMmh2Rkg1SEdPYnF6aVJUWDhoU1FmNWZOVGpLLWdzbGFYUk5iYWVaUTlzdldZM2tYaERRSjJseUhkR0hvWmFtMjJwRS1YeWJfVl9KdkxTSHV1TzU4dG9SYkpsU2w1NFU4VkxxZ2VQMjh3NzhxbnND?oc=5",
+   "fonte": "Traderlink",
+   "data": "2026-12-29T17:21:53.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Lo spread tra Btp e Bund chiude in marginale crescita a 107 punti base",
+   "desc": "Il rendimento del prodotto del Tesoro è al 4,35%",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/29/lo-spread-tra-btp-e-bund-chiude-in-marginale-crescita-a-107-punti-base_a10a470c-18d9-4c1d-8e4e-2eea6d892174.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-29T17:09:42.000Z",
+   "score": 4,
+   "categorie": [
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "spread"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari chiude in rialzo: FTSE MIB a +0,36%, Saipem ed Eni in testa",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1VZ2xoQS1mdXhlc2ZLUmhvbWloRU5XOVFBUW9OOFJuNjlVLUthQzI2c3piSm9GempfZUItOFltYjd5WkUxV1o2V0ZNVjZyTUYza1dEN29BdUVPbExoaE1ha1BqOHZqV0VndEE?oc=5",
+   "fonte": "Money.it",
+   "data": "2026-12-29T17:05:31.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari in lieve rialzo: in calo Nexi, avanza Stellantis",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNa2Z1N3pEYmlaSWVfZ2NGTXdrWENIYTF3Q2Z2TkZTMF80WDdQd00xV1FYMVV1ZW9LMy1sem92dTdKWmFDS1k4ZkJTQm5UYzEyRlN3V09nN0NUNzVONnpET1hTbkVsTFRWQWxjNFo1Mmhld0pNZUFNdlpNeE1CYkdfeDhPVjA3d2xJV0s5T2ROUFQ5WHlBLVRB?oc=5",
+   "fonte": "La Voce di Venezia",
+   "data": "2026-12-29T17:04:42.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari guida l’Europa e centra il settimo rialzo consecutivo. Kme Group vola dell’85%",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbkh1dEZkMjJMeXV0Mnh1YmhCTjVaTkpaSUIyRUpLeDFRMkh0ekVlWUotQ01WQkZ2cFJiU0VuZEcxaWVWbVV5cFV5dUE4NWpQNW5yRFdEdmFnSFNoVUZOTzdLb2JGM0lPUklRelVwa040S25KN3VQZnJmQk1LRU9jOWZVTWN5ck1zaVRUdHdIRFpibEZRT2JjOXF3?oc=5",
+   "fonte": "Euroborsa",
+   "data": "2026-12-29T17:00:00.000Z",
+   "score": 8,
+   "categorie": [
+    "Azionario Italia",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "piazza affari",
+    "europa",
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "BTP: rendimento 4,36% alle 18:00",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNUZHcnJyQkRRVnJQQmtKME1yZUxHUEU2VktpdnRMOHNsMDFuMG5lMjRSQXA3Q2VQeHZSZGNNZUdMOW9WRVRuNlFhZ1ZrMS1GLW8wM2pnSHRpU1VVYVU0OW1kSUdBa0xOSkhCbzQ4bklBczk2VWlFRzRRN3ZDOWxQdFREZkxyTmxzUlJPd3R1Nkl4Z2Z3LTZDZ0I2dUluZUxla0cyR284N3R4UFhVTFk1OWdVNVNtdk5RYUlRZA?oc=5",
+   "fonte": "Borsa Italiana",
+   "data": "2026-12-29T17:00:00.000Z",
+   "score": 4,
+   "categorie": [
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "spread"
+   ]
+  },
+  {
+   "titolo": "Danieli tra i migliori di oggi a Piazza Affari: nuova commessa con Marcegaglia",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcHVsdjBRYjhDMFQ3T2pOZ3N3eTRNUFc0MUw0a1dLSXhibFV6NXZzc2FiaWhPdkdoQWJuSHpZUXFJYXQ4aWdyal8xSWEyT0xhNmZvclZGQ3ozdDFOUnlnb281WDFSclNGZWRZWHlFRmhhMmJqdzVpNTNsMzlBSHJsMlFNUVVrcG1GeTIyNlpnTXFnV24yaXBlaU50SGgxYUJlYlQ2eVJ1aGZjSW5Vbnc?oc=5",
+   "fonte": "Traderlink",
+   "data": "2026-12-29T16:55:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Chiusura cauta per le Borse Ue in attesa dei verbali Fed, Milano al settimo rialzo di fila con i petroliferi",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOVXgyNEhzVTdEUGdJWW5wb3VKcDNUTzlLdHdQV3NGRENRcFhXaldLUTFLcUM4ZHk0QnhiMHVBZVUtNm9QXzRmRzZ6VjdKeFBXSERJN1hsZGQtdC1IUjdhQ0ROeWtVUlpOcDhjcS0xQllqZ3BKRjlsWUJWcHRSM0VXTFZKYjRPeEFSQ0w0YmZPNTgyQTBtRlc4Y2phbHlSRTNILVFmMjNwdmdEX0pLRmVVOUhkTzJxa2FfUGdQLS02OUFmV3lYRUxaWXJra21VWndvQkp1WEtuSjhzV3NXX2k3U1FZTVQ0cnM?oc=5",
+   "fonte": "Borse.it",
+   "data": "2026-12-29T16:54:00.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Borse 29 dicembre: Europa alla chetichella verso fine anno, Nasdaq frenato da chip e Cuba, a Milano bene oil e banche",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPRU1GdUROXzgzem52emFKdzRBZk5iS20wS1RUSFNhT0pkN1lTeERmNWhkMlBuSkg1RzBuVWlFR00tdVFsR0Y3TnZrOTMweGdPTGd1ZFhBVFI5WWxyZlJyaE9UOGJIZDZqa2c5ZHJCMVA4NHAyRVJ0dzFMNGs0SWRpLU5uTnlLaUpMLVZrQ0hXWkluSmhhVEMxU3VxTmM2RE0taDdIX0dUWjNibWs3aXU3ZFd5MWE4VzhJY1d6azExd1BHblF6aURnZ29GQ1FVNnFiTHhWYUF3V3I2U1pl?oc=5",
+   "fonte": "FIRSTonline",
+   "data": "2026-12-29T16:47:16.000Z",
+   "score": 7,
+   "categorie": [
+    "Azionario USA",
+    "Azionario globale",
+    "Azionario Europa",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "wall street",
+    "europa",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari chiude in verde: Ftse Mib +0,36%, cosa ha detto il listino",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQakItUnFtZjRabWliTG9RbnZCcjFnQk5IbFhqRlQtSHhHMGdkNk5SNGhGTFVOaWM0QmJmUExGazB1MlEtSWM0YVVRc0FjUnpwODA5VzVYcWJKQTRoNjM5dkJObDhtSjl0OHJaYVNqR2lHRld5MmVrZUxfX2lycHFmT3lHR2dfaVVZRmJqZ2haNjdIRFdzcnc2MW94M0lQZ1FpZktBRG1LcFRjd3hMSkZENTY1WHV6ZUU?oc=5",
+   "fonte": "SoldiOnline.it",
+   "data": "2026-12-29T16:46:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Borsa: Milano chiude in lieve rialzo, Ftse Mib +0,36%",
+   "desc": "L'indice dei titoli principali di Piazza Affari a 51.582 punti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-milano-chiude-in-lieve-rialzo-ftse-mib-036_f3826523-4cd9-4a0e-980f-d3b4763df486.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-29T16:45:37.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
   {
    "titolo": "Piazza Affari in leggero rialzo in un'Europa cauta e con volumi sottili",
    "desc": "",
@@ -65,6 +275,20 @@
    "temi": [
     "piazza affari",
     "europa"
+   ]
+  },
+  {
+   "titolo": "Ultime sedute del 2026: su Piazza Affari, 3 titoli oltre +38% da comprare",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxON1Q2dkhJU0RYN2NXeGZYRjhBWDVhakVTcWhPMFRrZEhUSWdlS1Z5eTVQX1h0Y2NDZzlERDdTekJxTElPbGN4T1lyMFhqWW1qOERFMXpCTUlwdHhFQ3NTMTc1YVB5ZVd0amFjS2xnUDFTOUdaZ2FFOExMQkduNnU3dnBNc0IyQ0tWdFlfX2lBbHl2REt0VjhNbmJYeWFzb3FFQlVDMjRUTHVsRHEzdXQtY2pPUndqMEFZa1JlVVBQZkZpdE0?oc=5",
+   "fonte": "Investing.com",
+   "data": "2026-12-29T15:12:39.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
    ]
   },
   {
@@ -103,6 +327,20 @@
    ]
   },
   {
+   "titolo": "TGR Piazza Affari del 29/12/2026",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQeGcwc0VvOXV2WG9Ecnh6RHNDVWIyaUFQa3JkUXpxdWhVazZqNWYxSll1N1NZOW91Y25fOU9BRXRPX0RnaHhySTZ3UzRxdTlkUlFsSVU4cm01aXVncGN0aWVkM0tNQkt1NU95QVdOWTIwdV9wTEFuWnZsU0swM1pfQnAwemlIVDk5dU5xbW82YVhtQ1RTdmN3XzVyZXVxYjhteDdSTGxYdXZIQzZuamlRaTh5Y2MtTndiMjBEcm9nMW9UXzY1cTRRbFVTQk8zU2xQYmRLNXZ3?oc=5",
+   "fonte": "RaiNews",
+   "data": "2026-12-29T14:17:41.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
    "titolo": "Consob contro l'abusivismo finanziario, nel 2026 record oscuramenti siti",
    "desc": "Raddoppiati negli ultimi due anni. Interventi anche sulle cripto-attività",
    "link": "https://www.ansa.it/sito/notizie/economia/2026/12/29/consob-contro-labusivismo-finanziario-nel-2026-record-oscuramenti-siti_6684605b-c451-45e4-970e-242bab4eb0f7.html",
@@ -128,20 +366,6 @@
    "temi": [
     "spread",
     "europa"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5BOGlxVHJyRlVJdzJHb2J3eVlydzd2WncyQy1kRlJqaEFObEhVLUpOQzZfcjc5WDZzWm44bU9iUy14SVkwaFZhbXpPdlg3dEtONzJmRVh3alZDQTdRRGlPS3ZpckE2VzdxVHJpQi1jT090dEFpYm5MbjR1VQ?oc=5",
-   "fonte": "Quotidiano Nazionale",
-   "data": "2026-12-29T11:50:25.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
    ]
   },
   {
@@ -223,20 +447,6 @@
    ]
   },
   {
-   "titolo": "Ultime sedute del 2026: su Piazza Affari, 3 titoli oltre +38% da comprare",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxON1Q2dkhJU0RYN2NXeGZYRjhBWDVhakVTcWhPMFRrZEhUSWdlS1Z5eTVQX1h0Y2NDZzlERDdTekJxTElPbGN4T1lyMFhqWW1qOERFMXpCTUlwdHhFQ3NTMTc1YVB5ZVd0amFjS2xnUDFTOUdaZ2FFOExMQkduNnU3dnBNc0IyQ0tWdFlfX2lBbHl2REt0VjhNbmJYeWFzb3FFQlVDMjRUTHVsRHEzdXQtY2pPUndqMEFZa1JlVVBQZkZpdE0?oc=5",
-   "fonte": "Investing.com",
-   "data": "2026-12-29T10:32:00.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
    "titolo": "Occhi puntati sui verbali della Fed. Borse chiuse a Capodanno",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVTR5N3RCaXpJQm0xZVIyU3E1TjdiRFQwY0xvYXVQRjZsX0hGNzJ3UWZMM1RqM1NGM015ZXVXNUZvVWNNcXFGdE1tRlhlRFpBVjQxZUZfVzNGOWM1bWJaWWJpMU05Z09Jd3o0TzlTMG45RE1qdDdzYVh6VDZjQm5GQmltWk4xeU5VeFRFS2I3eUJTWW1lQWRJbWFPSUVmWnVDOGdDckxITlZ2VEJk?oc=5",
@@ -282,20 +492,6 @@
    ]
   },
   {
-   "titolo": "Illycaffè verso Piazza Affari? Possibile quotazione nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQc0RPNTU2ZDBFLUlKTlRvWEZOSmZjZUE4dTFUVms0alBKRmlrZ2pHcHpRY0d4WEF2NFoxU2JUMnRwUWtFTlFYSEk1M1UwR0JPN21jVm9UM3ZxWWdLWklwbzhScDlwXzVxQlpDcmtCTzBaQkdlcGpyQUdMSy1IM1VLWFZYUjhnMVRydldwbmV5MWNlc2s?oc=5",
-   "fonte": "Alimentando",
-   "data": "2026-12-29T09:33:51.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
    "titolo": "Borsa 29 dicembre: Europa con gli occhi su Cuba e chip ma resiste. Milano sale con difesa e tech, focus sulle banche",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNSS1PY0tBNXE2SmdyWnpEdktwLVBIUEpFOXpBb01JbGVoUGYzQWpmZUVHcVJjdXJaMm9jcDJEcFBJNEhYQzZmbXg4MGdiWjVRSWtWYU5MVEpNZXg0MDZIZW5maWlYZEh4SjI3TUFadGVlVXJGRS1OVWV0Z1p1LUthSXI1R0tQYlpJLWdKZFdYckJjOUdfdTN4LUowRDJ0SzZiMjN2NTJwWmtHdjdqR0RqR0VhU1MxSzYyOUhSbjIxaWpLdk45YmxWOHdhckdUVE45UU5xXy0yN3Q0UEU?oc=5",
@@ -328,31 +524,21 @@
    ]
   },
   {
-   "titolo": "Borsa: Milano apre in rialzo, +0,2%",
-   "desc": "Indice Ftse Mib a 51.499 punti",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-milano-apre-in-rialzo-02_a77aa927-9dc5-43d1-88b4-d370dbf70a27.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-29T08:54:02.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Borse oggi | FTSE MIB | Difesa in testa, Piazza Affari guarda oltre Cuba",
+   "titolo": "Banche centrali, Natixis: nel 2027 Fed e Bce verso una pausa sui tassi",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbzctOUh2c2FOR1dyTlZRVmhjX0o3S3pZX1QwN3hUUnRGQjdtLUNYalUzR1lYN3VvamVpOFU1MW5COV9RVlV0Q2dqNjlkdi1lamMydm53a0tkMkRoNnpkejU0LUliZnFXcUowam9fNnF0WURRWUZNVUFSMUdjSWhwQnBrV0dlUTNhTVlOR0JlMlUwVnFPaHlraElsVjBUckZNWHBlamQyR2VfckpIX0JEeGplQ0tuZjFjMUJqdWFTS1l0STA?oc=5",
-   "fonte": "Investing.com",
-   "data": "2026-12-29T08:49:00.000Z",
-   "score": 3,
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQ3BNR3owQkZ4NUU0U01CaE9LVENHajFaN0xycVNVVFBiMHN6eEo2MVVYaFJxQmhUNEFhRTNvTzdFSkItWVRkbjdwOHAxWUxCYVFJM1NJSHFXS3MzMVRseEhaRDkya3MxSnpuQlZ1amlaNjdyLU91c2lVWFpuRVZPLVVaQVhYVmxOamllTWhTdkpfQXhOTnVFaHB4R1M4OUgzNWpEOW9VN25GMzNmRFdiM01vX0kwU0U?oc=5",
+   "fonte": "Financialounge.com",
+   "data": "2026-12-29T08:55:00.000Z",
+   "score": 9,
    "categorie": [
-    "Azionario Italia"
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate",
+    "Azionario USA"
    ],
    "temi": [
-    "piazza affari"
+    "bce",
+    "fed"
    ]
   },
   {
@@ -372,73 +558,19 @@
    ]
   },
   {
-   "titolo": "Piazza Affari: balza in avanti Fincantieri",
+   "titolo": "Modesti guadagni in Europa, si smorzano i timori su Cuba e chip",
    "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNS0xHMmVqM19DZ0FsakJRQnlfSkZKbGN1ZWdJQ241cE9Vdk83TS0tbmxQVkZxYWpZVVlCd3hkRVZTUUpiMWo2Yk80QjlEZ25IYmJTMWNWMUQ3NFNsQkd6YjVWNGxkcUxtWE12ZXIxcy0xT1BqSVUzNzM1YUhnQkJENXE3bGQzZE9VcVFMV0FSWF9uWDBlZ3AtcmlsU3BkQ29QWlh3?oc=5",
-   "fonte": "Teleborsa",
-   "data": "2026-12-29T08:35:15.000Z",
-   "score": 3,
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNT2dQdC0zY3ZiakJWd0x4Ni04M1JLYnQ5SmRwTy1DLTQxSnpfbE5LT3VMUGRDWlVtUk4xSmNzaUY4NzB6LVBYb2RPdXkxOXA3a0hFVHJHb2pxMmMtRVdCWGVHcmxvaFRmMTJ6Vk9mVWJhQVhMcFdGdUVZbk9PSk1KVmJLcnV4N2ttNEt1cGtRLTlWcW1yeDFmdzVESEtlcVdjQ2J2Z3l6dkJBY05sbURub0VITkFtZ3doeVZiOTVqWGFsc2pDdHpTUm9HUFRYcTJ6ekVfLW91bzJ0YVZYWlhlaA?oc=5",
+   "fonte": "Borsa Italiana",
+   "data": "2026-12-29T08:17:00.000Z",
+   "score": 4,
    "categorie": [
-    "Azionario Italia"
+    "Azionario Europa",
+    "Azionario settoriale / tech"
    ],
    "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari: scambi in positivo per WIIT",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOalNXdldTbEZTb3lfdlliS2F5cHEwck8ydU5sZmd0X3g2YTU5dURROXF4bUppUTkzRi12LTBKZ3VmVXBGTlJ4REFCRHMyUGtJTkpraVpmX3ZjYmtpR3pWaXJrZ3lnZkFxSzZLRHBqTEUza1J1WlBEUHRKeEZCUDFRdlhhQUx1dExjUHpaWHVzQ2dOTWFjZWx4MVkyNmFvbkdR?oc=5",
-   "fonte": "Teleborsa",
-   "data": "2026-12-29T08:35:10.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari: scambi al rialzo per Ferretti",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbENZS2NTaDhjRlA4Y1NWd0IyaGY0bEpvek5VYnV3VXdtM3NUWTJSM2tzRXJkb1JlQ0JaYXYydWd4UUNIUS1idWtDWXIza2NMSGROZVVCbDhJRXZnNDRYS2p1eTJ4VVhpeHVfbzY3SmloekVUUEllMnlLcm9ZbDJkUGIzRFd2LTY4RU5vM0Y5eUpWNzRkREl2Wjg2MDhzVm1Ta2Vr?oc=5",
-   "fonte": "Teleborsa",
-   "data": "2026-12-29T08:35:10.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari: andamento sostenuto per Moltiply Group",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNkRfbTdKNjhrWWdvRHgwb1dFREhyLUMtNDdHSWZyeFNwaFE1M25ESVltYlBBdGxfNUFaQWdYY0FNY19HdTZHeU5qM1A1SUJaU0ZOM2VMVERJbWU2OWs5Q0NOOTJteVVkTE1QVzZ1OXFtWTRPdlBtaHpDQkduUXhNUGRiTGFubVhRcXRWQ1ppTk9GSExlaE1CSWd1Nk5MMjlMeWNyMldtUW1IOHhEdGhn?oc=5",
-   "fonte": "Teleborsa",
-   "data": "2026-12-29T08:35:09.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari consolida i 51mila punti e punta al settimo rialzo consecutivo",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNa2pTYk4zNHd3YWlyeHdralFLN3Q1Xy1FdmRGUjFPLUVyZjBFVzhkdm5DR0pYY1hpQlRTMWRfY1dpeU5VQWhESWtUMWRkTklsU1E0dzh4NHZTTWF6dDhPbmFNVEhnWFdLanFacXF4V256S2RJSjhBQzhOWVhkYW11X0hnMktmc1FMN08tWWk5Ykl1d25YbEswVU5Wb0pmbnBIa25Wanl3d3JKYmJ2bGozSVZpYy1MbXA0WU1YbjZOQTBYUQ?oc=5",
-   "fonte": "Financialounge.com",
-   "data": "2026-12-29T08:31:00.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
+    "europa",
+    "nvidia"
    ]
   },
   {
@@ -470,20 +602,6 @@
    ]
   },
   {
-   "titolo": "Titoli sotto la lente a Piazza Affari: UniCredit, TIM, petroliferi",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWFIzRHhocExHeWQwTW1BZUVGemxoUDlEenY2TlpjSUhDT0UwcDlOdFdTS1ZwbjNKbzFSN181VHlja1d4bFQtRkxIOVQ2Tmo2OVg2UDhJaXRJY291ZnlrRDhlM1F0LUdfMHdMMkRITzNZUVowYzd6MmdyQUNycWhEM01QSDYzRU40S29kTGM0VlJnQy1HbVBnLWtVb0pUbTJpY25rNmdfbDh3Sk1pY3FBalBR?oc=5",
-   "fonte": "Websim",
-   "data": "2026-12-29T07:34:48.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
    "titolo": "Calendario riunioni Fed 2027: nuove date, proiezioni e scenari sui tassi",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNjFETHZ0TzRGT1BoODdvODhZUElIb2xVUFd6TVNuZG8tdWFkX2dyZGw5VTlhQy1XQW95a3RIVmdqcGxCRWtEMlp0ZDVPcnVUcHhJQmxCWHJ1TzB2TUczUTZLMXpvdkx2b3Zjb2w1dENRT3ltNVQ4RzdISDFYbnk3T09XMTR6elpJSEoyVjVBN3lqRnEt?oc=5",
@@ -499,14 +617,16 @@
    ]
   },
   {
-   "titolo": "Borse fiacche verso fine anno, a Milano bene i petroliferi",
-   "desc": "Si guarda alle tensioni Usa-Cuba e all'entrata in vigore della legge Usa che dall’1 gennaio vieterà l’export di chip avanzati alla Cina. Frena il petrolio, l'euro resta sotto 1,07 dollari. Lo spread sale a 107 punti",
+   "titolo": "Borse, verso finale d’anno senza scosse. Wall Street ancora debole, Milano (+0,4%) si difende con oil e banche",
+   "desc": "I mercati non temono una escalation della crisi Usa-Cuba. Si guarda poi all'entrata in vigore della legge americana che dall’1 gennaio vieterà l’export di chip avanzati alla Cina. Frena il petrolio, l'euro resta sotto 1,07 dollari. Lo spread sale a 107 punti",
    "link": "https://www.ilsole24ore.com/art/positive-borse-asiatiche-legate-semiconduttori-seul-19percento-e-taiwan-24percento-AJqi6YzC",
    "fonte": "Il Sole 24 Ore Finanza",
    "data": "2026-12-29T06:37:00.000Z",
-   "score": 10,
+   "score": 13,
    "categorie": [
     "Obbligazionario governativo",
+    "Azionario USA",
+    "Azionario globale",
     "Materie prime / Oro",
     "Azionario settoriale / tech",
     "Azionario emergenti",
@@ -514,23 +634,10 @@
    ],
    "temi": [
     "spread",
+    "wall street",
     "oro",
     "nvidia",
     "cina"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari punta al ritorno delle grandi Ipo nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORzVlbTZESUFzbGp5SHV5M1ZHZ2p3NXhGY0tXMGVtSHRtSWI2bnFSc3RldzlmeWo0OG1INGFNMV9NMFdfNEtOYUZpZTlkT01hWkVSODJvMkVPS3l0MWtwcDhBdnU5bl9yeHNLd1dMSUhvVm1OWjM4OWU3dFlCTW5abmV1dmJqZXBMNzN5Nk5zTG1fNTNpZUdRaGZQcDBLSHhnV19aUktFNGRpZnlsRVhYYg?oc=5",
-   "fonte": "MarketScreener Italia",
-   "data": "2026-12-29T05:38:18.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
    ]
   },
   {
@@ -552,20 +659,6 @@
    ]
   },
   {
-   "titolo": "Haiki+, slitta il delisting da Piazza Affari. Assemblea rinviata a febbraio",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9PSXJicmNuZU5ub3B1d2UzUVdXLWc0TDh0VzhEUkYxVHJUT0tOQmdmU0Q3NzVZN1dxSkxj?oc=5",
-   "fonte": "Howl.Link",
-   "data": "2026-12-29T05:14:00.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
    "titolo": "Federal Reserve (FED): cos’è e come funziona",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1iX1ZIUWhEZFRSbFhkREl5UkZJRk9saDFNajY2THdVSVRyWk9vVkxMMnJlcWhvZHZMYVVzM19UUWlWZXpHV3dKWlJTQ1l4dk5YcWdyazFaY2tNYUZicGk1R1I4by1aQQ?oc=5",
@@ -578,83 +671,6 @@
    ],
    "temi": [
     "fed"
-   ]
-  },
-  {
-   "titolo": "Spread a 105,8 e Btp al 4,31%: le bombe su Cuba non scuotono l’Italia",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5yX2l2YWktU2pqY2hGaFJ4SjJZWjNtZHpiZEN0N0Fpb2d0c3J3QXE0UFhzZFZxTkNIM3RLVWdJMzVvQ2wyTGJBSFI1dF91TDBEbE5CNndLdU9SbVJzMXQ3aUV4Ti01Smw0R21XTg?oc=5",
-   "fonte": "Il Politico Web",
-   "data": "2026-12-28T19:52:00.000Z",
-   "score": 4,
-   "categorie": [
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "spread"
-   ]
-  },
-  {
-   "titolo": "Le decisioni sui tassi della Fed e il loro impatto su Bitcoin e crypto",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpTW1VMUpFeW53NDJpNlVaUEpjWThuOUlpSmJ6b3NSRlFEQlFJX2QwUDNfRFpJam1GemVQU24wSDVmRFlFZFBuNkFVN09kb2VqbVh2R0IybmFPQjdYdWVvRXpMc1JiZUdISFc5NzI2ZzY?oc=5",
-   "fonte": "FinanceFeeds",
-   "data": "2026-12-28T17:20:29.000Z",
-   "score": 4,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Lo spread tra Btp e Bund chiude stabile a 105,8 punti base",
-   "desc": "Il rendimento del decennale italiano in calo al 4,31 per cento",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/lo-spread-tra-btp-e-bund-chiude-stabile-a-1058-punti-base_efac50a6-0fe8-478a-801a-885819d58750.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-28T17:09:30.000Z",
-   "score": 4,
-   "categorie": [
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "spread"
-   ]
-  },
-  {
-   "titolo": "Mef, inflazione principale fattore di rischio, caro energia può frenare consumi",
-   "desc": "Trascinamento del 2026 migliora le prospettive 2027 ma resta incertezza",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/mef-inflazione-principale-fattore-di-rischio-caro-energia-puo-frenare-consumi_d2622d33-5b1d-404b-b59b-2759485da002.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-28T16:55:53.000Z",
-   "score": 5,
-   "categorie": [
-    "Obbligazionario governativo",
-    "Liquidità / Monetario",
-    "Azionario emergenti",
-    "Obbligazionario emergenti"
-   ],
-   "temi": [
-    "inflazione",
-    "cina"
-   ]
-  },
-  {
-   "titolo": "Borsa: Milano chiude a +0,40% con Leonardo in testa",
-   "desc": "Ftse Mib a 51.396 punti. Bene anche Amplifon, Technoprobe",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-milano-chiude-a-040-con-leonardo-in-testa_84ff878a-1004-4493-be7c-759dfb1dfbdb.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-28T16:53:15.000Z",
-   "score": 5,
-   "categorie": [
-    "Azionario Italia",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "piazza affari",
-    "nvidia"
    ]
   }
  ]
