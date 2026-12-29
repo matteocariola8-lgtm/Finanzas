@@ -1,56 +1,91 @@
 {
- "aggiornato": "2026-12-29T14:54:31.754Z",
+ "aggiornato": "2026-12-29T15:25:47.813Z",
  "indici": [
   {
    "nome": "FTSE MIB",
-   "valore": 51468.56,
-   "var": 0.139229916142961,
-   "data": "2026-12-29T14:39:26.000Z"
+   "valore": 51521.69,
+   "var": 0.2426017082709153,
+   "data": "2026-12-29T15:10:43.000Z"
   },
   {
    "nome": "Euro Stoxx 50",
-   "valore": 6292.69,
-   "var": 0.03258592506801423,
-   "data": "2026-12-29T14:39:30.000Z"
+   "valore": 6296.09,
+   "var": 0.08663447857141036,
+   "data": "2026-12-29T15:10:30.000Z"
   },
   {
    "nome": "DAX",
-   "valore": 26470.75,
-   "var": 0.061123336024413895,
-   "data": "2026-12-29T14:39:30.000Z"
+   "valore": 26513.35,
+   "var": 0.22215405310324599,
+   "data": "2026-12-29T15:10:43.000Z"
   },
   {
    "nome": "S&P 500",
-   "valore": 7408.23,
-   "var": -0.14476692226451585,
-   "data": "2026-12-29T14:54:26.000Z"
+   "valore": 7401.84,
+   "var": -0.2308974742812151,
+   "data": "2026-12-29T15:25:45.000Z"
   },
   {
    "nome": "Nasdaq 100",
-   "valore": 27862.73,
-   "var": -0.22167118228608118,
-   "data": "2026-12-29T14:54:29.000Z"
+   "valore": 27896.004,
+   "var": -0.10251472801613931,
+   "data": "2026-12-29T15:25:43.000Z"
   },
   {
    "nome": "Oro",
-   "valore": 3590.6,
-   "var": -0.34692618349351917,
-   "data": "2026-12-29T14:44:29.000Z"
+   "valore": 3587.5,
+   "var": -0.43296320483567957,
+   "data": "2026-12-29T15:15:44.000Z"
   },
   {
    "nome": "EUR/USD",
-   "valore": 1.0675,
-   "var": -0.21864221149326843,
-   "data": "2026-12-29T14:53:41.000Z"
+   "valore": 1.0676,
+   "var": -0.20929501170041434,
+   "data": "2026-12-29T15:25:42.000Z"
   },
   {
    "nome": "Brent",
-   "valore": 88.25,
-   "var": -2.107600103959491,
-   "data": "2026-12-29T14:44:21.000Z"
+   "valore": 88.39,
+   "var": -1.952303378911947,
+   "data": "2026-12-29T15:15:31.000Z"
   }
  ],
  "notizie": [
+  {
+   "titolo": "Piazza Affari in leggero rialzo in un'Europa cauta e con volumi sottili",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVzJfZlI3eFBMTWlRNTdpSzFhamg0UXE4bnFZa015RTB5bFctV3k5NnZuUG51VWMxSXJVYjZSVnNfanJhV0c5cXJ1MUNfeF9Gb2djVUVVTFM5b2dCdDE1cF96ejRBZGdLS1BJaFU3SXJFcHRaUGdTd0E2aThjZ3ZocnZiUUdYYWhlZnUyWDRXZk5zMDJOYWZmQm5wTkpHeWVCWlAzUC1WYzVnVEtXZ0VCOVpnUVBYOUZJdTdGbmNB?oc=5",
+   "fonte": "la Repubblica",
+   "data": "2026-12-29T15:13:00.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario Italia",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "piazza affari",
+    "europa"
+   ]
+  },
+  {
+   "titolo": "Borsa: Milano piatta con l'Europa dopo l'avvio di Wall street",
+   "desc": "Attesa per la pubblicazione di domani dei verbali della Federal Reserve",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-milano-piatta-con-leuropa-dopo-lavvio-di-wall-street_2456ebcd-781f-465a-bd2d-18e9dba8c479.html",
+   "fonte": "ANSA Economia",
+   "data": "2026-12-29T14:59:13.000Z",
+   "score": 9,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario globale",
+    "Azionario Europa"
+   ],
+   "temi": [
+    "fed",
+    "wall street",
+    "europa"
+   ]
+  },
   {
    "titolo": "Giorgetti scherza al bancomat del Senato, 'meglio tenere del contante'",
    "desc": "'Ho seguito i consigli di Lagarde, poi dopo Cuba...'",
@@ -170,20 +205,6 @@
    ]
   },
   {
-   "titolo": "Borsa di Milano, cala il rialzo a fine mattinata: pesano Tim ed Enel",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWXctYTZGVl9ncEJXZTdzaUF3QjMzRFhxMVUxS0Q5dFkzb19lNy1YdDlnODBpRWtmbExqZi16REtsZkdDNzNJZUJreDZsZHZqc2E0TWFZdjJGN3pjODNLSjd6aXJ2cTBjVDRIamc1ckZObXFvU09oRkY2ZjRDdEw5RUVPY1JxSS1HRGJMQkFEZ1ZuUzRwa1NlVFl2NTl1aGhGZEhQbXVxYll5T2ZJN0pCY3FUQTFuNFRmMDBMeDlLUGpPRmFB0gHKAUFVX3lxTFBzTnRURzYwWk11VlhVaUU0QUlfQWpaZEpnWU0xRXBRUmZlUi05aEtpeWdPcHA4OENTQ3R4XzRlVmZlSmFWM2tBV3VPemlCbjJubmdHSnJiZU85TlVsMEsweUstaUNubVRUSUd6TVpOZm9aM0ZGTnVaaVBSNFRQdThrM1M5RjFyMEsxSFlHaVBiR21XbkRmR21LdHZSS2V0ZzVQNGwzbzRLdDhGS0ltbXVmYW1MM29YcVJzVDhSb0VmandNY0ZmQW12YUE?oc=5",
-   "fonte": "Blasting News",
-   "data": "2026-12-29T11:11:51.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
    "titolo": "Taglio dei tassi Fed nel 2027: i tre segnali che potrebbero imporlo",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQOWFETEFlTlNwbkN2YjJOaXVjT2JTX2diTFFEQWNxYm5LTEQ0OU1pUldlVGRYWFFIZUhxSWFSNllmSjFVMDVCS3Jza3Q1VDJHdUNweU95VmF3VkNZQ3R1Y3hLMzd2U3hpRmN4eEU0SkJWTjdpYk1ScVNfelY2bnl3U2RLQ1I5U2UzVmpXQUd3UXhqRmcyU0E?oc=5",
@@ -272,6 +293,38 @@
    ],
    "temi": [
     "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Borsa 29 dicembre: Europa con gli occhi su Cuba e chip ma resiste. Milano sale con difesa e tech, focus sulle banche",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNSS1PY0tBNXE2SmdyWnpEdktwLVBIUEpFOXpBb01JbGVoUGYzQWpmZUVHcVJjdXJaMm9jcDJEcFBJNEhYQzZmbXg4MGdiWjVRSWtWYU5MVEpNZXg0MDZIZW5maWlYZEh4SjI3TUFadGVlVXJGRS1OVWV0Z1p1LUthSXI1R0tQYlpJLWdKZFdYckJjOUdfdTN4LUowRDJ0SzZiMjN2NTJwWmtHdjdqR0RqR0VhU1MxSzYyOUhSbjIxaWpLdk45YmxWOHdhckdUVE45UU5xXy0yN3Q0UEU?oc=5",
+   "fonte": "FIRSTonline",
+   "data": "2026-12-29T09:22:54.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario Europa",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "europa",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari in rialzo dello zero virgola quattro per cento con Technoprobe",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRklnN1JfU2xzZXpOUmNzUVQ2dFFwdGNvWmZMOHUxVnRwVU5sQVhfdGtJQTJXZk9qSmUxUmwyX2hobFA1VEp5aHRKeWlBOEVzQW9RVGw2ZC0zb0dEcEdsRlVSeVYzaGVhSTZCRnF5UHJNVVpXU3pKajlhS2FaX2N0bDZVM09aQlRYcTNWb1VxWlQ1bm1sU3lucmVqb1RzdXFydFFjVzdLTHQ0S2Z0MEFzcllDWU5uNHNEaE40NDBOZmlSM25qUzZ4a0VBdnltU19HMEHSAdcBQVVfeXFMT0gxY1dpN0tPaWlLR0NjR0UtTUwwX2hPNjRiUExHOWFrTVFLcHhnWkE4RXA1UmtwMEJMRTNZR202dWt2dmQ3RjNybmxjX2FJWVZMYUgteUMzY2pzLUNtVlJnWXAxYmR2a2dqN3NIQ2tQQjNza3VpaWpnamp3Q2RyUHktRXdSRmdsUEdKaENYeTR5MzJEMUVfYnQ4YUpCXzRacUtwdHNlZVZOeWdKTXB0dWdFaTBYMEVna21VMW5SWmdlb3prWnhVRFlWRXpKZnNCVjREN09aQmc?oc=5",
+   "fonte": "Blasting News",
+   "data": "2026-12-29T09:11:05.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario Italia",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "piazza affari",
+    "nvidia"
    ]
   },
   {
@@ -528,36 +581,6 @@
    ]
   },
   {
-   "titolo": "Inflazione Usa persistente, tassi in rialzo",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdm9BNU14bEVBaXY0VlRSWHVNSDhCNFB5ZGJxank3cTZTVm1WTDNxdGdEa213eHlQRHFrbFFxdEJ2eFRYbVFsZmJWVjcyYUFoUnRtVGdNVUh2R0pOeC1JYkMtdThYZERUNGN6cmtGLVNfak95SG9iTW1Kd1hmdUxlYlN6MDcyQV95LXI0S3d6MHFIRU1WM19n?oc=5",
-   "fonte": "Eutekne.info",
-   "data": "2026-12-28T23:00:36.000Z",
-   "score": 3,
-   "categorie": [
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Borse, Wall Street chiude in calo dopo l’attacco Usa a Cuba. Europee si difendono: Milano +0,4%",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSnNPa24zQnZGWllYVEExQUVhV09ibzB1N3J4QzFDall1R2xCUmdwUHpfQnhRU1BwTy1ieUJ5dzNpVHZGNXBMRXhYdTB4WE5IdmZQLWtsWGl3cVdyemFkWDNSSHoxWFdmLTVxVFhHbGFFNVAwdE1nbkstai1DdFJXbE1zamJEYVZS?oc=5",
-   "fonte": "Il Sole 24 ORE",
-   "data": "2026-12-28T20:22:35.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario USA",
-    "Azionario globale"
-   ],
-   "temi": [
-    "wall street"
-   ]
-  },
-  {
    "titolo": "Spread a 105,8 e Btp al 4,31%: le bombe su Cuba non scuotono l’Italia",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5yX2l2YWktU2pqY2hGaFJ4SjJZWjNtZHpiZEN0N0Fpb2d0c3J3QXE0UFhzZFZxTkNIM3RLVWdJMzVvQ2wyTGJBSFI1dF91TDBEbE5CNndLdU9SbVJzMXQ3aUV4Ti01Smw0R21XTg?oc=5",
@@ -632,22 +655,6 @@
    "temi": [
     "piazza affari",
     "nvidia"
-   ]
-  },
-  {
-   "titolo": "Borsa: l'Europa prosegue cauta, cala il petrolio",
-   "desc": "L'euro è debole sul dollaro, sale il prezzo del gas",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-leuropa-prosegue-cauta-cala-il-petrolio_5d4d5b55-fccf-4f26-9dd8-dc7501983539.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-28T14:59:30.000Z",
-   "score": 4,
-   "categorie": [
-    "Azionario Europa",
-    "Materie prime / Oro"
-   ],
-   "temi": [
-    "europa",
-    "oro"
    ]
   }
  ]
