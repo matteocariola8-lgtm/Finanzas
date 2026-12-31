@@ -269,7 +269,7 @@ const byId=id=>DB.clienti.find(c=>c.id===id);
 function plusDays(n,h=10){const d=new Date();d.setDate(d.getDate()+n);d.setHours(h,0,0,0);return iso(d).slice(0,16)}
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiato')).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copiato')})}
 function download(name,data,type){const b=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
-function cfg(){DB.cfg=DB.cfg||{};const C=DB.cfg;if(C.objRaccolta==null)C.objRaccolta=2000000;if(C.objApt==null)C.objApt=22;if(C.objCall==null)C.objCall=40;if(C.soglia==null)C.soglia=5;if(C.firma==null)C.firma='Matteo Cariola';if(C.objMeseMin==null)C.objMeseMin=75000;if(C.objMese==null)C.objMese=300000;if(C.revMesi==null)C.revMesi=6;return C}
+function cfg(){DB.cfg=DB.cfg||{};const C=DB.cfg;if(C.objRaccolta==null)C.objRaccolta=2000000;if(C.objApt==null)C.objApt=22;if(C.objCall==null)C.objCall=40;if(C.soglia==null)C.soglia=5;if(C.firma==null)C.firma='Matteo Cariola';if(C.objMeseMin==null)C.objMeseMin=75000;if(C.objMese==null)C.objMese=300000;if(C.revMesi==null)C.revMesi=6;if(C.obi27Lo==null)C.obi27Lo=6000000;if(C.obi27Hi==null)C.obi27Hi=7000000;if(C.objClienti==null)C.objClienti=190;return C}
 
 /* ---------- ricerca: nome, cognome (qualsiasi ordine), cellulare (anche parziale, con o senza +39), email, CIF, ISIN ---------- */
 function match(c,q){
@@ -454,6 +454,7 @@ function viewOggi(){
      <div class="row" style="margin-top:8px"><span class="mut grow">Trimestre Q${G.Q.q} (mese ${G.meseQ}/3)</span><b class="${G.qt>=G.minQ?'pos':''}">${SE(G.qt)||'0 €'}</b></div><div class="bar" style="margin-top:4px"><div style="width:${Math.min(100,G.qt/G.minQ*100)}%;background:${G.qt>=G.minQ?'var(--ok)':'var(--flag)'}"></div></div>
      <div class="mut" style="margin-top:4px">${G.qt>=G.minQ?'Soglia minima del trimestre raggiunta ✓':'Mancano '+(PRIV?'•••':eur(G.mancaMinQ))+' alla soglia minima del trimestre'}</div>
      <div class="row" style="margin-top:8px"><span class="mut grow">Appuntamenti settimana · raccolta ${t.slice(0,4)} ${SE(yr)||'0 €'}</span><b>${as}/${C.objApt}</b></div></div></div>
+   ${(()=>{const G=obi27();return `<div class="card goal" id="obiG"><div class="grow"><b class="disp" style="font-size:17px">Obiettivi 2027</b><div class="row" style="margin-top:6px"><span class="mut grow">Raccolta</span><b>${SE(G.racc)||'0 €'}</b></div><div class="row"><span class="mut grow">Clienti</span><b>${G.cli}/${G.C.objClienti}</b></div><div class="row"><span class="mut grow">Appuntamenti social oggi · di fila</span><b>${G.oggi} · ${G.streak}</b></div></div></div>`})()}
    ${cmp.length?`<div class="alert r" data-go="cmp">${IC.clessidra}<span class="grow"><b>${cmp.length}</b> ${cmp.length===1?'scadenza documenti/MiFID':'scadenze documenti, MiFID e revisioni'} entro 30 giorni</span></div>`:''}
    ${rib.length?`<div class="alert" data-go="pf">${IC.bilancia}<span class="grow"><b>${rib.length}</b> ${rib.length===1?'portafoglio da ribilanciare':'portafogli da ribilanciare'}</span></div>`:''}
    ${nt.length?`<div class="alert r" data-go="nt">${IC.news}<span class="grow"><b>${nt.length}</b> ${nt.length===1?'notizia tocca':'notizie toccano'} i tuoi clienti</span></div>`:''}
@@ -470,6 +471,7 @@ function viewOggi(){
   $('#sess')?.addEventListener('click',()=>sessione(0));$('#apri')?.addEventListener('click',()=>openCliente(nx.id));$('#nuovo')?.addEventListener('click',()=>editCliente(null));
   document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{if(e.dataset.go==='cmp'){complianceSheet();return}VIEW='portafogli';PF_TAB=e.dataset.go==='pf'?'ribilanciare':'notizie';render()});
   bindAtt($('#main'),viewOggi);$('#natt').onclick=()=>nuovaAttivita(null,viewOggi);$('#gomk')?.addEventListener('click',()=>{VIEW='mercati';render()});
+  if($('#obiG'))$('#obiG').onclick=()=>{VIEW='andamento';AND_TAB='obi';render()};
   $('#ingG').onclick=()=>{VIEW='andamento';AND_TAB='ing';render()};
   $('#main').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const l=b.nextElementSibling;l.hidden=!l.hidden});$('#main').querySelectorAll('[data-reg]').forEach(b=>b.style.display='none');
 }
@@ -930,8 +932,33 @@ function lineChart(data,base,goal){const W=340,H=170,pad=26;const all=[...data.m
 const kfmt=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?Math.round(v/1e3)+'k':Math.round(v);
 function mesiUltimi(n){const out=[];const d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(iso(x).slice(0,7))}return out}
 const ML=['G','F','M','A','M','G','L','A','S','O','N','D'];
+
+/* ---------- Obiettivi 2027: raccolta 6/7 mln, 190 clienti, appuntamenti quotidiani dai social ---------- */
+function obi27(){const C=cfg(),t=today(),y=t.slice(0,4),y27='2027';
+  const racc=movTot('raccolta',y27+'-01-01',y27+'-12-31'),cli=DB.clienti.filter(c=>c.stato==='cliente').length;
+  const soc=DB.clienti.filter(c=>c.fonte==='Social');
+  const adate=c=>(c.appuntamento||'').slice(0,10);
+  const aps=soc.filter(c=>adate(c)).map(adate);
+  const set=new Set(aps);const mesi=ML.map((_,i)=>({l:ML[i],v:aps.filter(d=>d.slice(0,7)===y27+'-'+String(i+1).padStart(2,'0')).length}));
+  let streak=0;const d=new Date();if(!set.has(iso(d).slice(0,10)))d.setDate(d.getDate()-1);while(set.has(iso(d).slice(0,10))){streak++;d.setDate(d.getDate()-1)}
+  const m=t>=y27+'-01-01'?+t.slice(5,7):0,restanti=t.slice(0,4)<y27?12:(t.slice(0,4)===y27?12-m+1:1);
+  return {C,t,racc,cli,soc:soc.length,oggi:aps.filter(x=>x===t).length,sett:aps.filter(x=>x>=lunedi()&&x<=t).length,anno:aps.filter(x=>x.slice(0,4)===y27).length,streak,mesi,
+    mediaRacc:Math.max(0,(C.obi27Lo-racc)/restanti),mediaCli:Math.max(0,(C.objClienti-cli)/restanti),restanti}}
+function viewObi27(box){const G=obi27(),C=G.C;
+  const pc=(v,o)=>Math.min(100,v/o*100);
+  box.innerHTML=`<div class="card"><b class="disp">Raccolta 2027</b><div class="kpi"><div class="big">${SE(G.racc)||'0 €'}</div><div class="mut">obiettivo ${PRIV?'•••':eur(C.obi27Lo)} – ${PRIV?'•••':eur(C.obi27Hi)}</div></div>
+    <div class="bar" style="margin-top:8px"><div style="width:${pc(G.racc,C.obi27Hi)}%"></div></div>
+    <div class="mut" style="margin-top:4px">${(G.racc/C.obi27Lo*100).toFixed(1)}% di ${PRIV?'•••':eur(C.obi27Lo)} · ${(G.racc/C.obi27Hi*100).toFixed(1)}% di ${PRIV?'•••':eur(C.obi27Hi)}</div>
+    <div class="mut">Per il minimo servono in media ${SE(Math.round(G.mediaRacc))} al mese (calcolo, ${G.restanti} mesi).</div></div>
+   <div class="card"><b class="disp">Clienti</b><div class="kpi"><div class="big">${G.cli}/${C.objClienti}</div><div class="mut">clienti in anagrafica (stato “Cliente”)</div></div>
+    <div class="bar" style="margin-top:8px"><div style="width:${pc(G.cli,C.objClienti)}%"></div></div>
+    <div class="mut" style="margin-top:4px">Servono circa ${Math.ceil(G.mediaCli)} nuovi clienti al mese (calcolo).</div></div>
+   <div class="card"><b class="disp">Appuntamenti dai social</b><div class="kpi"><div class="big">${G.oggi}</div><div class="mut">oggi · ${G.sett} questa settimana · ${G.anno} nel 2027</div></div>
+    <div class="row" style="margin-top:8px"><span class="mut grow">Giorni di fila con almeno un appuntamento</span><b>${G.streak}</b></div>
+    ${barChart(G.mesi,'#e0a526')}
+    <div class="mut">Conta i clienti con fonte “Social” e un appuntamento fissato nella scheda. ${G.soc?G.soc+' contatti con fonte Social.':'Per ora nessun contatto con fonte Social: impostala nella scheda quando arriva da un profilo.'}</div></div>`}
 function viewAndamento(){
-  $('#main').innerHTML=`<div class="seg">${[['ing','Obiettivo ING'],['raccolta','Raccolta'],['fatturato','Fatturato'],['chiamate','Chiamate'],['pipeline','Pipeline']].map(t=>`<button data-t="${t[0]}" class="${AND_TAB===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="anc"></div>`;
+  $('#main').innerHTML=`<div class="seg">${[['ing','Obiettivo ING'],['raccolta','Raccolta'],['fatturato','Fatturato'],['chiamate','Chiamate'],['pipeline','Pipeline'],['obi','2027']].map(t=>`<button data-t="${t[0]}" class="${AND_TAB===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="anc"></div>`;
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{AND_TAB=b.dataset.t;viewAndamento()});
   const box=$('#anc'),C=cfg(),t=today(),y=t.slice(0,4);
   if(AND_TAB==='ing'){
@@ -958,6 +985,8 @@ function viewAndamento(){
      <button class="btn" id="am" style="width:100%">+ Registra ${tipo==='raccolta'?'raccolta':'fatturato / commissioni'}</button>
      <h3>Ultimi movimenti</h3><div class="card" style="padding:6px 8px">${lista.length?`<table>${lista.map(m=>{const c=byId(m.cid);return `<tr><td>${fmtD(m.data)}</td><td>${c?esc(nome(c)):'—'}<div class="mut">${esc(m.nota||'')}</div></td><td class="r">${SE(m.importo)}</td></tr>`}).join('')}</table>`:'<div class="mut" style="padding:8px">Nessun movimento registrato.</div>'}</div>`;
     $('#am').onclick=()=>{addMovimento(null);setTimeout(()=>{const b=document.querySelector('.sheet #mt button[data-t="'+tipo+'"]');b?.click()},30)};
+  }else if(AND_TAB==='obi'){
+    viewObi27(box);
   }else if(AND_TAB==='chiamate'){
     const [f,to]=periodo(RC_P);const all=chiamate(f,to);const list=RC_F==='tutti'?all:all.filter(h=>h.esito===RC_F);const k=kpi(all);
     const SHORT={risposto:'Risp.',nonrisponde:'No risp.',segreteria:'Segr.',appuntamento:'Apt',richiamare:'Richiam.',rifiuto:'Rifiuto',nonvalido:'Errato',giacliente:'Già ok'};const perEsito=ESITI.map(e=>({l:SHORT[e[0]],v:all.filter(h=>h.esito===e[0]).length,c:e[0]==='appuntamento'?'#e0a526':e[0]==='rifiuto'?'#b3402f':'#2f6f63'}));
