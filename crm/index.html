@@ -725,13 +725,95 @@ function tabPortafoglio(c,box){
    <h3>Prodotti</h3>
    <div class="card" style="padding:6px 8px">${P.pos.length?`<table><tr><th>Prodotto</th><th class="r">Investito</th><th class="r">Valore</th><th class="r">Rend.</th></tr>
      ${P.pos.map(p=>{const v=valPos(p),r=p.investito?(v-p.investito)/p.investito*100:0;return `<tr data-p="${p.id}" style="cursor:pointer"><td><b>${esc(p.nome)}</b><div class="mut">${esc(p.isin||'')}${p.categoria?' · '+esc(p.categoria):''}${p.target!==''&&p.target!=null?' · target '+p.target+'%':''}${p.data?' · dal '+fmtD(p.data):''}</div>${pzInfo(p)}</td><td class="r">${S(eur(p.investito))}</td><td class="r">${S(eur(v))}</td><td class="r ${r>=0?'pos':'neg'}">${p.investito?pct(r):''}</td></tr>`}).join('')}</table>`:'<div class="mut" style="padding:8px">Nessun prodotto.</div>'}</div>
-   <div class="acts"><button class="btn sm" id="ap">+ Prodotto</button><button class="btn sm sec" id="up">Aggiorna valori</button><button class="btn sm sec" id="prf">Profilo</button><button class="btn sm wa" id="rep">📤 Report WhatsApp</button></div>
+   <div class="acts"><button class="btn sm" id="ap">+ Prodotto</button><button class="btn sm sec" id="up">Aggiorna valori</button><button class="btn sm sec" id="prf">Profilo</button><button class="btn sm sec" id="rsk">Rischio</button><button class="btn sm sec" id="gen">Genera</button><button class="btn sm wa" id="rep">📤 Report WhatsApp</button></div>
    ${P.storico?.length>1?`<h3>Andamento del portafoglio</h3><div class="card">${lineChart(P.storico.map(x=>({l:fmtD(x.d),v:x.val})),P.storico.map(x=>({v:x.inv})))}</div>`:''}<div id="est"></div>`;
   estSection(c,box.querySelector('#est'));
   box.querySelectorAll('[data-p]').forEach(r=>r.onclick=()=>editPos(c,r.dataset.p));
   box.querySelector('#ap').onclick=()=>editPos(c,null);box.querySelector('#up').onclick=()=>aggiornaValori(c);box.querySelector('#rep').onclick=()=>reportWA(c);
-  box.querySelector('#prf').onclick=async()=>{const v=prompt('Profilo di rischio / obiettivo (es. Prudente, orizzonte 5 anni)',P.profilo||'');if(v==null)return;P.profilo=v;await save();openCliente(c.id,'portafoglio')};
+  box.querySelector('#rsk').onclick=()=>schedaRischio(c);box.querySelector('#gen').onclick=()=>schedaGenera(c);box.querySelector('#prf').onclick=async()=>{const v=prompt('Profilo di rischio / obiettivo (es. Prudente, orizzonte 5 anni)',P.profilo||'');if(v==null)return;P.profilo=v;await save();openCliente(c.id,'portafoglio')};
 }
+/* ---------- rischio portafoglio (dati storici mensili; solo confronto, non previsione) ---------- */
+let STORICO=null;
+async function caricaStorico(){if(STORICO)return STORICO;try{const r=await fetch('storico.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;STORICO=await r.json()}catch(e){STORICO={serie:{}}}return STORICO}
+function rendMese(isin){const s=STORICO?.serie?.[String(isin||'').toUpperCase()];if(!s)return null;const m={};for(let i=1;i<s.d.length;i++)m[s.d[i][0]]=s.d[i][1]/s.d[i-1][1]-1;return m}
+function pctile(a,p){const s=a.slice().sort((x,y)=>x-y),k=(s.length-1)*p,f=Math.floor(k),c=Math.ceil(k);return s[f]+(s[c]-s[f])*(k-f)}
+function rischioPF(items,noMC){
+  items=items.filter(x=>x.w>0);const tw=items.reduce((a,x)=>a+x.w,0);if(!items.length||!tw)return {err:'Nessun peso'};
+  const R=items.map(x=>rendMese(x.isin));const mancanti=items.filter((x,i)=>!R[i]).map(x=>x.nome||x.isin||'?');
+  if(mancanti.length)return {err:'Manca lo storico di: '+mancanti.join(', ')};
+  let mesi=Object.keys(R[0]).filter(m=>R.every(r=>m in r)).sort();
+  if(mesi.length<36)return {err:'Storico comune troppo corto ('+mesi.length+' mesi, ne servono 36)'};
+  const W=items.map(x=>x.w/tw),n=mesi.length;
+  const M=mesi.map(m=>R.map(r=>r[m]));                       // matrice mesi x fondi
+  const rp=M.map(row=>row.reduce((a,v,i)=>a+v*W[i],0));
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const mu=mean(rp),va=rp.reduce((a,v)=>a+(v-mu)**2,0)/(n-1),vol=Math.sqrt(va)*Math.sqrt(12);
+  let idx=1,pk=1,dd=0,ddI=0,ddF=0,pkI=0;const cum=[1];
+  rp.forEach((r,i)=>{idx*=1+r;cum.push(idx);if(idx>pk){pk=idx;pkI=i+1}const d=idx/pk-1;if(d<dd){dd=d;ddI=pkI;ddF=i+1}});
+  const cagr=Math.pow(idx,12/n)-1;
+  const r12=[];for(let i=12;i<=n;i++)r12.push(cum[i]/cum[i-12]-1);
+  const var1=-pctile(rp,.05),srt=rp.slice().sort((a,b)=>a-b),k5=Math.max(1,Math.floor(n*.05)),es1=-mean(srt.slice(0,k5));
+  const var12=r12.length?-pctile(r12,.05):null;
+  const contr=items.map((x,i)=>{const ri=M.map(row=>row[i]),mi=mean(ri);const cov=ri.reduce((a,v,t)=>a+(v-mi)*(rp[t]-mu),0)/(n-1);return {nome:x.nome,isin:x.isin,w:W[i],c:va?W[i]*cov/va:0}});
+  let seed=12345;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+  const mc={};if(!noMC)[12,36,60].forEach(h=>{const f=[];for(let p=0;p<4000;p++){let v=1;for(let t=0;t<h;t++)v*=1+rp[Math.floor(rnd()*n)];f.push(v-1)}mc[h]={p5:pctile(f,.05),p50:pctile(f,.5),p95:pctile(f,.95)}});
+  return {n,da:mesi[0],a:mesi[n-1],vol,cagr,dd,ddDa:mesi[Math.max(0,ddI-1)],ddA:mesi[Math.max(0,ddF-1)],worst12:r12.length?Math.min(...r12):null,var1,es1,var12,contr,mc};
+}
+
+const pc1=v=>v==null?'—':(v>=0?'+':'')+(v*100).toFixed(1).replace('.',',')+'%';
+function rischioHTML(t,r,tot){if(r.err)return `<div class="mut" style="margin:6px 0">${esc(t)}: ${esc(r.err)}</div>`;
+  const E=v=>tot?` (${S(eur(Math.abs(v)*tot))})`:'';
+  return `<div class="card"><b>${esc(t)}</b><div class="mut">Dati mensili ${r.da} – ${r.a} (${r.n} mesi), ribilanciamento mensile ai pesi indicati</div>
+  <table><tr><td>Volatilità annua</td><td class="r"><b>${(r.vol*100).toFixed(1).replace('.',',')}%</b></td></tr>
+  <tr><td>Perdita massima storica (${r.ddDa} → ${r.ddA})</td><td class="r neg"><b>${pc1(r.dd)}</b>${E(r.dd)}</td></tr>
+  <tr><td>Peggior periodo di 12 mesi</td><td class="r neg"><b>${pc1(r.worst12)}</b></td></tr>
+  <tr><td>Perdita mensile in un mese su venti (VaR 95%)</td><td class="r"><b>-${(r.var1*100).toFixed(1).replace('.',',')}%</b></td></tr>
+  <tr><td>Perdita media nei peggiori mesi (ES)</td><td class="r"><b>-${(r.es1*100).toFixed(1).replace('.',',')}%</b></td></tr>
+  <tr><td>Rendimento annuo storico</td><td class="r"><b>${pc1(r.cagr)}</b></td></tr></table>
+  <div class="mut" style="margin-top:6px">Simulazione illustrativa su mesi storici ricampionati (5° · 50° · 95° percentile)</div>
+  <table>${[12,36,60].map(h=>`<tr><td>${h/12} ${h==12?'anno':'anni'}</td><td class="r">${pc1(r.mc[h].p5)} · ${pc1(r.mc[h].p50)} · ${pc1(r.mc[h].p95)}</td></tr>`).join('')}</table>
+  <div class="mut" style="margin-top:6px">Contributo al rischio: ${r.contr.map(x=>`${esc(x.nome)} ${(x.c*100).toFixed(0)}% (peso ${(x.w*100).toFixed(0)}%)`).join(' · ')}</div></div>`}
+async function schedaRischio(c){
+  const s=sheet('<h2>Rischio del portafoglio</h2><div class="mut">Carico lo storico…</div>');await caricaStorico();
+  const P=pf(c).pos,tot=pfTot(c).val;
+  const att=P.map(p=>({isin:p.isin,nome:p.nome,w:valPos(p)}));
+  const hasT=P.some(p=>p.target!==''&&p.target!=null)&&P.reduce((a,p)=>a+(+p.target||0),0)>0;
+  const ob=P.map(p=>({isin:p.isin,nome:p.nome,w:+p.target||0}));
+  const nStor=Object.keys(STORICO.serie||{}).length;
+  s.firstChild.innerHTML=`<h2>Rischio del portafoglio</h2>
+   ${nStor?'':'<div class="card" style="border-color:var(--red)">Storico non ancora disponibile: si scarica con il prossimo aggiornamento automatico.</div>'}
+   ${rischioHTML('Portafoglio attuale',rischioPF(att),tot)}
+   ${hasT?rischioHTML('Portafoglio con pesi obiettivo (target)',rischioPF(ob),tot):'<div class="mut">Per confrontare con il ribilanciamento inserisci il target % nei prodotti.</div>'}
+   <div class="mut" style="margin-top:8px">I rischi storici descrivono il passato e servono a confrontare soluzioni: non sono una previsione. I rendimenti passati non sono indicativi di quelli futuri. Costi e tasse del ribilanciamento non sono inclusi.</div>
+   <div class="acts"><button class="btn sec" id="rx">Chiudi</button></div>`;
+  s.querySelector('#rx').onclick=()=>{s.remove();if(!document.querySelector('.sheet'))OPEN=null}}
+
+function generaPF(isins,limite,pass){
+  let seed=777;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+  const out=[],seen={};
+  for(let k=0;k<2500&&isins.length;k++){
+    const n=Math.min(isins.length,2+Math.floor(rnd()*4));const pick=isins.slice().sort(()=>rnd()-.5).slice(0,n);
+    let left=10;const w=pick.map(()=>1);left-=n;for(;left>0;left--)w[Math.floor(rnd()*n)]++;
+    const key=pick.map((p,i)=>p+w[i]).sort().join();if(seen[key])continue;seen[key]=1;
+    const r=rischioPF(pick.map((p,i)=>({isin:p,nome:(CATISIN&&CATISIN[p])||p,w:w[i]*10})),true);
+    if(r.err||r.dd<-limite/100)continue;out.push({r,items:pick.map((p,i)=>({isin:p,w:w[i]*10}))})}
+  return out.sort((a,b)=>b.r.cagr-a.r.cagr).slice(0,3)}
+async function schedaGenera(c){
+  const s=sheet('<h2>Genera portafogli</h2><div class="mut">Carico lo storico…</div>');await caricaStorico();await caricaCatalogo();
+  const ids=Object.keys(STORICO.serie||{});const nome=i=>(CATISIN&&CATISIN[i])||PREZZI?.simboli?.[i]?.n||i;
+  s.firstChild.innerHTML=`<h2>Genera portafogli</h2>
+   <div class="mut">Confronto di composizioni costruite solo con prodotti dotati di storico. Non è una raccomandazione: la scelta resta tua.</div>
+   ${ids.length?`<label class="mut">Perdita massima storica accettata dal cliente (%)</label><input id="gl" inputmode="decimal" placeholder="da inserire">
+   <div class="mut" style="margin-top:8px">Prodotti da usare</div>
+   <div class="card" style="padding:6px 8px;max-height:220px;overflow:auto">${ids.map(i=>`<label class="row" style="gap:8px;padding:4px 0"><input type="checkbox" data-g="${i}" checked><span class="grow">${esc(nome(i))}<div class="mut">${i}</div></span></label>`).join('')}</div>
+   <div class="acts"><button class="btn" id="gg">Genera 3 composizioni</button><button class="btn sec" id="gx">Chiudi</button></div><div id="go"></div>`
+   :'<div class="card" style="border-color:var(--red)">Storico non ancora disponibile: si scarica con il prossimo aggiornamento automatico.</div><div class="acts"><button class="btn sec" id="gx">Chiudi</button></div>'}`;
+  s.querySelector('#gx').onclick=()=>{s.remove();if(!document.querySelector('.sheet'))OPEN=null};
+  const g=s.querySelector('#gg');if(!g)return;
+  g.onclick=()=>{const lim=parseFloat(String(s.querySelector('#gl').value).replace(',','.'));if(!(lim>0)){toast('Inserisci la perdita massima accettata');return}
+    const sel=[...s.querySelectorAll('[data-g]')].filter(x=>x.checked).map(x=>x.dataset.g);const o=s.querySelector('#go');o.innerHTML='<div class="mut">Calcolo…</div>';
+    setTimeout(()=>{const R=generaPF(sel,lim);o.innerHTML=R.length?R.map((x,k)=>{const r=rischioPF(x.items.map(i=>({isin:i.isin,nome:nome(i.isin),w:i.w})));return rischioHTML('Composizione '+(k+1)+': '+x.items.map(i=>i.w+'% '+nome(i.isin)).join(' · '),r,pfTot(c).val)}).join(''):'<div class="mut">Nessuna composizione rispetta il limite con questi prodotti e questo storico.</div>';
+      o.insertAdjacentHTML('beforeend','<div class="mut">Selezione a pesi multipli di 10% sul solo storico disponibile; il passato non indica il futuro. Controlla il catalogo ING e l\'adeguatezza prima di proporre.</div>')},30)}}
 function estSection(c,el){
   const L=c.invEst||[];
   el.innerHTML=`<h3>Investimenti già in essere altrove ${L.length?'· '+S(eur(estTot(c))):''}</h3>
