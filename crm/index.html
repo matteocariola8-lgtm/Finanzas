@@ -454,7 +454,7 @@ function viewOggi(){
      <div class="row" style="margin-top:8px"><span class="mut grow">Trimestre Q${G.Q.q} (mese ${G.meseQ}/3)</span><b class="${G.qt>=G.minQ?'pos':''}">${SE(G.qt)||'0 €'}</b></div><div class="bar" style="margin-top:4px"><div style="width:${Math.min(100,G.qt/G.minQ*100)}%;background:${G.qt>=G.minQ?'var(--ok)':'var(--flag)'}"></div></div>
      <div class="mut" style="margin-top:4px">${G.qt>=G.minQ?'Soglia minima del trimestre raggiunta ✓':'Mancano '+(PRIV?'•••':eur(G.mancaMinQ))+' alla soglia minima del trimestre'}</div>
      <div class="row" style="margin-top:8px"><span class="mut grow">Appuntamenti settimana · raccolta ${t.slice(0,4)} ${SE(yr)||'0 €'}</span><b>${as}/${C.objApt}</b></div></div></div>
-   ${(()=>{const G=obi27();return `<div class="card goal" id="obiG"><div class="grow"><b class="disp" style="font-size:17px">Obiettivi 2027</b><div class="row" style="margin-top:6px"><span class="mut grow">Raccolta</span><b>${SE(G.racc)||'0 €'}</b></div><div class="row"><span class="mut grow">Clienti</span><b>${G.cli}/${G.C.objClienti}</b></div><div class="row"><span class="mut grow">Appuntamenti social oggi · di fila</span><b>${G.oggi} · ${G.streak}</b></div></div></div>`})()}
+   ${(()=>{const G=obi27();return `<div class="card goal" id="obiG"><div class="grow"><b class="disp" style="font-size:17px">Obiettivi 2027</b><div class="row" style="margin-top:6px"><span class="mut grow">Raccolta</span><b>${SE(G.racc)||'0 €'}</b></div><div class="row"><span class="mut grow">Clienti</span><b>${G.cli}/${G.C.objClienti}</b></div><div class="row"><span class="mut grow">Appuntamenti social oggi · di fila</span><b>${G.oggi} · ${G.streak}</b></div>${(()=>{const Z=azOggi();return '<div style="margin-top:8px">'+AZ27.map((n,i)=>`<label class="row" style="padding:6px 0;gap:8px" onclick="event.stopPropagation()"><input type="checkbox" data-az="${i}" ${Z.t[i]?'checked':''}><span class="grow">${n}</span></label>`).join('')+'</div>'})()}</div></div>`})()}
    ${cmp.length?`<div class="alert r" data-go="cmp">${IC.clessidra}<span class="grow"><b>${cmp.length}</b> ${cmp.length===1?'scadenza documenti/MiFID':'scadenze documenti, MiFID e revisioni'} entro 30 giorni</span></div>`:''}
    ${rib.length?`<div class="alert" data-go="pf">${IC.bilancia}<span class="grow"><b>${rib.length}</b> ${rib.length===1?'portafoglio da ribilanciare':'portafogli da ribilanciare'}</span></div>`:''}
    ${nt.length?`<div class="alert r" data-go="nt">${IC.news}<span class="grow"><b>${nt.length}</b> ${nt.length===1?'notizia tocca':'notizie toccano'} i tuoi clienti</span></div>`:''}
@@ -471,6 +471,7 @@ function viewOggi(){
   $('#sess')?.addEventListener('click',()=>sessione(0));$('#apri')?.addEventListener('click',()=>openCliente(nx.id));$('#nuovo')?.addEventListener('click',()=>editCliente(null));
   document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{if(e.dataset.go==='cmp'){complianceSheet();return}VIEW='portafogli';PF_TAB=e.dataset.go==='pf'?'ribilanciare':'notizie';render()});
   bindAtt($('#main'),viewOggi);$('#natt').onclick=()=>nuovaAttivita(null,viewOggi);$('#gomk')?.addEventListener('click',()=>{VIEW='mercati';render()});
+  document.querySelectorAll('[data-az]').forEach(i=>i.onchange=async()=>{const Z=azOggi();Z.t[+i.dataset.az]=i.checked?1:0;Z.log=Z.log||{};Z.log[today()]=Z.t.every(x=>x)?1:0;await save();navigator.vibrate?.(15);viewOggi()});
   if($('#obiG'))$('#obiG').onclick=()=>{VIEW='andamento';AND_TAB='obi';render()};
   $('#ingG').onclick=()=>{VIEW='andamento';AND_TAB='ing';render()};
   $('#main').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const l=b.nextElementSibling;l.hidden=!l.hidden});$('#main').querySelectorAll('[data-reg]').forEach(b=>b.style.display='none');
@@ -934,6 +935,8 @@ function mesiUltimi(n){const out=[];const d=new Date();d.setDate(1);for(let i=n-
 const ML=['G','F','M','A','M','G','L','A','S','O','N','D'];
 
 /* ---------- Obiettivi 2027: raccolta 6/7 mln, 190 clienti, appuntamenti quotidiani dai social ---------- */
+const AZ27=['Chiamate a clienti e prospect','Contenuto o condivisione social','Follow-up e appuntamenti'];
+function azOggi(){const C=cfg();if(!C.az||C.az.d!==today())C.az={d:today(),t:[0,0,0],log:(C.az&&C.az.log)||{}};return C.az}
 function obi27(){const C=cfg(),t=today(),y=t.slice(0,4),y27='2027';
   const racc=movTot('raccolta',y27+'-01-01',y27+'-12-31'),cli=DB.clienti.filter(c=>c.stato==='cliente').length;
   const soc=DB.clienti.filter(c=>c.fonte==='Social');
