@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-31T21:20:08.384Z",
+ "aggiornato": "2027-01-01T14:51:52.474Z",
  "indici": [
   {
    "nome": "FTSE MIB",
@@ -23,34 +23,361 @@
    "nome": "S&P 500",
    "valore": 7265.61,
    "var": -0.8979128511229872,
-   "data": "2026-12-31T21:20:01.000Z"
+   "data": "2026-12-31T21:30:26.000Z"
   },
   {
    "nome": "Nasdaq 100",
    "valore": 27264.361,
    "var": -1.0554047943005243,
-   "data": "2026-12-31T21:20:05.000Z"
+   "data": "2026-12-31T22:15:59.000Z"
   },
   {
    "nome": "Oro",
-   "valore": 3584.8,
-   "var": -0.5078959784629826,
-   "data": "2026-12-31T21:04:58.000Z"
+   "valore": 3588.9,
+   "var": -0.3941050761843918,
+   "data": "2026-12-31T21:59:55.000Z"
   },
   {
    "nome": "EUR/USD",
-   "valore": 1.0543,
-   "var": -0.8114494919621693,
-   "data": "2026-12-31T21:19:42.000Z"
+   "valore": 1.0552,
+   "var": -0.4260498093656968,
+   "data": "2027-01-01T04:29:45.000Z"
   },
   {
    "nome": "Brent",
-   "valore": 90.16,
-   "var": 0.011092623405425297,
-   "data": "2026-12-31T21:03:13.000Z"
+   "valore": 90.26,
+   "var": 0.1220188574597886,
+   "data": "2026-12-31T21:59:50.000Z"
   }
  ],
  "notizie": [
+  {
+   "titolo": "Busta paga 2027, tasse agevolate per i dipendenti privati: cosa prevede la legge di bilancio",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPX0V2ZnN4TnZXOHkxdVNtaDJndXd0Mmk3SGhqTkZDUXpiTmNvd1RXb0Y4b2xWYzdTa1dVZHpPS2g1Z2VUbmQ1eXkzTnJyQ1RRVFVYRVRQNGNHWmdLR09RTlM1V0xKQXFHRWN1VEhqazZBTXFHSkxfTEl0SXlmQTEyY2VNOXE2WFdqWmtVdENpVkxoMzEtMmVhemlkM1dnbjA0UzMydlF1c0RGdFU?oc=5",
+   "fonte": "Money.it",
+   "data": "2027-01-01T14:33:06.000Z",
+   "score": 5,
+   "categorie": [
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "crollo",
+    "conti deposito"
+   ]
+  },
+  {
+   "titolo": "Da Officina Stellare alla friulana Icop: le piccole in Borsa battono le Big",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOT2dSd09ValVqQlgxOXJHWU5XVWVCaDZVNTJ1TEllUmdZWm10SDRYUGE3SmxGWEtVWk14V3NTc3F2OFMzRGk1VFJiS0hKYnJSai1wdnN1VjUzOS1pX3daTW4zcDZTRGRrdVgwYUlnS2piMXJKMWdySldDejVpc0tSY2ZENnNyUmN3Z3JpX1U5ZW4wc0U0amtsVUU3ZUhGbzNsZ1I2QjhlYmdhUTh6?oc=5",
+   "fonte": "il Nord Est",
+   "data": "2027-01-01T14:30:36.000Z",
+   "score": 2,
+   "categorie": [
+    "Azionario emergenti",
+    "Obbligazionario emergenti"
+   ],
+   "temi": [
+    "cina"
+   ]
+  },
+  {
+   "titolo": "Gigafactory europea dell’AI, la scommessa italiana di Domyn mentre inflazione al 5,6% e debito zavorrano la crescita",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxObmNIWlk4RTdwLUxHeEdvN05fWF9wc2E0dFRIWG1YSlFrOEZ5N0U2b19iM1l2Zzl1MmJSblVXZmhrOUxqRHFwdzJkVXdmc1NMS3JwR2dsY0xXMG83VUlhaDJ2OGdYVGx5eXlRUncyX3J5Sm9LNk5ScjBkWHh6YzA3VjBpSTJScW8tVHR5QU9FTmZTaVliYWtzMHFDUFg2UDJlQWI0QTBJOXlYY0poVnhnWFgxSTM2bl9iM290aVZSVmN6d3VWWlZsQVpoWEc2YWdObm9ickhJNGh0RTNIM2tZMUZCY000YlJTenNVbHh1Zk02QndhQXZoWlBIR3lET3hrd3c?oc=5",
+   "fonte": "Il Giornale d'Italia",
+   "data": "2027-01-01T14:26:59.000Z",
+   "score": 5,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Liquidità / Monetario",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "inflazione",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Borsa, intelligenza artificiale e non solo: le cinque azioni italiane che potrebbero volare nel 2027",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWkpHWGx2S3l5WVpzYjFVMW1zWnljaUE5REhBcDhpX2VpcDVsYWhyS3VfRUcwY3Rua3JRYlFoSFE3WnhLNlg0RnA4ZkNGYUFZcTdzN1g4eXBiN2lLbm5NaW5vZVVVMFowYzFSbFFtTVQ5Q2UtRDRMTm1HU0I2d3dTd3hCTm9vRkU0SU1USHhRVEhBdFFLMlBUQ1lBWFFuMjJQT1VNVllUMkV3V0RLay16ejRJUHliMEpGRDExTUNBVXVjWmNHZDN2QUh5NUhhcDJySnRhZjY0QQ?oc=5",
+   "fonte": "Monza-News",
+   "data": "2027-01-01T13:42:00.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "nvidia",
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari, attacco alla borsa: parla Maria Luisa Gota",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORkVvekJsUUtqeTMxc3ZMZmloQ0lTOW9WRDR4RHF2NHJlcmVidVlEUmZOOUMzeUloUDZtem1ZSGtmZGVIM1VjRmo2LUJ2MFpJVTFzeTA4bUE5MEVjaThFS19fd2xIWWhDeGpGcXZCcU9SYlBEQmFCS0Q3YWNqRmxka045ZDhxTFZUa1BIXzkxcnJzMWlZUm1NUmlNWURXaVRkRVRRanAzQzBYZXF5?oc=5",
+   "fonte": "Milano Finanza",
+   "data": "2027-01-01T13:13:39.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Tobin tax raddoppiata, le azioni di Piazza Affari che non la pagano nel 2027 (e quanto rendono i dividendi)",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQS0N3bnMwU3BCS0lReUVFZHM5ZVpNSmxqZGRXZEFNUC1HX2JpWGNKdHVSWGxGVEE3ZVZ3V3BqczgwSGw2N0pxTW5LVDBfQzlUSHBIZkdBNk85OFI1LUtUNGpfNXBpcFRodjBNOHFVUG5vdnBxSUtiaGsyQWkzalRPODIxaTJkTXpzQ3JiUmhPRTByam5CbWZ2ZnhVeTNpdWlYM1hvZ05hWG5OR0QxQWFpUmNmdTJDcGVTMG83R0F0QTV3aXc?oc=5",
+   "fonte": "Money.it",
+   "data": "2027-01-01T11:39:14.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "L'aeroporto di Venezia raggiunge il record di 13 milioni di passeggeri",
+   "desc": "Marchi, nel 2026 si sono concretizzati progetti importanti",
+   "link": "https://www.ansa.it/sito/notizie/economia/2027/01/01/laeroporto-di-venezia-raggiunge-il-record-di-13-milioni-di-passeggeri_812356c1-ff4f-4ab2-9100-441da2b2c8fd.html",
+   "fonte": "ANSA Economia",
+   "data": "2027-01-01T11:18:22.000Z",
+   "score": 3,
+   "categorie": [],
+   "temi": [
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Mercati 2026: Milano batte Wall Street e il petrolio vince sull’oro",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUndMdnZCaWc5TEpPM2xzZWwxRHQxM1FuUjF3ZWZSdUFINm9LVG5DLWoyb3Mwb3p0X3NPMFR5LXkzX3ZPT2JVUmdSZG5DNWZpOXRqSEZqR0g4WXVjeW5sYTVldkI1ZmNlN05md3VzR21TR1RrUDk5TldVVXZDX2pkaFZrUTlBc1RUTWFoREIxUVhvNXVNVzZGWmRGMmJRSVE1TzN6bWZlUUNsUDVJ?oc=5",
+   "fonte": "Sassari Notizie",
+   "data": "2027-01-01T11:06:00.000Z",
+   "score": 5,
+   "categorie": [
+    "Azionario USA",
+    "Azionario globale",
+    "Materie prime / Oro"
+   ],
+   "temi": [
+    "wall street",
+    "oro"
+   ]
+  },
+  {
+   "titolo": "Scatta l'aumento dei pedaggi autostradali, da oggi +2,1%",
+   "desc": "Mit, rincaro 'contenuto e in linea con l'inflazione programmata'",
+   "link": "https://www.ansa.it/sito/notizie/economia/2027/01/01/scatta-laumento-dei-pedaggi-autostradali-da-oggi-21_9cbe91ec-c8dc-499f-98b5-f5a1a53e3003.html",
+   "fonte": "ANSA Economia",
+   "data": "2027-01-01T10:54:30.000Z",
+   "score": 3,
+   "categorie": [
+    "Obbligazionario governativo",
+    "Liquidità / Monetario"
+   ],
+   "temi": [
+    "inflazione"
+   ]
+  },
+  {
+   "titolo": "Le azioni indiane chiudono la settimana poco mosse; petrolio e Fed frenano la propensione al rischio",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPWjIwc3paV3JGd0gwTExBbjIwVHBldjk5bEt2ajY4dGJSYTVUcE9yRFNkcTRhVEVHZXFUYXFHM0FHYzM2cmtEcElmSGxrazJZUk9HZGFNTVdQZ254RG5FZmpuZDgzWXZTdUFlT1lKWmdldnJwVklJNm5Kb21QcWpZYzg0NG9xMFhYdWVFTHdpNVltYUFwVTNTNEd4OVlpQjlsa2g3Z0M4bHBJZ19FeEVhRXJXMlpQSlJSVHk2Wmh6WTVlb3pvckpfSng0LU5GZ2ZJMDE2cEtvdC1oOEVTY2N4cXFtOHBZazFhSUE?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2027-01-01T10:28:31.000Z",
+   "score": 8,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Materie prime / Oro",
+    "Azionario emergenti",
+    "Obbligazionario emergenti"
+   ],
+   "temi": [
+    "fed",
+    "oro",
+    "cina"
+   ]
+  },
+  {
+   "titolo": "Guillermo Mariotto, gli affari non brillano come le stelle: utile crollato a 7mila euro e ricavi dimezzati",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNX0hicUlWbkp5ZzhmcGQyUnZSYzdQS0dRNnlieWViSkRZNVp3LUxWX0lmeXViWGQxMS15akJxb1N1cTc0OTRrSUZJNml3NFdDUmRhcllOeFFUTDVnTWcwcEhqX3h0a3Zmc0NlbVpRSVVsRDVCbmp0bm8zRWlNbUpJbFlzd3RVVmYyb1JRaTk4ZXRDaFlEU3dhbS0tanNrZ2ktbVhUNEw5Qk5wRjZ0REZmcDBBSHVUUm1TakZHR09DYWRJcVkzOWRuZEdRM29EMDVBNWo1S1g5YXBXZk05NlNRVQ?oc=5",
+   "fonte": "Affaritaliani",
+   "data": "2027-01-01T10:21:27.000Z",
+   "score": 3,
+   "categorie": [],
+   "temi": [
+    "crollo"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari: ecco i settori peggiori del 2026",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYWlocUtGSnVmX2dKU0tFZV93UE1qbXVQdklTUkx4MTk4TDl2X2RsM3pqYUJZR1JqSDlLUDFzQWR5VXdhTWhnNzRnTnpPdU1Oa3lBeUlHeTdYUWM5UGsyaS14V0RPMWtYSDNtbndFY200VlZYQzdQMnpBVDBNOVZzTDR3a0g?oc=5",
+   "fonte": "Borsa&Finanza",
+   "data": "2027-01-01T10:00:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "A Nordest un 2026 di luci e ombre: bene Officina Stellare, inciampa Ifis",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOajFCcGxHTmU1TGNmZU1jeUlZZExwOFZrd3dQeXpWUk5MczhQQzluNVVtSC1mVlBRb2xqUWFpanZ5RkFhRGlKYnlkdnlXeXF3R3l0X3hmeDJ2QWdlLS05X3ZqOG9YZVlQZUdkN0dVSXRxcUVkOEhYa0hKaGJCanVPdEF4amd6SWJILUt3UFlpc0pGSGhld2NjT0tHUHByZUozOTZTRGU5NlpHY3IwekHSAaQBQVVfeXFMUDdTajF3c3ZONjNOeEpaWlVyMUdrOURtblcxd0ZWY1MyUUVJSUo5cUZzSmRTbGJZTVRZTE9mWU9XRF9sS2Y3eTNNZ3hoYlN4NHkyQV9ZandWUC1XZG5iaElRVjBrbFFwUVRHU0pFZU40VXZzLTU4eTg0MVhJdGN0LXpGSTVtNS1kWFVhYjBFQ21YLTZnVVBWck5iTHpSZlZ4eDFpSEU?oc=5",
+   "fonte": "Il Gazzettino",
+   "data": "2027-01-01T09:58:37.000Z",
+   "score": 2,
+   "categorie": [
+    "Azionario emergenti",
+    "Obbligazionario emergenti"
+   ],
+   "temi": [
+    "cina"
+   ]
+  },
+  {
+   "titolo": "BTP 2027: acquistare oggi o aspettare le nuove emissioni del Tesoro?",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPc2FlVE1ZaWY3ZGdobjB6aHl0SmUzS3VKaUFTTmpRVUY3NjZITldscmNlMG5Wd0R5R1BabTdfOTdIYV9tYnZsZzU1MFF5ZExnellzcHFGMlF5cjBfUnQ2NVViVmZ5OG9EVjk1UVplbmdlU1RyWFlmS1VMc29VQVJlbw?oc=5",
+   "fonte": "DoveInvestire.com",
+   "data": "2027-01-01T09:11:33.000Z",
+   "score": 4,
+   "categorie": [
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "spread"
+   ]
+  },
+  {
+   "titolo": "Previsioni Tassi di Interesse 2027: Due Rialzi della Fed Potrebbero Sostenere il Dollaro USA",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTHEwSXRRQWtGY1hYMUtucFhGNmN5OWdodEZZQnZDNXU2NDhnYjUtRVYzclRLb3lHdEcxUUVQdVh6alVpNWdITHBHUE05Yjl1VXFERm9GLWtMeVRldEdGUGNzWTk3OHRjSlEwZk9qX2dOLVc1S1dVemZlbkxiMTR2aElldnh2TE94bEhxbHhhRGl6SEJIMG9rOTRTSUgyVTcxZHRDb0tHLWwwTHRXYm5zd2I4TVk1cnYweGNwMUVZekZSVFRHcks5bTk1V3NpQkgwMEFWck1NYw?oc=5",
+   "fonte": "FXEmpire",
+   "data": "2027-01-01T07:15:20.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Tassi, bond e intelligenza artificiale, cosa aspettarsi nel 2027",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSkZVeTJrejdkUGdtZlZnclJISVNGTEdGQWNLSU4tUVBVMDQ1YllodnJVRzZqT0xrcjg3M2ppcV9odVVyekdHQkE0YkpRM0lDbV9FMjdnNFNJZW5fbVl1aGFjUEg4LVBYY2Ytckx6OWpMNHVuX3hXNHFTY3d4cE9FVjk1ZzFfVjVraXNYelZHYkFjVC0yMTJaVkVvejE?oc=5",
+   "fonte": "Startmag",
+   "data": "2027-01-01T07:14:21.000Z",
+   "score": 2,
+   "categorie": [
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Nel 2027 l'economia mondiale alla prova dell'intelligenza artificiale. L'Italia rischia di restare al palo",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9wbGI3TVFOX1lySHFvTkJzR3BZZFBsa3o0NzhDRDBuVXpqN1lSWjduUlZMUVZPbUlLdVBIUGJTMm04RDdOUm10dmtGbERic3FGYmd3M2xIMnUyVjFMY0tDd3hoQlg2YmFO?oc=5",
+   "fonte": "La Verità",
+   "data": "2027-01-01T07:00:00.000Z",
+   "score": 2,
+   "categorie": [
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Borsa Italiana 2027: 5 azioni da monitorare a Piazza Affari",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVjkxRVhuQUhmOUFyVUpQNWt4RG1uVVB6YmFyTG54bGVhZzNXT054X01fUkNEYWxwQ0tfMWhBUzZ0bEd1RE5qYUdENTlVRHZLS3l5MHNndGR4LXRla1JKYnZUMlJlNEtZa09kRlZYNEdpcjRHWmM0c3RCc3k4dTNkTHhwRElpODBoeFBYSlVFcHg5cXBOTkVFVGxSRndidVJIR2paSg?oc=5",
+   "fonte": "FXEmpire",
+   "data": "2027-01-01T06:41:02.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Borsa: l'Asia tiene dopo i verbali Fed, bene i listini cinesi",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVjFWS2x4Um1JbEdfNDdjR3pja3ZpNE1GdGRFLXAyd0h1T1hENEV6U3JHaE9ZRHptUzdtaGk3V0RFQmlMcnh2V2k2ZWJaRjExaERvWWhMTnVYc1lSc2ROVWJseEc5MFVtdUdzNW55V0VPcE53aWtlQlJBaWdJRzBCY1RIdUJCamRra2RyeEdGSTN6VnphM3hDYkE1eEJ2bm1MR196SFBKTVZIWi1EaFEwQkcyOXZRMWVHc2VZTTk1OWxNMnJXQ1o00gHGAUFVX3lxTE1HYmRfZEU2Mi1NbmMtVDRQQnZKdDRXSmhXMUVBOHJSNVpNUE81N1BUczdvTkhKQkV6cThILTBSRVBILXVoYm5CRU1meWdRQ0FyVGR1U3JRNjNlN3d3LVdZdFYzZ2wtVklLc0RicjZ0aWh6azBDUXdlSGZrOFRXUm9DdEFMcUZ2VnJtcThfOEpDM0RhSm84TUhoUkhWUGsydXZhSkk3WGtkWkMtZ1dlLTl2U3psdXpHR0gwZTRnZkhlcld1VWFFZw?oc=5",
+   "fonte": "La Gazzetta del Mezzogiorno",
+   "data": "2027-01-01T00:22:19.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
+   "titolo": "NVIDIA chiude il 2026 in calo: chip IA e Fed pesano sul titolo",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQc0dmdDNFd19RcS1hWTh1b0pMdnpIdnY0bzNfVzBxSjdsME4yM1JCRzUtb21nSjBYc2hYUE1wY290ZmM5a0xMUElxWkRmM05MeDJ2b3FDTk5icHpBZ2kyMWhEQ2puR2d1cGZJNlBGOHhTQWZhbEFJVTgzYTZEUzB6YlpzcUdzbm01aWc?oc=5",
+   "fonte": "Giocare in Borsa Online",
+   "data": "2026-12-31T23:52:17.000Z",
+   "score": 6,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo",
+    "Azionario settoriale / tech"
+   ],
+   "temi": [
+    "fed",
+    "nvidia"
+   ]
+  },
+  {
+   "titolo": "Azioni Juventus, il bilancio del 2026 a Piazza Affari",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5LZUNBRndseS1jVW95dkE5eGYydXg3T0VmSmswMndDYXBMejFKVHQ4eFZtNEwyM19XMUJxVTZNTUcteDMyS2Jya0ZZcVR5RFJCampNb2R0SUVac2ZHdEFHME8xXzlhNkVlT250WGJCU1NobnlXR25WX3N3?oc=5",
+   "fonte": "SpazioJ",
+   "data": "2026-12-31T22:10:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
+   "titolo": "Bilancio settimanale della Fed statunitense",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNLVNHS0RYTXh6ZGs2dUZpTEpEYW9TelpmVVRiVlRmNGxpLVI3RXZOVjlieDN0QUl5S1pzZDlzdHh5eXB2dGVoaDhFVW0zMEVyQXQ5bndRRXZCQVZqeEM5Ym5pbTRLSHI2TVBmTHpRTjBGSDk0Yl90YWZSMlRfMnhoaEd2eE9sUzVaNjRPQ0Z0dl9sRWUyMFpMM3BQTzI3SFE?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-31T21:31:09.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
   {
    "titolo": "Morgan Stanley prevede tre rialzi dei tassi Fed entro aprile per i timori sull’inflazione",
    "desc": "",
@@ -86,11 +413,57 @@
    ]
   },
   {
+   "titolo": "La Fed immette 20,5 Mrd USD nella facility repo alla vigilia della fine dell'anno",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRGE3RGpYbnMtR1gyT29FdGlzM2lYTzJiM0RxZjlmbmF5ejFRVjFvU0NUVEc0UWZsREMyWU92WklKVGc1a3JKQklVYkY0RlhsY1hGbGYwWFMzREVMRWRiM05CX3FqZU9pY09MZGlGWU9tSmQwMmd5bDUwUGFQekNRYVd3d2hsSm9xOG9PODdTTGlFUWFHYmJMWVFvYkJpZzhWSlNKRFE0Z3FyeTZObktRZmhVa01KUFY2elhSOUQ5Nk84LWpLX0NqeG1oWmQ3WFVXZGc?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-31T20:08:12.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
    "titolo": "I verbali Fed indicano nuovi rialzi, mentre la domanda di Bitcoin si indebolisce",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02MnJXTmFCZ0N4Ykc3UTdTam1YUE1NMVFqOHpuRlZtclU1YTVrUjZzQS1IWUMzZVJWYUlIMy11cUJ1SEEwbXVaUTlmQ3VPUTB6N24tcnowN2x1NW14Q0JKVEUzZ29JNEVrZ0FNVXlLdkNOZDdpQXVWVEZ1cks5T3c?oc=5",
    "fonte": "Cryptopolitan",
    "data": "2026-12-31T19:46:45.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Bce, in arrivo il terzo rialzo dell’anno: tassi al 2,75%",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOd0xXQmJNSHByTjI3eTJqU1VKSGpXelBMQXFYbFRXNWQyQm8teHNjeGhmOVhHWk9ELXdMUDJpZUU4V3JETU9ZcXFQMm05VURCR1dSSTdDT0w2eE5PbjJ1RVJIMUpCTGR5ZkdTNndrNXZUUEVaSzVuckRDOGVxZDV0Zzg0Y3hPRS1ZTDBTUl9CVFF2Zw?oc=5",
+   "fonte": "LaChirico.it",
+   "data": "2026-12-31T19:11:23.000Z",
+   "score": 5,
+   "categorie": [
+    "Liquidità / Monetario",
+    "Obbligazionario governativo",
+    "Obbligazionario corporate"
+   ],
+   "temi": [
+    "bce"
+   ]
+  },
+  {
+   "titolo": "Trader si aspettano tre rialzi dei tassi della Fed entro giugno mentre aumentano i rischi inflazionistici",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPcWlmTUppXzNhQkpvMWtKaTVTZXRWdHNwMDBWU3RZak9HUm1TdlJBWkoyWGtsdjZKVEExeTc5Mmo1UmRiRXdSeHlrTzJXQlpxc0Ric05fWUFqY3VoZWxRWllhSS1DSzVvWFQ4bS0yQkxlV2JfRjQ1TWswQXJ1YWE5UnhMNHQtbmk3cnlpNmJaWGNuUzVQSkhueWRYdVNfLTBEb1NjbzB0S2lzZnVibU5nVGZRVi1xck13QllBaGtlYm1Od2pqcXNKQ0drR0lVOV8zSktSZUR6ZHQ4em9VTEI4OTJxZ2d2c2VreS1j?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-31T18:22:14.000Z",
    "score": 4,
    "categorie": [
     "Azionario USA",
@@ -153,7 +526,7 @@
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMUpPWmVUV09XYXducTJqOVVyWWtnNkR0Q0UyR3JjSno4UW1kSHh0ZWM2cmxoWElYSlItRWE1aDRkLU51V1NGek4teW5qTVdCODlyRXYxbHoyeUw5cUlCamREN1BRNGQ2cl9DdjZPRTZVeFFEZkMwMi11V1YwREt0WmVRNFIxNG9lRXBCLXJOVzZrSG8?oc=5",
    "fonte": "DiariodelWeb.it",
-   "data": "2026-12-31T17:08:42.000Z",
+   "data": "2026-12-31T17:13:41.000Z",
    "score": 4,
    "categorie": [
     "Azionario USA",
@@ -192,6 +565,35 @@
    ]
   },
   {
+   "titolo": "La Fed immette 20,5 Mrd USD nella facility repo in vista di fine anno",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOaWdtR1VVaTl3akt5WVUwcU4zaW9jdzFpQmpFLVJMY2VjM1RtNC1wRnYwZ19iTVJkV296T0ZlbFZzTWpWZ1dLQllCYXJST004OXRTSndCN2I2bFBfYjk4ZXNJcVBrRnliVnZYOFZYaTBoQmh3SDVLSW9JMDNuczlUaUJSUUV5WGUtTEhsSzU0TmFTdHluSk5VNk05ME8xdmNrQU9tbjJPTVU0T2E3ZjR0bjY3bHFLejVXdVFub3hQdkZkZw?oc=5",
+   "fonte": "MarketScreener Italia",
+   "data": "2026-12-31T16:03:11.000Z",
+   "score": 4,
+   "categorie": [
+    "Azionario USA",
+    "Obbligazionario governativo"
+   ],
+   "temi": [
+    "fed"
+   ]
+  },
+  {
+   "titolo": "Piazza Affari, Testa: \"Se vogliamo più investitori e più società quotate, le politiche vadano nella stessa direzione\"",
+   "desc": "",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbjNTa2xqWlJEaGdlVzdZSUlpd09FV2JrZ2tyUFZXb052NTJJeGMyckZuaFZyUkNhV1h3WUlYcTBzcU9NYUJSSElEenE5MGdVUTVnNGdWTy1vUzlBaXk5R2RabmZjdTNXUlZJY0xzdmd2X1N5WU5HS2RZVk9KTjhYeWlpZGlZS2NJeklybXdRamNBd181OTRoZ2dDYURtYUg5NkI2QlNnU1dUVlVXQzJjWmlLbFBGY0RyejVOZXcxdjdxTk5sbUt0V3ZXek1TWnE2Wnc?oc=5",
+   "fonte": "Eventi e News",
+   "data": "2026-12-31T15:15:00.000Z",
+   "score": 3,
+   "categorie": [
+    "Azionario Italia"
+   ],
+   "temi": [
+    "piazza affari"
+   ]
+  },
+  {
    "titolo": "Greg Ip: ottimista sul 2027, con inflazione e tassi come principali preoccupazioni",
    "desc": "",
    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQbko4MVA0cldDRnRDamRjb3R0eDE1dU95LWQyRXV3bXRJYllIak1LRFdBVnB5R0xmVFloRGxjUHdGdGtVdUZlR050ZURPb2JzeUoxU2dPMTg2a3p1Y1NWVEZ3R3FNcFJZVTBaUzlOM01BTDRJN3kzcWRhMzhyTUNiVWtwZUpHeDllNHdB?oc=5",
@@ -207,489 +609,46 @@
    ]
   },
   {
-   "titolo": "Piazza Affari, attacco alla borsa: parla Maria Luisa Gota",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORkVvekJsUUtqeTMxc3ZMZmloQ0lTOW9WRDR4RHF2NHJlcmVidVlEUmZOOUMzeUloUDZtem1ZSGtmZGVIM1VjRmo2LUJ2MFpJVTFzeTA4bUE5MEVjaThFS19fd2xIWWhDeGpGcXZCcU9SYlBEQmFCS0Q3YWNqRmxka045ZDhxTFZUa1BIXzkxcnJzMWlZUm1NUmlNWURXaVRkRVRRanAzQzBYZXF5?oc=5",
-   "fonte": "Milano Finanza",
-   "data": "2026-12-31T14:22:26.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Borse 2026, Moderna vola del 781%, Stellantis perde il 69%. Milano davanti a Wall Street",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZENhNHNLbGZPQmdFYnhKd1lKWlVxd2F3c21nOGd1el9vMENtOTlEdEFpODlZWWRET2RGX0ZqUjlHMl9BVV9WR3hjalpTZW8yZ1ZBZWZqblFubzc2TkoyZU1lbXpzNVk2WkZSQ192Zlk1a2JkRGE3XzRhT1FZMkJkTDg3dU1zRHd6QnBpY0t2UkRwLTZZcjN5azlhc0lXT0pDVUF5MHBKTGhQeUViajNoOFhkSFRLb3dLYXhHVDBjODNuaDQ?oc=5",
-   "fonte": "La Pressa",
-   "data": "2026-12-31T13:30:00.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario USA",
-    "Azionario globale"
-   ],
-   "temi": [
-    "wall street",
-    "crollo"
-   ]
-  },
-  {
-   "titolo": "La Fed si è espressa: verbali restrittivi, aumenta l'ipotesi di nuovi rialzi",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZGgwMEsxUGR6Q2RxODY3TGxLeVlubGRFdjZ5R1B5dDhMdXVHZ1NVeGgyNkVoYnVyVDJhMXladXo4UXFxMFVfVzNVVHFMYXFRWVM4bmphNUN4Q1pYc1doaUVEZ0xjazFMa2lnQlBMSGxUX0pTdHJ4aUF4RV9IdXdKRXkzWm1IcEo3amZSVU9mbGNCb0lyLVY1MHFBLTdWM2VKZmw5cnhtTXA2WlVxRVU4Qm9LN3FkVTNzZXRWM2lQZ3VoMEs4c0N2Q0lVWHNiUkFkWmt6STZwMA?oc=5",
-   "fonte": "Traderlink",
-   "data": "2026-12-31T12:29:08.000Z",
-   "score": 4,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "fed"
-   ]
-  },
-  {
-   "titolo": "FTSE MIB, le previsioni 2027. Dove può arrivare Piazza Affari?",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbUt0Z2txZEUwTzUxOFNLdEY5cktIdkJ1ZGRuYTBwTDV4RUdRMlVkUF9QVV8teTNJXzAwLWhDaURZZGNta1Z3SExzSVhtVndHelZ2anVHSG1iQjd6a3V1dEUzR2VPd1FScThWdlpkQmZMSzl3ZnkwdEJQY21EcnJRczBDb2dVcnM?oc=5",
-   "fonte": "Money.it",
-   "data": "2026-12-31T11:52:00.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Il delicato equilibrio tra inflazione, tassi d'interesse e risparmio",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQcFlIRWY3S1lLdlY4QVFkWHQxbVZVSUViNGpMdnc5RWcySGNwOFVDd0xDMjBXOTRGTml0MG81UUhRLXpfN0tyeGxxemYzb09wRFVrN0FxZHJzenhyd1VZcmxqVkY4bFJtdUhpVFhlODNlc2VKZWZSQWFLRDlxNTdpelFpenUwZDBVVUZ4RFNPS3RIQlBTLVJmWHZJR2lLSGM0R1dUSThjWnpjOHpBZlE3X3J2YUV1YU5MX3Ywa29zeGlzOXUtaV8wSm5mQ1dVN2plSjZzQXJwaTFlalBiOEllNXBB?oc=5",
-   "fonte": "Il meridiano",
-   "data": "2026-12-31T11:00:14.000Z",
-   "score": 8,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari, Testa: \"Se vogliamo più investitori e più società quotate, le politiche vadano nella stessa direzione\"",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1Va19iRFNUYVJsQ1hjWlJpQ2ctckltYnRiY21lX1FGTVZpNGpaNGtBMFlvVWlESHRyUjFKS29rY2xSbVJUM0M4Sy1RQUdxQnlXdEpzQ0N3S2JmRU8yYUMtekZkYy0yOXdlU0Z5YXBhNWZzQi11aTN0WUN0bw?oc=5",
-   "fonte": "Adnkronos",
-   "data": "2026-12-31T10:33:54.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "Borsa: l'Europa debole in una seduta ridotta, Parigi -0,6%",
-   "desc": "In calo Kering (-1,5%). Corrono rame e petrolio, euro incerto anche sotto 1,06 sul dollaro",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/31/borsa-leuropa-debole-in-una-seduta-ridotta-parigi-06_89a0f7ef-9ee5-42e4-b2e3-1ab3b1c73d61.html",
+   "titolo": "Borsa: Europa contrastata a fine anno, Parigi -0,32%, Londra +0,05%",
+   "desc": "Il balzo del greggio spinge i petroliferi e frena le compagnie aeree",
+   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/31/borsa-europa-contrastata-a-fine-anno-parigi-032-londra-005_0e24732e-825d-4647-920b-20d548aa42ad.html",
    "fonte": "ANSA Economia",
-   "data": "2026-12-31T10:21:31.000Z",
-   "score": 4,
+   "data": "2026-12-31T14:25:09.000Z",
+   "score": 2,
    "categorie": [
-    "Azionario Europa",
-    "Materie prime / Oro"
-   ],
-   "temi": [
-    "europa",
-    "oro"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari cresce del 15% nel 2026: vale più della metà del PIL italiano",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE10ZU1NcnBSVi1ucEw0UmNuRFItNlZDVWUydnRUOFN2bjVKV0ZyTktoeVRFNXVBMFAwLWctYnN3X1RkcTNqSVNteVZXNHhIbVE2bUJzdDdWWW5MR1g4YnJHOWJ6NlNzdFQwdjlpZlN0UmZ2WkpwTDZvaHVERUo?oc=5",
-   "fonte": "Calcio e Finanza",
-   "data": "2026-12-31T10:12:17.000Z",
-   "score": 3,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari"
-   ]
-  },
-  {
-   "titolo": "ETF da record, BTP oltre 41 miliardi: i numeri che raccontano come stanno cambiando gli investimenti",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQzh3clI3bWw5SzNWOVdLRW9lNThpaklJaGxvY1hvV3F6eU80T0k5Wk40Y1diTXV1ck9JQm5razRWekE3b1Nwb1ZpcGUyUEMydkl4Q0lVRjB5eEhqeEg3NkJMVm5uOVd4Z1AwVkVKSk9vcXZvSEhXTE13cE1qRjFreDZZUHI?oc=5",
-   "fonte": "DoveInvestire.com",
-   "data": "2026-12-31T09:27:20.000Z",
-   "score": 7,
-   "categorie": [
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "spread",
-    "crollo"
-   ]
-  },
-  {
-   "titolo": "Un anno di tensione per gli spread",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWjdSWUJpY1ZPalNsZE9ma0xTNjhCUVhJX2M5SDctUnktd0VQZkJhSWtTVW5nX2lPLTJoMnRsdkdiT0VhdHE5ZmhST2RrUmdHWi1ubVZ2UjJfcXVDbEJRS244MGUxb3NqdUNGX3RmSUwzMV9na25BRTlUUkdmWTc2alJ4c2lUNk1NZ3VSNFJxZG1naEpRVzZDdG5EUlN6YjZ3SFNj0gGiAUFVX3lxTE5vMVdZZ29YOURhd19GT2VqX3RwVWJXTkJMdGtvMVNyNXhQd0ZhUGhuSHNJWlRnNkE0QTJHQ1VVN3dQYWV5QlRxMEhVSWdMbGFoVjFYUnFKcTJCc3V4SW1oalRyUmxDY0dmWG1XUkhrZ25oX2x4dV83N1EtUy1CWC1EdzRveUZPYWZSNXBneXNPSHpLampoR2stWW5EN2g1NmtSZw?oc=5",
-   "fonte": "Il Messaggero",
-   "data": "2026-12-31T09:11:29.000Z",
-   "score": 4,
-   "categorie": [
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "spread"
-   ]
-  },
-  {
-   "titolo": "Piazza Affari 2026 a +14,8%, Saipem vola e Stellantis crolla del 69%",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOLWg0MHRfck42em1uTWpVNkhvYTJ5d0dHcUZYT3B3b0F5cnEzSTlUZFltTVFOaHJEODk1V0p6ZXJFdkgxWDdvN3pGcTFDME1FZ3RRZjA0M3c1RWg5M2F2cGVCREMxWjV4dWRRWXFlZ2pOS0dRWnpnTFZyekJZd3dKZA?oc=5",
-   "fonte": "Il Politico Web",
-   "data": "2026-12-31T09:04:00.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario Italia"
-   ],
-   "temi": [
-    "piazza affari",
-    "crollo"
-   ]
-  },
-  {
-   "titolo": "BCE ALZA TASSI, IMPRESE: “PAGANO PMI E FAMIGLIE”",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQS0w1a2VQLWFTLXBZLUJpYXFXNXBMX1VzVlpDWGFMcGc4Mk9laTlmUjhzVWY2Z1BLcXJEWTRtSkozaklva01STWdMRjFHcDFqOTZDQUpmXzlqQlJfVUtCdGhPU016VFpORU9hcnAwQURhUkxpUWp5X2lOUjZCT0RUeTNXYno?oc=5",
-   "fonte": "9Colonne",
-   "data": "2026-12-31T08:20:19.000Z",
-   "score": 5,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate"
-   ],
-   "temi": [
-    "bce"
-   ]
-  },
-  {
-   "titolo": "Verbali Fed: l'intelligenza artificiale può spingere ancora i tassi nel 2027. Cosa rischia Wall Street",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOY09PdW1hSnJOZjczM0E5UjYtQXpFVktvWUQ2cUt5aHE3T29FSm1jeDJPM0xhcDV4dnFVRXhEQ1c2TlRXaTRDb3c0WnpNVG45QXR0NVhIYkZoQkhhTXhPVzZlZFJoVmY5SVRpU0t0bUl1UjNOc09MdHZJVG5lMF9GQzlyc3k1azNfTDZkeFFqTFlmWUFFY1E?oc=5",
-   "fonte": "DoveInvestire.com",
-   "data": "2026-12-31T08:19:57.000Z",
-   "score": 9,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "wall street",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Oro e tassi della Fed: com’è andato il 2026 e cosa aspettarsi nel 2027",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaERucjlxQ3dfSDRtNW9iSjBjcHplRWp2MkJJeGFQTWNJbV8xeTJNVDdxaGxXUmdCWTdhU1I4NlR2Umt4WVllQlo5dVpEdkV1QXlFa0FhWDNIczlfRFFESW9MR0JvZ0psM1BHamxCUGFkdk1pWUdTQlJ0S0t5OFRrcEhZdUpZTjBXR1gwbk5tWDZSLWtCdmt5MzNPV2VsYlV2VEJBemt4TE5wZ0U?oc=5",
-   "fonte": "Fortune Italia",
-   "data": "2026-12-31T07:59:34.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Materie prime / Oro"
-   ],
-   "temi": [
-    "fed",
-    "oro"
-   ]
-  },
-  {
-   "titolo": "Borsa: l'Asia tiene dopo i verbali Fed, bene i listini cinesi",
-   "desc": "In Europa future incerti, chiuse per tutta la giornata Milano e Francoforte",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/31/borsa-lasia-tiene-dopo-i-verbali-fed-bene-i-listini-cinesi_895e2805-cd01-4d1d-b58a-5cbd63e13eda.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-31T07:32:44.000Z",
-   "score": 6,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
     "Azionario Europa"
    ],
    "temi": [
-    "fed",
     "europa"
    ]
   },
   {
-   "titolo": "Le Borse europee chiudono l'ultima seduta del 2026 in calo. Petrolio in forte rialzo",
+   "titolo": "Wall Street chiude l’ultima seduta 2026 in calo",
    "desc": "Le contrattazioni sono ferme anche per Francoforte, mentre a Wall Street le contrattazioni saranno regolari. L'euro resta debole sotto 1,06",
    "link": "https://www.ilsole24ore.com/art/borse-tokyo-chiusa-capodanno-hong-kong-e-shanghai-rialzo-AJsVHY1C",
    "fonte": "Il Sole 24 Ore Finanza",
    "data": "2026-12-31T07:00:00.000Z",
-   "score": 5,
+   "score": 3,
    "categorie": [
     "Azionario USA",
-    "Azionario globale",
-    "Materie prime / Oro"
-   ],
-   "temi": [
-    "wall street",
-    "oro"
-   ]
-  },
-  {
-   "titolo": "L'anno delle Borse, Milano brilla in Europa: guadagni del 14,8% per chi ha puntato su Piazza Affari, sul podio petrolio ed energia",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxOalN4MU10cFZwYXJOVG4xWThnRnRPRjMxX2RDRUxRRnl0OEJaYVRmS2FUM3djVVFkSVFNN0xrTEZJT3otVUo2UTFEcEc0SVRYOTVMT3lNYjBLbklsXzNfVVNrYXlkcFJSQzlPeElVNHJtLVBiaE1zNnI2Sk0wbVdET1RocGpicHhxOTFFRWF6RnQxWjJBeml4RzYwdUJPT3J0Q0RGVDM5bjN4eVpMSVhQemN6aWhxUkhlY0JFVmg0TVNiNXAxdmhVZmlyV2otZzE5TkNBVHJLVVJfbS02dkdEbEhFaTNQMU9pZHpUYTh1TnhfMEtNYWpabXJudUJPUkJBbmZpZldnSWI3cEpESDkxNll4bHhvYU1lMFBJdm44RDgwYVU0NGpidkV4SHplTFdIenNuT1hhVm9jOFRicjdhNG9sck9FQkNB0gHOAkFVX3lxTE9nRnJuS2loVnpscFJfZ05MSFVmeUJoZDJaS0lIcTNfdFVHTWt5ZERxaEhRNXlYUzU0MFhpem1PY1kyRGxRMll2UXprQlgzOE1xSEhxazA3NzluUmhmMlVQc3pWdWd1UjRteFBZemJrZGtFZ1BNcUJrLWhrd2IzUDhwa1hWWkIzTlJlc1d4YWphaElscGVpZGdxVW10M0VlVzFyZWNSUjV3SGF5X3pGMEtyTVdfdFNWeFlPVWVCd2t5Q3VNc2F1dzhjYVpwNEVOZ3RDZ183M0hfTHhHZDlVaTREUkM5cDJwNE9vSkJac0dtMjRSX0k5TFRRRkZVYlEzWlhCam9tSnNwaXNJS05UdkV6R3lmNlZ4emw3YmpHZlg4eEtGOGVmeWMzR1VLTGZ3QXVrSmw0NlFJd0I0RS0xRTJybE0wMlFyWTQ5c0lib1E?oc=5",
-   "fonte": "Corriere della Sera",
-   "data": "2026-12-31T06:43:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario Italia",
-    "Azionario Europa",
-    "Materie prime / Oro"
-   ],
-   "temi": [
-    "piazza affari",
-    "europa",
-    "oro"
-   ]
-  },
-  {
-   "titolo": "Federal Reserve, i verbali di dicembre aprono la strada a nuovi rialzi nel 2027: l'inflazione torna a preoccupare",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVlZIa1Zsay10dW45ZVJpekpIUllYWmRfUTJGS3ZpVUhhajJ3X19zalBsNjI5MEZ4MjB6YnZoeUhmQ2FtSEtUYnVNeW9jMXFOd1JpeUtOLWNHa1lZekViQzdDLThaSGZOZVhhWUNvLUZSaVl3RXFFWlJKbWR4OHFGemFWRTIySXpoVWNmRUVjdlRrNkU4R2V0eGZYQXE5djJ6Nm5jWVlMc3M4ZHlrNmVSZFU0TG1PZm5lR2NsZnBkRnR6WjhRQjZBN0tIZ2kyTDMwNFNUVG1Pdw?oc=5",
-   "fonte": "FIRSTonline",
-   "data": "2026-12-31T06:25:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "Wall Street perde lo 0,98%, terzo calo consecutivo. L’ombra della Fed",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZkRHWEQ1QUkxc2pmWTRONE0xRWNERFFVUG5ocDllQkd5VmhpS2FKUVZteVRCVmhfdjQyYk04SGhzQXRiMWs2QkNPa1dQTVFtRUUydndLNmZvYUdwOWZCNlhOS2p2QjlKdHctYjNFZHJneWVhSlFnM21DTmpwTEJlQkdMZXE?oc=5",
-   "fonte": "Italia Informa",
-   "data": "2026-12-31T05:45:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
     "Azionario globale"
    ],
    "temi": [
-    "fed",
     "wall street"
    ]
   },
   {
-   "titolo": "Borsa: Hong Kong in lieve rialzo, ma chiude l'anno in calo di oltre l'11%",
-   "desc": "Pesano le tensioni Cina-Usa e la crisi geopolitica",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/31/borsa-hong-kong-in-lieve-rialzo-ma-chiude-lanno-in-calo-di-oltre-l11_72503dab-c46f-478d-9d41-bef25c857a8f.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-31T04:26:36.000Z",
-   "score": 4,
+   "titolo": "Soros, il family office passa sotto il controllo della fondazione filatropica",
+   "desc": "Nuovo passo del capitalismo americano nella filantropia. George Soros sta riorganizzando il suo family office e la sua rete filantropica assumerà il controllo diretto della società di gestione patrimoniale che...",
+   "link": "https://www.ilsole24ore.com/art/soros-family-office-finanziere-passa-sotto-fondazione-filatropica-AJxVhw0C",
+   "fonte": "Il Sole 24 Ore Finanza",
+   "data": "2026-12-30T15:35:00.000Z",
+   "score": 2,
    "categorie": [
-    "Azionario emergenti",
-    "Obbligazionario emergenti",
     "Azionario globale"
    ],
    "temi": [
-    "cina",
     "dazi"
-   ]
-  },
-  {
-   "titolo": "Borsa: Asia contrastata con i tecnologici, lente sui verbali della Fed",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUFkxZ0JSOGNzLXVlLVVKNkE2NDY2d3lQdVlrYmtCU2JEN1U0Vl9sNTIyeV9NZEFvekRKbFlnNVJOQWo0N050eGVpSjhYNmpuNUlLSHFzcl8xRVFGb3lxYVpLalZSLXIwcWFVeTJJUzQwRHdoeHI2OE53LUdlVndhNkpzendVdmhGcFR2cnpDR09VNHdOMmpOd1RzZFFMMF9PamM1b2NMZFJuMm5uZ0lWcXd0c1VXMFRKYVRxT0lQS3g3dDhfMHFPTm9fWlQ5R0xRV0Fv0gHSAUFVX3lxTE1ZNVFSR01pMUhzR1FvOG93WlJlMUJSZ0U1M1ZNWDJtLTZ1clpnN0hhcmVndmt0X1drSmprWWhLQWpIS0V0NzJmemxtVmRZblBDQm1hcGo1S3NwSFVrQlVQbDhyd2FGVVA4aXlSaWJtcFpCN2VndlZKTmdaY1lxb0FuMFZ4cmJpNHZXeThQMS1jeG5QYng5U3lqZk8zbzVzbmExVjFaMTNmUkphZDdLX3BxMlB2b3Z0aHpwR3VrLVA0MUZQWlFfZVd4bGdnYlYxRXNQUQ?oc=5",
-   "fonte": "La Gazzetta del Mezzogiorno",
-   "data": "2026-12-31T04:13:34.000Z",
-   "score": 4,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "fed"
-   ]
-  },
-  {
-   "titolo": "I funzionari della Fed prospettano rialzi dei tassi più consistenti mentre i progressi sull’inflazione ristagnano",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTFBBM0phVzlVQWFCeDZ0WHpWSFBWNmJOaUpaZnJ2bWx0a3c4eGNOWC1lRUxBLThYa2ZieTluRnhvSFByS3hzaG1qTkhyNFRENmpjYTkxY3BfTURReVBybkdYdXhfOTk4X3JnTEVEek9TWVNrUGNoMVNmM1R3WUhmZnF2S3FCTlAxQzREekl5Y3hDNkZJTHI0dzM5bnlvZ1NGd1I5SExMVGdIeHp0UEpVNl9DUVJkUlNjN29aQmNFSjlrY1R5WUFtak1La19NM3c3UUE?oc=5",
-   "fonte": "Eventi e News",
-   "data": "2026-12-31T03:55:00.000Z",
-   "score": 7,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Liquidità / Monetario"
-   ],
-   "temi": [
-    "fed",
-    "inflazione"
-   ]
-  },
-  {
-   "titolo": "A Piazza Affari oil e tech i migliori nel 2026, Saipem maglia rosa (+130%)",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaGVrYkpZUXl1azN3Z0swQlhEZ2pzdEUxSGJjVFEwRFE4bmk2QWRLR0VlX3JRNXh2UHZfZHNidDhmdlZHb3dJQ0R6aGxENXlKYnE2N2VRYjQxVE5EazkyTFBrZktpWUVoaW9QMkZFcm9HZl9ici15TmVDTlM0TUhKVGVLTlJZZzJyaFZXSzdJQm9YeTFPdW9YTG96dnNFSk5aR1VrdzMyc2hIS2w3YXZBUTlTdno?oc=5",
-   "fonte": "La Voce d'Italia",
-   "data": "2026-12-31T02:31:18.000Z",
-   "score": 5,
-   "categorie": [
-    "Azionario Italia",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "piazza affari",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Euro stabile vicino a 1,0600 mentre i verbali della Fed rafforzano le aspettative di un rialzo dei tassi",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPQVJZRHRLTk9Lci1DNVBLS0YzazNnTmdMdUNtWUNmaGtyUm1qZDlUcGE4QVd6c000Q0RSbjU4SmVfT3NTWGlrT2ZZM2RzMnVZTWQ2aWR1Umt6MXdaTVM3U1ZpSkdpckdmVzVkUzVGYVBoWDEyVVhMNmFHTTBvaUpiYkVrU3Y1Wk5qWEdwVlNESG1KaXAwYmNWTTQ4MVctZThYelVNbmlLcUVydnpjMkNYYXVQbW5CT1dTSlY5ZWRYZlFVQlh0OWhETjEtZ1IwaVU?oc=5",
-   "fonte": "www.tmgm.com",
-   "data": "2026-12-31T00:54:54.000Z",
-   "score": 9,
-   "categorie": [
-    "Liquidità / Monetario",
-    "Obbligazionario governativo",
-    "Obbligazionario corporate",
-    "Azionario USA"
-   ],
-   "temi": [
-    "bce",
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Borse oggi | Wall Street | Avvio piatto, chip deboli e verbali Fed in arrivo",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM0NoaXBqbmZrM182cFdDOXNiOENYUkhkUkdkc3A1Vl9oYVJ2dWppREp3dHduQ051ZEJ0Qy1zZUx3XzVVUWUwQ1NQN3pEOFFpYUlRT0JXbkV4aUlDcXNxTGdpRWhURTFfQXRIbDRVVWp5Tml6QTgyYWhrT19xYzVOSm5hS2E3eFZveEFRa0ZRRENzZWM1N3RRd2lTZ3NwRDdsOHpmX1B3aURsMFhadHpCZ0lHSkk1bEJoc1FBa21OTWZwXzR5R2dDZw?oc=5",
-   "fonte": "Investing.com",
-   "data": "2026-12-30T22:08:39.000Z",
-   "score": 9,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "fed",
-    "wall street",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Borsa Usa in lieve calo in attesa verbali Fed Da Reuters",
-   "desc": "",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQT1czaUliejM4TjRuY3NHS1FtUmpUT0Joa1FqUVMxbU9Xa1pzNnZEUWRqUTJkcWtrVGdRTWJZeXhWSC1HdDFnRTRiaVEwZVFNc2NHbmZ0X3diamRBOG9BUFdvTExqOGVUMW12bGFja28ycWM2V0NXcHBfYnFZWVhjcWg3ZVh5dXh5eHhmMGtOZjFJaV83Tk0yampLRWZpTWx1dVhJ?oc=5",
-   "fonte": "Investing.com",
-   "data": "2026-12-30T21:34:38.000Z",
-   "score": 4,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Quasi tutti i membri della Fed ritengono necessari ulteriori rialzi dei tassi",
-   "desc": "",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/30/quasi-tutti-i-membri-della-fed-ritengono-necessari-ulteriori-rialzi-dei_0eec98a3-425d-4cf7-bccc-6f57b1f7bd0a.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-30T19:12:59.000Z",
-   "score": 4,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "fed"
-   ]
-  },
-  {
-   "titolo": "Lo spread tra Btp e Bund chiude sopra i 107 punti",
-   "desc": "Il rendimento del decennale italiano è stabile al 4,36%",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/30/lo-spread-tra-btp-e-bund-chiude-sopra-i-107-punti_8d0378cd-c5c9-4bf9-be29-dec4a2c2ef8c.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-30T17:10:46.000Z",
-   "score": 4,
-   "categorie": [
-    "Obbligazionario governativo"
-   ],
-   "temi": [
-    "spread"
-   ]
-  },
-  {
-   "titolo": "Borsa: Milano chiude a +0,19% con Inwit e Saipem in luce",
-   "desc": "Ftse Mib a 51.683 punti. In fondo al listino Technoprobe",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/30/borsa-milano-chiude-a-019-con-inwit-e-saipem-in-luce_99d2dead-30a2-47c1-acb0-dcbca6e7c2fe.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-30T16:47:17.000Z",
-   "score": 5,
-   "categorie": [
-    "Azionario Italia",
-    "Azionario settoriale / tech"
-   ],
-   "temi": [
-    "piazza affari",
-    "nvidia"
-   ]
-  },
-  {
-   "titolo": "Borsa: l'Europa in cauto rialzo con Wall Street, focus su verbali Fed",
-   "desc": "Giù petrolio e gas. Spread a quota 108 punti, in recupero l'euro",
-   "link": "https://www.ansa.it/sito/notizie/economia/2026/12/30/borsa-leuropa-in-cauto-rialzo-con-wall-street-focus-su-verbali-fed_63ea9794-043f-463d-822c-fadeccafd286.html",
-   "fonte": "ANSA Economia",
-   "data": "2026-12-30T14:46:11.000Z",
-   "score": 15,
-   "categorie": [
-    "Azionario USA",
-    "Obbligazionario governativo",
-    "Azionario globale",
-    "Azionario Europa",
-    "Materie prime / Oro"
-   ],
-   "temi": [
-    "fed",
-    "spread",
-    "wall street",
-    "europa",
-    "oro"
    ]
   }
  ]
